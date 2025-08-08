@@ -1,0 +1,123 @@
+<div class="st-padding-rl pt-3">
+  <h3 class="p-3">Order Detail</h3>
+  <ng-container>
+    <ng-content *ngTemplateOutlet="orderDetailTemplate"></ng-content>
+  </ng-container>
+</div>
+
+
+<ng-template #orderDetailTemplate>
+  <div class="row p-0 m-0">
+    <div class="col-md-12 p-0 m-0">
+      <div class="container p-0 m-0">
+        <div class="table-responsive">
+          <table class="table table-font-setting">
+            <thead
+              [ngStyle]="{
+                color: '#fff',
+                'background-color': stPrimaryDarkHexColor1
+              }"
+            >
+              <tr>
+                <!-- <th scope="col">Image</th> -->
+
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col" class="text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="
+                  let order of order.Detail;
+                  index as i
+                "
+                style="background-color: #fff;"
+                class="cart-items"
+              >
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ order.OrderDetailItemParticulars || "None" }}</td>
+                <td>{{ order.OrderDetailUnitCost }}</td>
+                <td>
+                 {{ order.OrderDetailQTY}}
+                </td>
+                <td class="text-right">
+                  {{ order.OrderDetailNetAmount}}
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <button
+                    *ngIf="isCancelAllowed(order)"
+                    mdbBtn
+                    type="button"
+                    [ngClass]="[stPrimaryColor]"
+                    [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+                    size="md"
+                    mdbWavesEffect
+                    (click)="confirmCancel()"
+                  >
+                    Cancel Order
+                  </button>
+                  <button
+                  *ngIf="isCompleteAllowed(order)"
+                  mdbBtn
+                  type="button"
+                  [ngClass]="[stPrimaryColor]"
+                  [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+                  size="sm"
+                  mdbWavesEffect
+                  (click)="confirmReorder()"
+                >
+                  Re Order
+                </button>
+                </th>
+                <th></th>
+                <th
+                  scope="row"
+                  class="mobile-grand-total"
+                  colspan="2"
+                  style="background-color: #fff;"
+                >
+                  <div class="row p-0 m-0 mt-2">
+                    <div class="col-sm-6 p-0 m-0">
+                      <span>Grand Total</span>
+                    </div>
+                    <div class="col-sm-6 p-0 m-0 text-right">
+                      <span>{{ order.OrderNetAmountTotal }}</span>
+                    </div>
+                  </div>
+                  <!-- <div class="row p-0 m-0 mt-2">
+                    <div class="col-sm-6 p-0 m-0">
+                      <span>Shipping Cost</span>
+                    </div>
+                    <div class="col-sm-6 p-0 m-0 text-right">
+                      <span>{{ shippingCost }}</span>
+                    </div>
+                  </div>
+                  <div class="row p-0 m-0 mt-2">
+                    <div class="col-sm-6 p-0 m-0">
+                      <span>Total</span>
+                    </div>
+                    <div class="col-sm-6 p-0 m-0 text-right">
+                      <span>{{ getTotal() }}</span>
+                    </div>
+                  </div> -->
+                </th>
+                <th
+                  scope="row"
+                  class="text-left"
+                  style="background-color: #fff;"
+                ></th>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<p-confirmDialog header="Confirmation" icon="pi pi-exclamation-triangle"></p-confirmDialog>

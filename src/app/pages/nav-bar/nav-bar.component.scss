@@ -1,0 +1,179 @@
+.profile-img {
+  height: 25px;
+}
+.cart-heading {
+  font-size: 15px;
+  height: 65px;
+  // padding: 20px 20px;
+  font-weight: 500;
+}
+.ui-sidebar-close {
+  color: #ffffff !important;
+  padding: 20px 20px;
+}
+
+.cart-label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cart-value {
+  font-size: 12px;
+}
+.cart-pm-icon {
+  color: #fff;
+  border-radius: 1rem;
+  font-size: 9px;
+}
+.cart-detail {
+  .total-value {
+    float: right;
+  }
+}
+
+/*.menu-header li a:hover {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid #31705a;
+}*/
+.menu-header a {
+  text-decoration: none;
+  padding: 0px 10px;
+  color: #fff;
+  font-size: 13px;
+  border: 1px solid rgba(0, 0, 0, 0);
+  display: block;
+  letter-spacing: 1px;
+  line-height: 2.5;
+  border-radius: 4px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+  font-weight: 400;
+}
+
+.buy-now a {
+  background: #f4e89a;
+  color: #4c4242 !important;
+  text-shadow: 0 1px 1px #fff;
+  font-weight: 400;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Styles for wrapping the search box */
+
+.main {
+  // width: 35%;
+  // width: 30%;
+  // margin: 50px auto;
+  padding: 1rem;
+}
+
+/* Bootstrap 4 text input with search icon */
+
+.has-search .form-control {
+  padding-left: 2.375rem;
+}
+
+.has-search .form-control-feedback {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 2.375rem;
+  height: 2.375rem;
+  line-height: 2.375rem;
+  text-align: center;
+  pointer-events: none;
+  color: #aaa;
+}
+
+.searched-items {
+  position: absolute;
+  width: 31%;
+  .list-group .list-group-item {
+    color: #757575 !important;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: normal;
+    text-shadow: none;
+    img {
+      width: 10%;
+    }
+    
+  }
+}
+
+body
+  .ui-autocomplete-panel
+  .ui-autocomplete-items
+  .ui-autocomplete-list-item.ui-state-highlight {
+  color: #ffffff !important;
+  background-color: #26a69a !important;
+}
+
+
+.fixed {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  top: 0;
+  z-index: 1900;
+  height: 30px;
+}
+.fixed2 {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  // top: 32px;
+  top: 24px!important;
+  z-index: 1500;
+  height: 100px;
+}
+
+.top-setting {
+  margin-top: 130px;
+}
+
+
+
+
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+  text-align:center;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+
+}
+
+.sidenav a:hover{
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}

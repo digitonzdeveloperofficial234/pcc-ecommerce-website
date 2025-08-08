@@ -1,0 +1,465 @@
+<div class="st-padding-rl career">
+  <div class="career-header text-center">
+    <h3 class="d-inline" [ngStyle]="{ color: stPrimaryHexColor }">Careers</h3>
+  </div>
+  <div class="career-intro">
+    <p>
+      Welcome!
+      <br />
+      We're delighted that you are interested in a career at
+      <span class="bold-text">Punjab Cash & Carry</span>.
+    </p>
+    <p>
+      We are looking for highly motivated, passionate people who want to make
+      difference. Whether you are student, working in any profession domain or
+      retail or customer handling or in commercial business, the work you do at
+      <span class="bold-text">PCC</span> directly touches the lives of people
+      who need it most.
+    </p>
+    <p>
+      We offer challenging work opportunities. But that is not all. We offer you
+      with supportive community, competitive compensation, benefits and an
+      opportunity to advance in your field.
+    </p>
+    <p>
+      Explore more to find out about your career options with
+      <span class="bold-text">Punjab Cash & Carry</span>.
+    </p>
+  </div>
+  <div class="row text-center">
+    <div class="col-sm-* offset-sm-5">
+      <button
+        *ngIf="!isApplyNow"
+        mdbBtn
+        type="button"
+        [ngClass]="[stPrimaryColor]"
+        [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+        size="sm"
+        mdbWavesEffect
+        (click)="applyNow()"
+        style="width: 100%;"
+      >
+        Apply Now
+      </button>
+    </div>
+  </div>
+  <ng-container *ngIf="isApplyNow">
+    <div class="web-career-form">
+      <ng-content *ngTemplateOutlet="webCareerFormTemplate"></ng-content>
+    </div>
+    <div class="mobile-career-form">
+      <ng-content *ngTemplateOutlet="mobileCareerFormTemplate"></ng-content>
+    </div>
+    
+
+    <ng-template #webCareerFormTemplate>
+      <div class="row">
+        <div class="col-md-7">
+          <!-- FOR FIELDS -->
+          <div class="row">
+            <div class="col-sm-3"><label>First Name:</label></div>
+            <div class="col-sm-6">
+              <st-text-field
+                [(field)]="career.JobCandidateFirstName"
+                (inputFieldValueChange)="career.JobCandidateFirstName = $event"
+              ></st-text-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3"><label>Last Name:</label></div>
+            <div class="col-sm-6">
+              <st-text-field
+                [(field)]="career.JobCandidateLastName"
+                (inputFieldValueChange)="career.JobCandidateLastName = $event"
+              ></st-text-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3"><label>Date of Birth:</label></div>
+            <div class="col-sm-6">
+              <!-- <p-calendar
+              placeholder="DD/MM/YYYY"
+              [style]="{ width: '100%' }"
+              [inputStyle]="{ width: '100%' }"
+              dateFormat="dd/mm/yy"
+              name="JobCandidateDOB"
+              [(ngModel)]="career.JobCandidateDOB"
+              autoWidth="false"
+              [style]="{ width: '100%' }"
+            >
+            </p-calendar> -->
+            <!-- (inputFieldValueChange)="career.JobCandidateDOB = $event" -->
+
+              <!-- <input type="date"
+                [(ngModel)]="career.JobCandidateDOB"
+                placeholder="DD/MM/YYYY"
+              > -->
+              <st-text-field
+                [(field)]="career.JobCandidateDOBString"
+                (inputFieldValueChange)="career.JobCandidateDOBString = $event"
+                placeholder="DD/MM/YYYY"
+              ></st-text-field>
+            </div>
+          </div>
+          <div class="row pb-2">
+            <div class="col-sm-3"><label>Gender:</label></div>
+            <div class="col-sm-6">
+              <st-select-field
+                [(field)]="career.JobCandidateGender"
+                (inputFieldValueChange)="career.JobCandidateGender = $event"
+                [options]="genderList"
+              ></st-select-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3"><label>CNIC Number:</label></div>
+            <div class="col-sm-6">
+              <st-text-field
+                [(field)]="career.JobCandidateNationalIdNo"
+                (inputFieldValueChange)="
+                  career.JobCandidateNationalIdNo = $event
+                "
+                placeholder="#####-#######-#"
+              ></st-text-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3"><label>Cell Number:</label></div>
+            <div class="col-sm-6">
+              <st-text-field
+                [(field)]="
+                  career.JobCandidateContact.JobCandidateContactMobileNo
+                "
+                (inputFieldValueChange)="
+                  career.JobCandidateContact.JobCandidateContactMobileNo = $event
+                "
+              ></st-text-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3"><label>Email:</label></div>
+            <div class="col-sm-6">
+              <st-text-field
+                [(field)]="
+                  career.JobCandidateContact.JobCandidateContactPersonalEmail
+                "
+                (inputFieldValueChange)="
+                  career.JobCandidateContact.JobCandidateContactPersonalEmail = $event
+                "
+              ></st-text-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3"><label>Qualification:</label></div>
+            <div class="col-sm-6">
+              <st-text-field
+                [(field)]="career.JobCandidateEducation"
+                (inputFieldValueChange)="career.JobCandidateEducation = $event"
+              ></st-text-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3"><label>Job Title:</label></div>
+            <div class="col-sm-6">
+              <st-select-field
+                [(field)]="career.CurrentJobTitle"
+                (inputFieldValueChange)="career.CurrentJobTitle = $event"
+                [options]="jobTitleList"
+              ></st-select-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- For Image -->
+        <div class="col-md-5">
+          <div class="row upload-profile">
+            <div class="col-sm-12">
+              <div class="dropzone">
+                <img src="assets/images/upload.svg" class="upload-icon" />
+                <div class="image-text">Upload Image</div>
+                <input
+                  type="file"
+                  autocomplete="off"
+                  id="file"
+                  name="image"
+                  class="upload-input"
+                  placeholder="Upload Image"
+                  (change)="fileProgress($event)"
+                />
+
+                <!-- <input  type="file" id="file" (change)="handleFileInput($event.target.files)" class="upload-input" placeholder="Upload Photo"/> -->
+                <!-- <p-fileUpload
+                  #fubauto
+                  mode="basic"
+                  name="fileListItem[]"
+                  url="{{ serverPath }}/api/JobCandidate/uploadImage?Id=13&token={{ token }}"
+                  accept="image/*"
+                  maxFileSize="1000000"
+                  (onUpload)="onBasicUploadAuto($event)"
+                  [auto]="true"
+                  chooseLabel=""
+                  (onSelect)="validateFileSize($event, fubauto.maxFileSize)"
+                  [style]="{
+                    'vertical-align': 'bottom',
+                    width: '30px',
+                    height: '30px',
+                    padding: '12px 18px'
+                  }"
+                  styleClass="upload-icon"
+                ></p-fileUpload> -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--  -->
+      </div>
+
+      <div class="row mt-2">
+        <div class="col-md-9">
+          <div class="row">
+            <div class="col-sm-2 exp-setting"><label>Experience:</label></div>
+            <div class="col-sm-9">
+              <div
+                class="row"
+                (focus)="incrementItemCount(i)"
+                *ngFor="
+                  let experience of career.JobCandidateExperiences;
+                  let i = index
+                "
+              >
+                <div class="col-sm-3">
+                  <st-text-field
+                    [(field)]="experience.JobCandidateExperienceCompanyName"
+                    (inputFieldValueChange)="
+                      experience.JobCandidateExperienceCompanyName = $event
+                    "
+                    placeholder="Organization"
+                  ></st-text-field>
+                </div>
+                <div class="col-sm-3">
+                  <st-text-field
+                    [(field)]="experience.JobCandidateExperienceJobTitle"
+                    (inputFieldValueChange)="
+                      experience.JobCandidateExperienceJobTitle = $event
+                    "
+                    placeholder="Designation"
+                  ></st-text-field>
+                </div>
+                <div class="col-sm-3">
+                  <st-text-field
+                    [(field)]="experience.JobCandidateExperienceDurationPeriod"
+                    (inputFieldValueChange)="
+                      experience.JobCandidateExperienceDurationPeriod = $event
+                    "
+                    placeholder="Duration"
+                  ></st-text-field>
+                </div>
+                <st-select-field
+                  class="pl-3"
+                  [(field)]="
+                    experience.JobCandidateExperienceDurationPeriodType
+                  "
+                  (inputFieldValueChange)="
+                    experience.JobCandidateExperienceDurationPeriodType = $event
+                  "
+                  [options]="durationTypeList"
+                ></st-select-field>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3"></div>
+      </div>
+    </ng-template>
+
+    <ng-template #mobileCareerFormTemplate>
+      <!-- FOR FIELDS -->
+      <div class="row">
+        <div class="col-sm-4"><label>First Name:</label></div>
+        <div class="col-sm-8">
+          <st-text-field
+            [(field)]="career.JobCandidateFirstName"
+            (inputFieldValueChange)="career.JobCandidateFirstName = $event"
+          ></st-text-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4"><label>Last Name:</label></div>
+        <div class="col-sm-8">
+          <st-text-field
+            [(field)]="career.JobCandidateLastName"
+            (inputFieldValueChange)="career.JobCandidateLastName = $event"
+          ></st-text-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4"><label>D.o.B:</label></div>
+        <div class="col-sm-8">
+          <st-text-field
+            [(field)]="career.JobCandidateDOB"
+            (inputFieldValueChange)="career.JobCandidateDOB = $event"
+            placeholder="DD/MM/YYYY"
+          ></st-text-field>
+        </div>
+      </div>
+      <div class="row pb-2">
+        <div class="col-sm-4"><label>Gender:</label></div>
+        <div class="col-sm-8">
+          <st-select-field
+            [(field)]="career.JobCandidateGender"
+            (inputFieldValueChange)="career.JobCandidateGender = $event"
+            [options]="genderList"
+          ></st-select-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4"><label>CNIC Number:</label></div>
+        <div class="col-sm-8">
+          <st-text-field
+            [(field)]="career.JobCandidateNationalIdNo"
+            (inputFieldValueChange)="career.JobCandidateNationalIdNo = $event"
+            placeholder="#####-#######-#"
+          ></st-text-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4"><label>Cell Number:</label></div>
+        <div class="col-sm-8">
+          <st-text-field
+            [(field)]="career.JobCandidateContact.JobCandidateContactMobileNo"
+            (inputFieldValueChange)="
+              career.JobCandidateContact.JobCandidateContactMobileNo = $event
+            "
+          ></st-text-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4"><label>Email:</label></div>
+        <div class="col-sm-8">
+          <st-text-field
+            [(field)]="
+              career.JobCandidateContact.JobCandidateContactPersonalEmail
+            "
+            (inputFieldValueChange)="
+              career.JobCandidateContact.JobCandidateContactPersonalEmail = $event
+            "
+          ></st-text-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4"><label>Qualification:</label></div>
+        <div class="col-sm-8">
+          <st-text-field
+            [(field)]="career.JobCandidateEducation"
+            (inputFieldValueChange)="career.JobCandidateEducation = $event"
+          ></st-text-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4"><label>Job Title:</label></div>
+        <div class="col-sm-8">
+          <st-select-field
+            [(field)]="career.CurrentJobTitle"
+            (inputFieldValueChange)="career.CurrentJobTitle = $event"
+            [options]="jobTitleList"
+          ></st-select-field>
+        </div>
+      </div>
+       <div class="row mt-2 only-tablet-view" style="flex-wrap: initial!important;">
+          <div class="col-sm-2 exp-setting"><label>Experience:</label></div>
+            <div class="col-sm-9">
+              <div class="row" style="flex-wrap: initial!important;" (focus)="incrementItemCount(i)" *ngFor="let experience of career.JobCandidateExperiences; let i=index;">
+                <div class="col-sm-3"><st-text-field [(field)]="experience.JobCandidateExperienceCompanyName" (inputFieldValueChange)="experience.JobCandidateExperienceCompanyName = $event;" placeholder="Organization"></st-text-field></div>
+                <div class="col-sm-3"><st-text-field [(field)]="experience.JobCandidateExperienceJobTitle" (inputFieldValueChange)="experience.JobCandidateExperienceJobTitle = $event;" placeholder="Designation"></st-text-field></div>
+                <div class="col-sm-3"><st-text-field [(field)]="experience.JobCandidateExperienceDurationPeriod" (inputFieldValueChange)="experience.JobCandidateExperienceDurationPeriod = $event;" placeholder="Duration"></st-text-field></div>
+                <st-select-field class="pl-3" [(field)]="experience.JobCandidateExperienceDurationPeriodType" (inputFieldValueChange)="experience.JobCandidateExperienceDurationPeriodType = $event;" [options]="durationTypeList"></st-select-field>
+              </div>
+            </div>
+        </div>
+        <div class="row mt-2 only-mobile-view">
+          <div class="col-sm-2 exp-setting"><label>Experience:</label></div>
+            <div class="col-sm-9">
+              <div class="row" (focus)="incrementItemCount(i)" *ngFor="let experience of career.JobCandidateExperiences; let i=index;">
+                <div class="col-sm-3"><st-text-field [(field)]="experience.JobCandidateExperienceCompanyName" (inputFieldValueChange)="experience.JobCandidateExperienceCompanyName = $event;" placeholder="Organization"></st-text-field></div>
+                <div class="col-sm-3"><st-text-field [(field)]="experience.JobCandidateExperienceJobTitle" (inputFieldValueChange)="experience.JobCandidateExperienceJobTitle = $event;" placeholder="Designation"></st-text-field></div>
+                <div class="col-sm-3"><st-text-field [(field)]="experience.JobCandidateExperienceDurationPeriod" (inputFieldValueChange)="experience.JobCandidateExperienceDurationPeriod = $event;" placeholder="Duration"></st-text-field></div>
+                <st-select-field class="pl-3" [(field)]="experience.JobCandidateExperienceDurationPeriodType" (inputFieldValueChange)="experience.JobCandidateExperienceDurationPeriodType = $event;" [options]="durationTypeList"></st-select-field>
+              </div>
+            </div>
+        </div>
+      <div class="row upload-profile">
+        <div class="col-sm-6 offset-5">
+          <div class="dropzone">
+            <img src="assets/images/upload.svg" class="upload-icon" />
+            <div class="image-text">Upload Image</div>
+            <input
+              type="file"
+              autocomplete="off"
+              id="file"
+              name="image"
+              class="upload-input"
+              placeholder="Upload Image"
+              (change)="fileProgress($event)"
+            />
+
+            <!-- <input  type="file" id="file" (change)="handleFileInput($event.target.files)" class="upload-input" placeholder="Upload Photo"/> -->
+            <!-- <p-fileUpload
+                  #fubauto
+                  mode="basic"
+                  name="fileListItem[]"
+                  url="{{ serverPath }}/api/JobCandidate/uploadImage?Id=13&token={{ token }}"
+                  accept="image/*"
+                  maxFileSize="1000000"
+                  (onUpload)="onBasicUploadAuto($event)"
+                  [auto]="true"
+                  chooseLabel=""
+                  (onSelect)="validateFileSize($event, fubauto.maxFileSize)"
+                  [style]="{
+                    'vertical-align': 'bottom',
+                    width: '30px',
+                    height: '30px',
+                    padding: '12px 18px'
+                  }"
+                  styleClass="upload-icon"
+                ></p-fileUpload> -->
+          </div>
+        </div>
+      </div>
+
+     
+    </ng-template>
+
+    <div class="row mt-3">
+      <div class="col-sm-* offset-sm-4 mr-1">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+          size="sm"
+          mdbWavesEffect
+          (click)="cancelApplyNow()"
+          style="width: 100%;"
+        >
+          Cancel
+        </button>
+      </div>
+
+      <div class="col-sm-* ml-1">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+          size="sm"
+          mdbWavesEffect
+          (click)="addCareer()"
+          style="width: 100%;"
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</div>
+<p-toast position="center" key="apply"></p-toast>

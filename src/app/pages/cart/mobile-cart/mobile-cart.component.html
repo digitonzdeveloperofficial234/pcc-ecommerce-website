@@ -1,0 +1,182 @@
+<div class="container" style="border: 1px solid #e7e7e7;">
+  <span class="summary">Summary</span>
+  <span class="d-block items-in-cart"
+    >Items in cart: {{ cartService.getCartDetailItemsTotal() }}</span
+  >
+  <hr class="p-0 mt-2 mb-2" />
+  <div
+    class="trolley-order-summary--guide-price-row row mt-2 mb-2"
+    style="flex-wrap: initial;"
+  >
+    <div class="guide-price-label col-sm-6">
+      <span>Guided price</span>
+    </div>
+    <div class="guide-price col-sm-6 text-right">
+      <span data-auto="price-value" class="value"
+        >Rs {{ cartService.getTotalAmount() }}</span
+      >
+    </div>
+  </div>
+</div>
+
+<div
+  class="mt-3"
+  style="border: 1px solid #e7e7e7;"
+  *ngFor="let cartDetail of cartService.cartDetailList"
+>
+  <div class="col-sm-12 p-0">
+    <mdb-card class="">
+      <div
+        class="view overlay waves-light image-padding image-height"
+        mdbWavesEffect
+      >
+        <div>
+          <mdb-icon
+            fas
+            icon="times"
+            [ngClass]="[stPrimaryColor, 'p-2', 'total-value']"
+            style="color: #fff; float: right;"
+            (click)="cartService.removeCartDetailItem(cartDetail)"
+          ></mdb-icon>
+        </div>
+        <div>
+          <mdb-card-img
+            src="{{ cartDetail.newImageUrl }}"
+            alt="Card image cap"
+          ></mdb-card-img>
+          <!-- <a>
+                <div class="mask rgba-white-slight" ></div>
+              </a> -->
+        </div>
+      </div>
+      <mdb-card-body>
+        <mdb-card-title>
+          <div class="row" style="flex-wrap: initial;">
+            <div class="col-sm-6 text-left">
+              <b>Rs. {{ cartDetail.Item.ItemCurSale }}</b>
+            </div>
+            <div class="col-sm-6 text-right">
+              <b
+                ><span class="total-heading">Total:</span> Rs.
+                {{
+                  cartDetail.Item.ItemCurSale *
+                    cartService.getLineItemQty(cartDetail.Item)
+                }}</b
+              >
+            </div>
+          </div>
+        </mdb-card-title>
+        <mdb-card-text>
+          <div class="d-block itemNameHeight">
+            {{ cartDetail.Item.ItemName }}
+          </div>
+        </mdb-card-text>
+
+        <div
+          *ngIf="!isItemInCart(cartDetail.Item)"
+          class="row"
+          align="center"
+          style="margin: 0; padding: 0; flex-wrap: inherit !important;"
+        >
+          <div class="col-sm-10" style="margin: 0; padding: 0px;">
+            <button
+              class="block"
+              (click)="addToCart(cartDetail.Item)"
+              style="
+                font-size: 12px;
+                font-family: Celias, Helvetica;
+                padding: 5px;
+              "
+              [ngClass]="[stPrimaryAccentColor4]"
+            >
+              ADD
+            </button>
+          </div>
+          <div class="col-sm-2" style="margin: 0; padding: 0;">
+            <button
+              class="block"
+              (click)="addToCart(cartDetail.Item)"
+              style="
+                font-size: 12px;
+                font-family: Celias, Helvetica;
+                padding: 5px;
+              "
+              [ngClass]="[stPrimaryDarkColor4]"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div
+          *ngIf="isItemInCart(cartDetail.Item)"
+          class="row"
+          align="center"
+          style="margin: 0; padding: 0; flex-wrap: inherit !important;"
+        >
+          <div class="col-sm-2" style="margin: 0; padding: 0px;">
+            <button
+              class="block"
+              (click)="cartService.decrementLineItemDetailQty(cartDetail.Item)"
+              style="
+                font-size: 12px;
+                font-family: Celias, Helvetica;
+                padding: 5px;
+              "
+              [ngClass]="[stPrimaryDarkColor4]"
+            >
+              -
+            </button>
+          </div>
+          <div class="col-sm-8" style="margin: 0; padding: 0;">
+            <label>{{ cartService.getLineItemQty(cartDetail.Item) }}</label>
+          </div>
+
+          <div class="col-sm-2" style="margin: 0; padding: 0;">
+            <button
+              class="block"
+              (click)="cartService.incrementLineItemDetailQty(cartDetail.Item)"
+              style="
+                font-size: 12px;
+                font-family: Celias, Helvetica;
+                padding: 5px;
+              "
+              [ngClass]="[stPrimaryDarkColor4]"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </mdb-card-body>
+    </mdb-card>
+  </div>
+</div>
+
+<div class="text-center">
+  <!-- <button
+    mdbBtn
+    type="button"
+    [ngClass]="[stPrimaryColor, 'text-center']"
+    [ngStyle]="{ color: '#fff' }"
+    size="md"
+    mdbWavesEffect
+    [disabled]="!isAnyItemInCart()"
+    (click)="emptyCart()"
+    style="width: 95%;"
+  >
+    Empty Cart
+  </button> -->
+  <button
+    mdbBtn
+    type="button"
+    [ngClass]="[stPrimaryColor, 'text-center']"
+    [ngStyle]="{ color: '#fff' }"
+    size="md"
+    mdbWavesEffect
+    [disabled]="!isAnyItemInCart()"
+    (click)="checkout()"
+    style="width: 95%;"
+  >
+    Checkout
+  </button>
+</div>

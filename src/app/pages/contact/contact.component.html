@@ -1,0 +1,126 @@
+<div class="st-padding-rl contact-us">
+  
+  <div class="container mt-1 cu-section" style="background-color: #fff;">
+    <div class="home-category-info-header text-center pt-2">
+      <h2 class="d-inline" style="font-weight: 500;">{{getTitle()}}</h2>
+    </div>
+
+    <div class="row p-0 m-0">
+      <div class="col-sm-3">
+        <label class="pt-3">Your Name</label>
+      </div>
+      <div class="col-sm-5">
+        <div class="md-form p-0 m-0">
+          <input
+            mdbInput
+            autocomplete="off"
+            type="text"
+            [(ngModel)]="contactForm.ContactUsName"
+            name="fname"
+            id="form1"
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0">
+      <div class="col-sm-3">
+        <label class="pt-3">Mobile No</label>
+      </div>
+      <div class="col-sm-5">
+        <div class="md-form p-0 m-0">
+          <input
+            mdbInput
+            autocomplete="off"
+            type="text"
+            [(ngModel)]="contactForm.ContactUsMobileNumber"
+            name="fname"
+            id="form1"
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0">
+      <div class="col-sm-3">
+        <label class="pt-3">Your Email</label>
+      </div>
+      <div class="col-sm-5">
+        <div class="md-form p-0 m-0">
+          <input
+            mdbInput
+            autocomplete="off"
+            type="text"
+            [(ngModel)]="contactForm.ContactUsEmail"
+            name="fname"
+            id="form1"
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0">
+      <div class="col-sm-3">
+        <label class="pt-3">Relevant Store</label>
+      </div>
+      <div class="col-sm-5">
+        <div class="md-form p-0 m-0">
+          <select
+            class="browser-default custom-select select-setting mb-4"
+            name="CartDeliveryCity"
+            [(ngModel)]="contactForm.ContactUsLocationId"
+          >
+            <option [value]="null" disabled>Select Store</option>
+            <option
+              *ngFor="let store of stores"
+              value="{{ store.LocationId }}"
+              selected
+              >{{ store.label }}</option
+            >
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0">
+      <div class="col-sm-3">
+        <label class="pt-3">Message</label>
+      </div>
+      <div class="col-sm-5">
+        <div class="md-form p-0 m-0">
+          <textarea
+            [(ngModel)]="contactForm.ContactUsMessage"
+            name="fname"
+            autocomplete="off"
+            placeholder="Message"
+            id="form1"
+            class="form-control pl-1"
+            rows="5"
+          >
+          </textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0">
+      <div class="col-sm-* offset-4">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+          size="sm"
+          mdbWavesEffect
+          (click)="contactUs()"
+          style="width: 100%;"
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<p-toast position="center" key="contact"></p-toast>

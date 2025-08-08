@@ -1,0 +1,18 @@
+<!-- <item-class-carousel-v1 [itemClasses]="itemClasses"(onItemClicked)="itemClassClicked($event)"></item-class-carousel-v1> -->
+<!-- <home-carousel></home-carousel> -->
+<!-- <home-advertisement></home-advertisement> -->
+
+<div class="wrapper">
+  <greeting></greeting>
+  <!-- <navbar2></navbar2> -->
+  <!-- <navbar4 [itemClasses]="itemClassesWithChildren"></navbar4> -->
+
+  <home-carousel></home-carousel>
+  <own-brands *ngIf="!navbarService.getLoginOpitonStatus()"></own-brands>
+  <more-from *ngIf="!navbarService.getLoginOpitonStatus()"></more-from>
+  <more-store [itemClasses]="itemClasses"(onItemClicked)="itemClassClicked($event)" *ngIf="navbarService.getLoginOpitonStatus()"></more-store>
+  <popular-items *ngIf="navbarService.getLoginOpitonStatus()"></popular-items>
+  <!-- <new-arrivals></new-arrivals> -->
+  <!-- <hot-items></hot-items> -->
+  <!-- <item-class-panel-v1 [itemClasses]="itemClasses"></item-class-panel-v1> -->
+</div>

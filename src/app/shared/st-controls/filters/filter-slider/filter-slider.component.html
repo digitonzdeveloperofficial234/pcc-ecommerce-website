@@ -1,0 +1,27 @@
+<div class="mt-2">
+  <span class="filter-heading-style">
+    Price Range
+  </span>
+  <div class="progress progress-lg">
+    <div class="progress-bar" [ngClass]="[stPrimaryAccentColor1]">
+      <p-slider
+        [(ngModel)]="rangeValues"
+        [style]="{ width: '17em' }"
+        [range]="true"
+        (onSlideEnd)="priceChange($event)"
+        [min]="0"
+        [max]="50000"
+        [step]="100"
+      ></p-slider>
+    </div>
+  </div>
+  <div class="pt-2 text-center">
+    <b
+      >Rs.<span id="value-lower">{{ rangeValues[0] }}</span> - Rs.<span
+        id="value-upper"
+        >{{ rangeValues[1] }}</span
+      ></b
+    >
+  </div>
+</div>
+<!-- [style]="{'width':'7rem', 'color':'#63c2de'</div>}" -->

@@ -1,0 +1,17 @@
+<!-- <div class="btn-group" mdbDropdown>
+    <button type="button" mdbBtn color="danger" class="waves-light" mdbWavesEffect></button>
+    <button type="button" mdbDropdownToggle mdbBtn color="danger"
+        class="dropdown-toggle dropdown-toggle-split px-3 waves-light" mdbWavesEffect>{{value}}</button>
+    <div class="dropdown-menu">
+        <li class="dropdown-item" *ngFor="let item of items">{{item.label}}</li>
+      
+    </div>
+</div> -->
+
+<p-dropdown
+  [options]="items"
+  [(ngModel)]="selectedFilter"
+  (onChange)="sortByPrice(selectedFilter)"
+  placeholder="Sort By Price"
+  [showClear]="true"
+></p-dropdown>

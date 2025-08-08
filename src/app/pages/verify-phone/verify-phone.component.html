@@ -1,0 +1,151 @@
+<div class="container mt-3 mb-3 login-form">
+  <p-blockUI [blocked]="isLoading" ></p-blockUI>
+  <div *ngIf="isLoading" 
+    style="text-align: center;position: absolute;left: 50%;z-index: 100000;">
+    <p-progressSpinner ></p-progressSpinner>
+  </div>
+
+  <p-toast baseZIndex="2000" position="bottom-right" key="verify-phone"></p-toast>  
+  <!-- [target]="{{loadingTarget}}" -->
+  <!-- Default form register -->
+  <form
+    class="text-center border border-light"
+    #form="ngForm"
+    autocomplete="off"
+  >
+    <div class="row mt-3 mb-3" #phone *ngIf="!tokenSMS">
+      <div class="col-sm-12 col-md-6 col-lg-6 offset-sm-3">
+        <p class="h4 mb-4">Register your mobile number</p>
+        <!-- Phone number -->
+        <input
+            type="text"
+            id="CustomerPhone1"
+            style="text-align: center;"
+            class="form-control"
+            placeholder="Phone number"
+            name="CustomerPhone1"
+            [(ngModel)]="CustomerPhone1"
+            required
+            #customerPhone1="ngModel"
+            required
+          />
+        <div
+          *ngIf="customerPhone1.touched && customerPhone1.invalid"
+          class="invalid-feedback"
+        >
+          <div *ngIf="customerPhone1.errors.required">Phone Number is required</div>
+          </div>
+          <small
+            id="defaultRegisterFormPasswordHelpBlock"
+            class="form-text text-muted mb-4"
+          >
+            A valid phone number. 923XXXXXXXXX
+          </small>
+  
+        
+
+          
+        <!-- Sign up button -->
+        <button 
+          mdbBtn
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff' }"
+          [disabled]="tokenSMS || isLoading"
+          block="true"
+          class="m-0 mt-4"
+          type="submit"
+          (click)="verifyPhoneSendSMS(form.value)"
+        >
+          Send SMS
+        </button>
+      </div>
+
+    </div>
+
+    <div class="row mt-3 mb-3" *ngIf="tokenSMS" #smscode>
+      <div class="col-sm-12 col-md-6 col-lg-6 offset-sm-3" >
+        <p class="h4 mb-4">Enter verfication code</p>
+        <!-- Phone number -->
+        <input
+            type="text"
+            id="codeSMS"
+            class="form-control"
+            placeholder="Code"
+            maxlength="10"
+            name="codeSMS"
+            style="text-align: center;font-size: xx-large;"
+            [(ngModel)]="codeSMS"
+            required
+            #CodeSMS="ngModel"
+            required
+          />
+        <div
+          *ngIf="CodeSMS.touched && CodeSMS.invalid"
+          class="invalid-feedback"
+        >
+          <div *ngIf="CodeSMS.errors.required">Enter the code your received through SMS</div>
+          </div>
+          <small
+            id="defaultRegisterFormPasswordHelpBlock"
+            class="form-text text-muted mb-4"
+          >
+            Code sent to your mobile no. {{this.phoneNo}} 
+            <button
+              class=""
+              (click)="changeNumber()"
+              style="
+                font-size: 10px;
+                font-family: Celias, Helvetica;
+                padding: 2px;
+              "
+              [ngClass]="[stPrimaryDarkColor4]"
+            >Change Number</button>
+  
+          </small>
+
+
+
+          <div >
+            <button
+            mdbBtn
+            [ngClass]="[stPrimaryColor]"
+            [ngStyle]="{ color: '#fff' }"
+            [disabled]="isLoading"
+            block="true"
+            class="m-0 mt-4"
+            type="submit"
+            (click)="verifyPhoneGetToken(form.value)"
+          >
+    
+          <!-- (click)="verifyPhoneGetToken(form.value)" -->
+          
+            Verify Code
+          </button>
+      
+          </div>
+    
+    
+      </div>
+        <!-- Social register -->
+        <!-- <p>or sign up with:</p>
+    
+        <a type="button" class="mx-2" [ngClass]="[stPrimaryColor + '-text']">
+          <mdb-icon fab icon="facebook"></mdb-icon>
+        </a>
+        <a type="button" class="mx-2" [ngClass]="[stPrimaryColor + '-text']">
+          <mdb-icon fab icon="twitter"></mdb-icon>
+        </a>
+        <a type="button" class="mx-2" [ngClass]="[stPrimaryColor + '-text']">
+          <mdb-icon fab icon="linkedin"></mdb-icon>
+        </a>
+        <a type="button" class="mx-2" [ngClass]="[stPrimaryColor + '-text']">
+          <mdb-icon fab icon="github"></mdb-icon>
+        </a> -->
+    
+    
+        <!-- Terms of service -->
+    </div>
+
+  </form>
+  <!-- Default form register -->
+</div>

@@ -1,0 +1,23 @@
+.vendor {
+  label {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  select {
+      width: 103%;
+  }
+}
+
+.vendor-header {
+  width: 100%;
+  height: 58px;
+  overflow: hidden;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.textarea-setting {
+    border-radius: 15px;
+    width: 103%;
+    font-size: 13px;
+}

@@ -1,0 +1,295 @@
+<!-- <div
+  class="search-results"
+  infiniteScroll
+  [infiniteScrollDistance]="2"
+  [infiniteScrollThrottle]="50"
+  (scrolled)="onScroll()"
+> -->
+  <div class="card-deck row">
+    <!-- <mdb-card class="p-3 col-sm-12 col-md-4 col-lg-4" *ngFor="let item of items">
+        <div class="view overlay waves-light image-height" mdbWavesEffect>
+          <mdb-card-img
+            src="{{item.newImageUrl}}"
+            alt="{{ item.limitedName }}"
+          ></mdb-card-img>
+          <a>
+            <div class="mask rgba-white-slight"></div>
+          </a>
+        </div>
+        <mdb-card-body>
+          <mdb-card-title>
+            <h4 class="d-inline item-name">{{ item.limitedName }}  </h4> <span class="float-right"><b>Rs. {{item.ItemCurSale}}</b></span>
+          </mdb-card-title>
+          <mdb-card-text>
+          {{ item.limitedDescription}}
+          </mdb-card-text>
+          <div class="d-flex flex-row">
+            <div class="p-6">
+              <button
+                mdbBtn
+                type="button"
+                color="primary"
+                [gradient]="stGradientColor"
+                size="sm"
+                mdbWavesEffect
+                (click)="addToCart(item)"
+              >
+                <mdb-icon class="button-icon" fas icon="cart-plus"></mdb-icon>
+              </button>
+            </div>
+            <div class="p-6">
+              <button
+                mdbBtn
+                type="button"
+                class="float-right"
+                [color]="stPrimaryColor"
+                size="sm"
+                mdbWavesEffect
+                (click)="viewProductDetail(item)"
+              >
+                <mdb-icon class="button-icon" fas icon="eye"></mdb-icon>
+              </button>
+            </div>
+          </div>
+        </mdb-card-body>
+      </mdb-card>
+       -->
+    <div class="col-md-3 col-lg-3 col-sm-6 p-0" *ngFor="let item of items">
+      <mdb-card class="p-1 m-1">
+        <div
+          class="view overlay waves-light image-padding image-height"
+          (click)="viewProductDetail(item)"
+          mdbWavesEffect
+        >
+          <!-- <mdb-badge pill="true" [ngClass]="[stPrimaryColor, 'p-2', 'mb-1']">
+            20% OFF
+          </mdb-badge> -->
+          <mdb-card-img
+          
+            src="{{ item.newImageUrl }}"
+            alt="Card image cap"
+          ></mdb-card-img>
+          <a>
+            <div class="mask rgba-white-slight"></div>
+          </a>
+        </div>
+        <mdb-card-body>
+          <mdb-card-title>
+            <span class="d-block"
+              ><b>Rs. {{ item.ItemCurSale }}</b></span
+            >
+          </mdb-card-title>
+          <mdb-card-text>
+            <div class="d-block text-style"> {{ item.ItemLimitedNameShop }} </div>
+            <span class="d-block text-style delivery-text-style">
+              <mdb-icon fas icon="motorcycle"></mdb-icon> Express: Same Day
+              Delivery
+            </span>
+            <span class="d-block text-style delivery-text-style">
+              <mdb-icon fas icon="truck"></mdb-icon> Standard: Next Day Delivery
+            </span>
+          </mdb-card-text>
+
+          <div
+            *ngIf="!isItemInCart(item)"
+            class="row"
+            align="center"
+            style="margin: 0; padding: 0; flex-wrap: inherit !important;"
+          >
+            <div class="col-sm-10" style="margin: 0; padding: 0px;">
+              <button
+                class="block"
+                (click)="addToCart(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryAccentColor4]"
+              >
+                ADD
+              </button>
+            </div>
+            <div class="col-sm-2" style="margin: 0; padding: 0;">
+              <button
+                class="block"
+                (click)="addToCart(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div
+            *ngIf="isItemInCart(item)"
+            class="row"
+            align="center"
+            style="margin: 0; padding: 0; flex-wrap: inherit !important;"
+          >
+            <div class="col-sm-2" style="margin: 0; padding: 0px;">
+              <button
+                class="block"
+                (click)="cartService.decrementLineItemDetailQty(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+
+              >
+                -
+              </button>
+            </div>
+            <div class="col-sm-8" style="margin: 0; padding: 0;">
+              <label>{{ cartService.getLineItemQty(item) }}</label>
+            </div>
+
+            <div class="col-sm-2" style="margin: 0; padding: 0;">
+              <button
+                class="block"
+                (click)="cartService.incrementLineItemDetailQty(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </mdb-card-body>
+      </mdb-card>
+    </div>
+
+    <!-- <p-virtualScroller [value]="items" scrollHeight="500px" [itemSize]="4" [rows]="4" [cache]="false" 
+    [lazy]="true" (onLazyLoad)="loadItemsLazy($event)" [totalRecords]="totalLazyItemsLength">
+    <ng-template let-item pTemplate="item">
+      <mdb-card class="p-1 m-1">
+        <div
+          class="view overlay waves-light image-height"
+          (click)="viewProductDetail(item)"
+          mdbWavesEffect
+        >
+          <mdb-badge pill="true" [ngClass]="[stPrimaryColor, 'p-2', 'mb-1']">
+            20% OFF
+          </mdb-badge>
+          <mdb-card-img
+            src="{{ item.newImageUrl }}"
+            alt="Card image cap"
+          ></mdb-card-img>
+          <a>
+            <div class="mask rgba-white-slight"></div>
+          </a>
+        </div>
+        <mdb-card-body>
+          <mdb-card-title>
+            <span class="d-block"
+              ><b>Rs. {{ item.ItemCurSale }}</b></span
+            >
+          </mdb-card-title>
+          <mdb-card-text>
+            <span class="d-block"> {{ item.ItemLimitedNameShop }} </span>
+            <span class="d-block delivery-text-style">
+              <mdb-icon fas icon="motorcycle"></mdb-icon> Express: Same Day
+              Delivery
+            </span>
+            <span class="d-block delivery-text-style">
+              <mdb-icon fas icon="truck"></mdb-icon> Standard: Next Day Delivery
+            </span>
+          </mdb-card-text>
+          
+          <div
+            *ngIf="!isItemInCart(item)"
+            class="row"
+            align="center"
+            style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+          >
+            <div class="col-sm-10" style="margin: 0;padding: 0px;">
+              <button
+                class="block"
+                (click)="addToCart(item)"
+                style="font-size: 12px;font-family: Celias, Helvetica;;padding:5px"
+              >
+                ADD
+              </button>
+            </div>
+            <div class="col-sm-2" style="margin: 0;padding: 0;">
+              <button
+                class="block"
+                (click)="addToCart(item)"
+                style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;background-color: #2c9831;"
+              >
+                +
+              </button>
+            </div>
+          </div>
+  
+          <div
+            *ngIf="isItemInCart(item)"
+            class="row"
+            align="center"
+            style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+          >
+            <div class="col-sm-2" style="margin: 0;padding: 0px;">
+              <button
+                class="block"
+                (click)="cartService.decrementLineItemDetailQty(item)"
+                style="font-size: 12px;font-family: Celias, Helvetica;padding:5px"
+              >
+                -
+              </button>
+            </div>
+            <div class="col-sm-8" style="margin: 0;padding: 0;">
+              <label>{{ cartService.getLineItemQty(item) }}</label>
+            </div>
+  
+            <div class="col-sm-2" style="margin: 0;padding: 0;">
+              <button
+                class="block"
+                (click)="cartService.incrementLineItemDetailQty(item)"
+                style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </mdb-card-body>
+      </mdb-card>
+    </ng-template>
+    <ng-template let-item pTemplate="loadingItem">
+        Loading...
+    </ng-template>
+</p-virtualScroller> -->
+  </div>
+<!-- </div> -->
+
+<p-dialog
+  header="Login"
+  showHeader="false"
+  *ngIf="displayLoginForm"
+  [(visible)]="displayLoginForm"
+  [modal]="true"
+  [responsive]="true"
+  [focusTrap]="true"
+  [maximizable]="false"
+  [blockScroll]="true"
+  [closable]="true"
+  baseZIndex="1000"
+  styleClass="mydialog"
+>
+  <login-core
+    isDialogLogin="true"
+    [cartDetailItem]="cartDetailItem"
+    (onLoginSuccess)="displayLoginForm = false"
+  ></login-core>
+</p-dialog>

@@ -1,0 +1,92 @@
+.cart-heading {
+  font-size: 15px;
+  height: 50px;
+  // padding: 20px 20px;
+  font-weight: 500;
+}
+.ui-sidebar-close {
+  color: #ffffff !important;
+  padding: 20px 20px;
+}
+
+.cart-label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cart-value {
+  font-size: 12px;
+}
+
+.heading-small {
+  color: #777474;
+  font-size: 12px;
+}
+.cart-image {
+  width: 90px;
+}
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 1;
+}
+
+.cart-items {
+  td,
+  th {
+    vertical-align: middle;
+  }
+}
+
+.delivery-to {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.delivery-address {
+  font-size: 12px;
+  color: grey;
+}
+
+.shop-list {
+  overflow-y: auto;
+  .list-group-item {
+    cursor: pointer;
+  }
+  .list-group-item2 {
+    font-size: 13px !important;
+  }
+}
+
+.cat-heading-style {
+  font-weight: 500;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+.address-input {
+  // width: -webkit-fill-available;
+  width: 75%!important;
+  padding-left: 3.75rem!important;
+  padding-top: 1rem!important;
+}
+
+.address-select {
+  width: 77%!important;
+  margin-left: 5.5rem!important;
+  border: none;
+  border-bottom:  solid #ced4da;
+}
+
+.address-icons {
+  i{
+    font-size: 1rem!important;
+  }
+  .prefix {
+    top: 0.75rem!important;
+  }
+}
+
+
+.ui-progress-spinner-svg {
+  top:800px;
+}

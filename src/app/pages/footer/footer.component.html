@@ -1,0 +1,804 @@
+<!-- Footer -->
+<footer
+  class="page-footer footer-copyright font-small"
+  style="background-color: rgba(194, 194, 194, 0.2); margin-top: 20px;"
+>
+  <!-- Footer Elements -->
+  <div class="container" [ngStyle]="{ color: stPrimaryHexColor }">
+    <!-- Footer Links -->
+    <div class="container text-center text-md-left">
+      <div class="web-footer">
+        <ng-content *ngTemplateOutlet="webFooterTemplate"></ng-content>
+      </div>
+
+      <ng-template #webFooterTemplate>
+        <div class="row">
+          <!-- Grid column -->
+          <div class="col-md-3 mx-auto">
+            <!-- Links -->
+            <h6 class="font-weight-bold mt-2 mb-2">
+              About PCC
+            </h6>
+
+            <ul class="list-unstyled">
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/about"
+                  >About us</a
+                >
+              </li>
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/career"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  [ngStyle]="{ color: stPrimaryHexColor }"
+                  routerLink="/contact/store-locator"
+                  >Store locator</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Grid column -->
+
+          <hr class="clearfix w-100 d-md-none" />
+
+          <!-- Grid column -->
+          <div class="col-md-3 mx-auto">
+            <!-- Links -->
+            <h6
+              [ngStyle]="{ color: stPrimaryHexColor }"
+              class="font-weight-bold mt-2 mb-2"
+            >
+              Why PCC
+            </h6>
+
+            <ul class="list-unstyled">
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" href="#/home"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" href="#/home"
+                  >Only at PCC</a
+                >
+              </li>
+
+              <!-- <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" 
+                routerLink="/terms/toc" 
+                  >Terms & conditions</a
+                  
+                >
+              </li> -->
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" 
+                routerLink="/terms/return-exchange" 
+                  >Return & exchange</a
+                  
+                >
+              </li>
+
+              
+            </ul>
+          </div>
+          <!-- Grid column -->
+
+          <hr class="clearfix w-100 d-md-none" />
+
+          <!-- Grid column -->
+          <div class="col-md-3 mx-auto">
+            <!-- Links -->
+            <h6 class="font-weight-bold mt-2 mb-2">Customer support</h6>
+
+            <ul class="list-unstyled">
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/contact/2"
+                  >Complaints</a
+                >
+              </li>
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/contact/3"
+                  >Suggestion</a
+                >
+              </li>
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/contact/4"
+                  >Wishlist</a
+                >
+              </li>
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" 
+                routerLink="/terms/toc" 
+                  >Terms & conditions</a
+                  
+                >
+              </li>
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" 
+                routerLink="/terms/privacy-policy" 
+                  >Privacy policy</a
+                  
+                >
+              </li>
+
+            </ul>
+          </div>
+          <!-- Grid column -->
+
+          <hr class="clearfix w-100 d-md-none" />
+
+          <!-- Grid column -->
+          <div class="col-md-3 mx-auto">
+            <!-- Links -->
+            <h6 class="font-weight-bold mt-2 mb-2">
+              Contacts
+            </h6>
+
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  [ngStyle]="{ color: stPrimaryHexColor }"
+                  class="d-block"
+                  href="tel:+923304060638">
+                  <i class="fas fa-phone-volume"></i>
+                  +92 3304060638</a>
+                <!-- <a [ngStyle]="{'color': stPrimaryHexColor}" href="#!" class="d-block">
+                <i class="fab fa-whatsapp"></i> 0330-4060637 
+              </a> -->
+              </li>
+              <li>
+                <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/vendor"
+                  >Become a vendor</a
+                >
+              </li>
+            </ul>
+            <div class="row">
+              <!-- Grid column -->
+              <div class="col-md-12">
+                <div class="flex-center">
+                  <!-- Facebook -->
+                  <a
+                    class="fb-ic"
+                    href="https://fb.com/Punjabcashandcarry/"
+                    style="padding-left: 5px;"
+                    target="_blank"
+                  >
+                    <!-- <mdb-icon
+                      fab
+                      icon="facebook"
+                      size="2x"
+                      class="p-1"
+                      [ngStyle]="{ color: stPrimaryHexColor }"
+                    ></mdb-icon> -->
+                    <img src="assets/images/fb.png" width="30px">
+                  </a>
+                  <!-- Twitter -->
+                  <a
+                    href="https://twitter.com/punjab_pcc"
+                    target="_blank"
+                    class="tw-ic"
+                    style="padding-left: 5px;"
+                  >
+                    <!-- <mdb-icon
+                      fab
+                      icon="twitter"
+                      size="2x"
+                      class="p-1"
+                      [ngStyle]="{ color: stPrimaryHexColor }"
+                    ></mdb-icon> -->
+                    <img src="assets/images/twitter.png" width="30px">
+
+                  </a>
+                  <!-- Google +-->
+                  <!-- <a class="gplus-ic">
+                  <mdb-icon
+                    fab
+                    fab
+                    icon="google-plus"
+                    size="2x"
+                    class="p-1"
+                    [ngStyle]="{'color': stPrimaryHexColor}"
+                  ></mdb-icon>
+                </a> -->
+                  <!--Linkedin -->
+                  <!-- <a class="li-ic">
+                  <mdb-icon
+                    fab
+                    icon="linkedin"
+                    size="2x"
+                    class="p-1"
+                    [ngStyle]="{'color': stPrimaryHexColor}"
+                  ></mdb-icon>
+                </a> -->
+                  <!--Instagram-->
+                  <a
+                    href="https://instagram.com/punjabcashandcarry"
+                    target="_blank"
+                    class="ins-ic"
+                    style="padding-left: 5px;"
+                  >
+                    <!-- <mdb-icon
+                      fab
+                      icon="instagram"
+                      size="2x"
+                      class="p-1"
+                      [ngStyle]="{ color: stPrimaryHexColor }"
+                    ></mdb-icon> -->
+                    <img src="assets/images/insta.png" width="30px">
+                  </a>
+                  <!--Pinterest-->
+                  <!-- <a class="pin-ic">
+                  <mdb-icon
+                    fab
+                    icon="pinterest"
+                    size="2x"
+                    class="p-1"
+                    [ngStyle]="{'color': stPrimaryHexColor}"
+                  ></mdb-icon>
+                </a> -->
+                </div>
+              </div>
+              <!-- Grid column -->
+            </div>
+          </div>
+          <!-- Grid column -->
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="mobile-footer pt-2 mt-2">
+      <ng-content *ngTemplateOutlet="mobileFooterTemplate"></ng-content>
+      <ng-template #mobileFooterTemplate>
+        <div class="row p-0 m-0 mt-3 mobile-footer">
+          <div class="col-sm-12">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <i
+                *ngIf="!isColOne"
+                class="fas fa-plus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColOne = !isColOne"
+              ></i>
+              <i
+                *ngIf="isColOne"
+                class="fas fa-minus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColOne = !isColOne"
+              ></i>
+              About PCC
+            </label>
+          </div>
+          <div class="col-sm-12" *ngIf="isColOne">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/about"
+                >About us</a
+              >
+            </label>
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/career"
+                >Careers</a
+              >
+            </label>
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a
+                [ngStyle]="{ color: stPrimaryHexColor }"
+                routerLink="/contact/store-locator"
+                >Store locator</a
+              >
+            </label>
+          </div>
+
+          <div class="col-sm-12">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <i
+                *ngIf="!isColTwo"
+                class="fas fa-plus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColTwo = !isColTwo"
+              ></i>
+              <i
+                *ngIf="isColTwo"
+                class="fas fa-minus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColTwo = !isColTwo"
+              ></i>
+              Why PCC
+            </label>
+          </div>
+          <div class="col-sm-12" *ngIf="isColTwo">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" href="#!">Services</a>
+            </label>
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" href="#/home"
+                >Only at PCC</a
+              >
+            </label>
+
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" 
+              routerLink="/terms/return-exchange" 
+                >Return & exchange policy</a
+              >
+            </label>
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" 
+              routerLink="/terms/privacy-policy" 
+                >Privacy policy</a
+              >
+            </label>
+
+          </div>
+
+          <div class="col-sm-12">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <i
+                *ngIf="!isColThree"
+                class="fas fa-plus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColThree = !isColThree"
+              ></i>
+              <i
+                *ngIf="isColThree"
+                class="fas fa-minus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColThree = !isColThree"
+              ></i>
+              Customer support
+            </label>
+          </div>
+          <div class="col-sm-12" *ngIf="isColThree">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }"  routerLink="/contact/2"
+                >Complaints</a
+              >
+            </label>
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }"  routerLink="/contact/3"
+                >Suggestion</a
+              >
+            </label>
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }"  routerLink="/contact/4"
+                >Wishlist</a
+              >
+            </label>
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" 
+              routerLink="/terms" 
+                >Terms & conditions</a
+              >
+            </label>
+          </div>
+
+          <div class="col-sm-12">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <i
+                *ngIf="!isColFour"
+                class="fas fa-plus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColFour = !isColFour"
+              ></i>
+              <i
+                *ngIf="isColFour"
+                class="fas fa-minus-circle p-1"
+                [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+                aria-hidden="true"
+                (click)="isColFour = !isColFour"
+              ></i>
+              Contacts
+            </label>
+          </div>
+          <div class="col-sm-12" *ngIf="isColFour">
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a
+                [ngStyle]="{ color: stPrimaryHexColor }"
+                class="d-block"
+                href="tel:+923304060638">
+                <i class="fas fa-phone-volume"></i> 3304060639
+              </a>
+            </label>
+
+            <label
+              [ngStyle]="{
+                border: 'none',
+                'border-bottom': '1px solid #ced4da',
+                cursor: 'pointer',
+                'font-size': '18px',
+                'font-weight': '600',
+                'background-color': 'rgba(254, 253, 253, 0.2)'
+              }"
+              class="form-control"
+            >
+              <a [ngStyle]="{ color: stPrimaryHexColor }" routerLink="/vendor"
+                >Become a vendor</a
+              >
+            </label>
+          </div>
+          <div class="col-sm-12">
+            <div class="row">
+              <!-- Grid column -->
+              <div class="col-md-12">
+                <div class="flex-center">
+                  <!-- Facebook -->
+                  <a
+                    class="fb-ic"
+                    href="https://fb.com/Punjabcashandcarry/"
+                    target="_blank"
+                    style="padding: 5px;"
+                  >
+                    <!-- <mdb-icon
+                      fab
+                      icon="facebook"
+                      size="2x"
+                      class="p-1"
+                      [ngStyle]="{ color: stPrimaryHexColor }"
+                    ></mdb-icon> -->
+                    <img src="assets/images/fb.png" width="30px">
+
+                  </a>
+                  <!-- Twitter -->
+                  <a
+                    href="https://twitter.com/punjab_pcc"
+                    target="_blank"
+                    class="tw-ic"
+                    style="padding: 5px;"
+                  >
+                    <!-- <mdb-icon
+                      fab
+                      icon="twitter"
+                      size="2x"
+                      class="p-1"
+                      [ngStyle]="{ color: stPrimaryHexColor }"
+                    ></mdb-icon> -->
+                    <img src="assets/images/twitter.png" width="30px">
+                  </a>
+                  <!-- Google +-->
+                  <!-- <a class="gplus-ic">
+                  <mdb-icon
+                    fab
+                    fab
+                    icon="google-plus"
+                    size="2x"
+                    class="p-1"
+                    [ngStyle]="{'color': stPrimaryHexColor}"
+                  ></mdb-icon>
+                </a> -->
+                  <!--Linkedin -->
+                  <!-- <a class="li-ic">
+                  <mdb-icon
+                    fab
+                    icon="linkedin"
+                    size="2x"
+                    class="p-1"
+                    [ngStyle]="{'color': stPrimaryHexColor}"
+                  ></mdb-icon>
+                </a> -->
+                  <!--Instagram-->
+                  <a
+                    href="https://instagram.com/punjabcashandcarry"
+                    target="_blank"
+                    style="padding: 5px;"
+                    class="ins-ic"
+                  >
+                    <!-- <mdb-icon
+                      fab
+                      icon="instagram"
+                      size="2x"
+                      class="p-1"
+                      [ngStyle]="{ color: stPrimaryHexColor }"
+                    ></mdb-icon> -->
+                    <img src="assets/images/insta.png" width="30px">
+                  </a>
+                  <!--Pinterest-->
+                  <!-- <a class="pin-ic">
+                  <mdb-icon
+                    fab
+                    icon="pinterest"
+                    size="2x"
+                    class="p-1"
+                    [ngStyle]="{'color': stPrimaryHexColor}"
+                  ></mdb-icon>
+                </a> -->
+                </div>
+              </div>
+              <!-- Grid column -->
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+    <!-- Footer Links -->
+    <!-- Grid row-->
+    <!-- <div class="row">
+      <div class="col-md-12 py-1">
+        <div class="mb-5 flex-center">
+          <a class="fb-ic">
+            <mdb-icon
+              fab
+              icon="facebook"
+              size="2x"
+              class=" mr-md-5 mr-3"
+              [ngStyle]="{'color': stPrimaryHexColor}"
+            ></mdb-icon>
+          </a>
+          <a class="tw-ic">
+            <mdb-icon
+              fab
+              icon="twitter"
+              size="2x"
+              class=" mr-md-5 mr-3"
+              [ngStyle]="{'color': stPrimaryHexColor}"
+            ></mdb-icon>
+          </a>
+          <a class="gplus-ic">
+            <mdb-icon
+              fab
+              fab
+              icon="google-plus"
+              size="2x"
+              class=" mr-md-5 mr-3"
+              [ngStyle]="{'color': stPrimaryHexColor}"
+            ></mdb-icon>
+          </a>
+          <a class="li-ic">
+            <mdb-icon
+              fab
+              icon="linkedin"
+              size="2x"
+              class=" mr-md-5 mr-3"
+              [ngStyle]="{'color': stPrimaryHexColor}"
+            ></mdb-icon>
+          </a>
+          <a class="ins-ic">
+            <mdb-icon
+              fab
+              icon="instagram"
+              size="2x"
+              class=" mr-md-5 mr-3"
+              [ngStyle]="{'color': stPrimaryHexColor}"
+            ></mdb-icon>
+          </a>
+          <a class="pin-ic">
+            <mdb-icon
+              fab
+              icon="pinterest"
+              size="2x"
+              class=" mr-md-5 mr-3"
+              [ngStyle]="{'color': stPrimaryHexColor}"
+            ></mdb-icon>
+          </a>
+        </div>
+      </div>
+    </div> -->
+  </div>
+  <!-- Footer Elements -->
+
+  <!-- Copyright -->
+  <!-- © 2020-2030 Copyright: -->
+
+  <div class="py-0" style="color: #000; background-color: #fff;font-size: smaller;">
+    ©
+    <!-- Developed & Maintained by: -->
+    <a href="http://ipos.net.pk/" target="_blank" style="color: #000;" class="stlink">IPOS.NET</a>
+    &nbsp;
+
+    <!-- <span>, </span>
+    <a href="http://softwaretechnologies.com.pk/" target="_blank" style="color: #000;"  class="stlink"
+      >Software Technologies</a
+    >
+
+    &nbsp;&nbsp; -->
+
+    <small>{{ getVer() }}</small>
+  </div>
+  <!-- Copyright -->
+
+  <!-- <a href="https://web.whatsapp.com/send?text=www.google.com" data-text="Take a look at this awesome website:" class="wa_btn wa_btn_s" style="display:none">Share1</a> -->
+  <!-- href="https://web.whatsapp.com/send?phone=00923304060637&text=Hello! I'm looking to buy some groceries." -->
+
+  <span class="web-whatsapp-link">
+    <a
+      style="z-index: 1000;"
+      href="whatsapp://send?phone=+923304060637&text=Hello! I'm looking to buy some groceries."
+      class="float"
+    >
+      <!-- <i class="fab fa-whatsapp my-float"></i> <span style="text-decoration: 'none'">Order via whatsapp</span> -->
+      <i class="fab fa-whatsapp my-float"></i>
+      <span style="text-decoration: 'none';">Help</span>
+    </a>
+  </span>
+
+  <span class="mobile-whatsapp-link">
+    <a
+      style="z-index: 1000;"
+      href="whatsapp://send?phone=+923304060637&text=Hello! I'm looking to buy some groceries."
+      class="float"
+      target="_blank"
+    >
+      <!-- <i class="fab fa-whatsapp my-float"></i> <span style="text-decoration: 'none'">Order via whatsapp</span> -->
+      <i class="fab fa-whatsapp my-float"></i>
+      <span style="text-decoration: 'none';">Help</span>
+    </a>
+  </span>
+
+  <!-- TODO: AN for mobile view  -->
+  <!-- <a href="https://web.whatsapp.com/send?phone=+923304060637&text=Hello! I'm looking to buy some groceries." data-text="Hello! I'm looking to buy some groceries.:" class="wa_btn wa_btn_s" style="display:none">Order Now</a> -->
+</footer>
+<!-- Footer -->

@@ -1,0 +1,111 @@
+
+
+
+<div id="outerWrap">
+  <div class="row m-0" id="layer1" style="width: -webkit-fill-available;">
+    <div class="navbar2 m-0" style="width: inherit;">
+      <div class="dropdown2 m-0">
+        <div  #_eref
+          class="dropdown2-content m-0"
+          [ngStyle]="{ display: showMegaMenu ? 'block' : 'none' }"
+        >
+          <div class="row m-0">
+            <div class="column" style="height: auto;">
+              <div style="background-color: #fff;">
+                <ul class="list-group list-group-flush itemClass-list">
+                  <li
+                    class="list-group-item"
+                    *ngFor="let itemClass of itemClasses"
+                    [ngStyle]="{
+                      'background-color': itemClass.backgroundColor,
+                      color: itemClass.color
+                    }"
+                    (click)="
+                      setLevel3List(itemClass);
+                      itemClass.toggleExpandIcon = !itemClass.toggleExpandIcon;
+                      adjustColor(itemClass, itemClasses)
+                    "
+                  >
+                    <span>{{ itemClass.label }} </span>
+                    <mdb-icon
+                      fas
+                      icon="angle-right"
+                      [ngClass]="['p-1', 'mr-2']"
+                      [ngStyle]="{
+                        color: stPrimaryHexColor,
+                        visibility:
+                          itemClass.children && itemClass.children.length > 0
+                            ? 'show'
+                            : 'hidden',
+                        float: 'right'
+                      }"
+                    ></mdb-icon>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="column" style="height: auto;">
+              <div style="background-color: #fff;">
+                <ul class="list-group list-group-flush itemClass-list">
+                  <li class="list-group-item" *ngIf="currentLevel2SelectedItem">
+                    <span style="font-weight: 600;" (click)="itemClassSelected(currentLevel2SelectedItem, 2)"
+                      >All {{ currentLevel2SelectedItem.label }}
+                    </span>
+                  </li>
+
+                  <li
+                    class="list-group-item"
+                    *ngFor="let itemClass of level3Items"
+                    [ngStyle]="{
+                      'background-color': itemClass.backgroundColor,
+                      color: itemClass.color
+                    }"
+                    (click)="
+                      setLevel4List(itemClass);
+                      itemClass.toggleExpandIcon = !itemClass.toggleExpandIcon;
+                      adjustColor(itemClass, level3Items)
+                    "
+                  >
+                    <span>{{ itemClass.label }} </span>
+                    <mdb-icon
+                      fas
+                      icon="angle-right"
+                      [ngClass]="['p-1', 'mr-2']"
+                      [ngStyle]="{
+                        color: stPrimaryHexColor,
+                        visibility:
+                          itemClass.children && itemClass.children.length > 0
+                            ? 'show'
+                            : 'hidden',
+                        float: 'right'
+                      }"
+                    ></mdb-icon>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="column" style="height: auto;">
+              <div style="background-color: #fff;">
+                <ul class="list-group list-group-flush itemClass-list">
+                  <li class="list-group-item" *ngIf="currentLevel3SelectedItem">
+                    <span style="font-weight: 600;" (click)="itemClassSelected(currentLevel3SelectedItem , 3)"
+                      >All {{ currentLevel3SelectedItem.label }}
+                    </span>
+                  </li>
+                  <li
+                    class="list-group-item"
+                    *ngFor="let itemClass of level4Items"
+                    (click)="itemClassSelected(itemClass, 4)"
+                  >
+                    <span>{{ itemClass.label }} </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <home-carousel></home-carousel> -->
+</div>

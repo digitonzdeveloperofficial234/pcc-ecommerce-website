@@ -1,0 +1,637 @@
+<span style="position: sticky; z-index: 500000;">
+  <mdb-navbar
+    [SideClass]="navbarColor"
+    [containerInside]="false"
+    class="navbar-height fixed"
+  >
+    <!-- Navbar brand -->
+    <!-- <mdb-navbar-brand><a class="navbar-brand" href="#">IPOS</a></mdb-navbar-brand> -->
+
+    <!-- logo -->
+    <!-- <mdb-navbar-brand> -->
+
+    <!-- <a
+      routerLink="/home"
+      routerLinkActive="active"
+      class="nav-link waves-light"
+      mdbWavesEffect
+    >
+      <img
+        class="responsive pr-5"
+        src="assets/images/logo-png.png"
+        height="50px"
+      />
+      <span class="sr-only">(current)</span></a
+    >
+  </mdb-navbar-brand> -->
+
+    <!-- logo -->
+
+    <!-- search bar -->
+
+    <!-- <div class="main">
+    <f-item-code-name
+      appendTo="body"
+      inputId="filterItemProductCodeNameInput"
+      (onSelectionChanged)="onItemChanged($event)"
+      (onEnterKeyUp)="onEnterKeySearch($event)"
+      class="p-autocomplete ItemProductCodeName"
+      [style]="pStyle100percent"
+      [(ngModel)]="navbarService.filterItemProduct"
+      [inputStyle]="pInputStyle100percent"
+      [ngModelOptions]="{ standalone: true }"
+      inputStyleClass="has-search"
+    >
+    </f-item-code-name>
+  </div> -->
+
+    <!-- search bar -->
+
+    <!-- Collapsible content -->
+
+    <!-- links  -->
+    <!-- <navbar4 [itemClasses]="itemClassesWithChildren"></navbar4> -->
+
+    <links [ngClass]="['menu-header']">
+      <!-- Links -->
+      <!-- <ul class="navbar-nav mr-auto"> -->
+      <!--<li class="nav-item">
+         <div class="btn-group" mdbDropdown>
+          <button
+            type="button"
+            mdbBtn
+            [color]="stPrimaryLightColor1"
+            class="waves-light"
+            mdbWavesEffect
+          >
+            <span style="color: #fff;"><mdb-icon class="pr-1" fas icon="map-marker"></mdb-icon>Locations</span>
+          </button>
+          <button
+            type="button"
+            mdbDropdownToggle
+            mdbBtn
+            [color]="stPrimaryLightColor1"
+            class="dropdown-toggle dropdown-toggle-split px-3 waves-light"
+            style="color: #fff;"
+            mdbWavesEffect
+          ></button>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="#">Action</a>
+            <a class="dropdown-item" href="#">Another action</a>
+            <a class="dropdown-item" href="#">Something else here</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="#">Separated link</a>
+          </div>
+        </div>
+      </li> -->
+
+      <!-- <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >Home<span class="sr-only">(current)</span></a
+        >
+      </li>
+
+      <li class="nav-item">
+        <a
+          routerLink="/shop"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >Shop</a
+        >
+      </li>
+
+      <li class="nav-item">
+        <a
+          routerLink="/about"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >About Us</a
+        >
+      </li>
+
+      <li class="nav-item">
+        <a
+          routerLink="/contact"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >Contact Us</a
+        >
+      </li> -->
+
+      <!-- storage locator -->
+
+      <!-- <li class="nav-item dropdown pr-3" dropdown>
+        <a
+          dropdownToggle
+          mdbWavesEffect
+          type="button"
+          class="nav-link dropdown-toggle waves-light"
+          mdbWavesEffect
+        >
+          <mdb-icon class="pr-1" fas icon="map-marker"></mdb-icon>
+          {{ getCurrentLocation() || "Store Locator" }}
+          <span class="caret"></span
+        ></a>
+        <div
+          *dropdownMenu
+          class="dropdown-menu dropdown dropdown-primary"
+          role="menu"
+        >
+          <a
+            class="dropdown-item waves-light"
+            (click)="onLocationChange(location)"
+            mdbWavesEffect
+            *ngFor="let location of navbarService.locationList"
+            >{{ location.LocationName }}</a
+          >
+        </div>
+      </li> -->
+
+      <!-- storage locator -->
+
+      <!-- Dropdown -->
+      <!-- <li class="nav-item dropdown" dropdown>
+        <a
+          dropdownToggle
+          mdbWavesEffect
+          type="button"
+          class="nav-link dropdown-toggle waves-light"
+          mdbWavesEffect
+        >
+          Basic dropdown<span class="caret"></span
+        ></a>
+        <div
+          *dropdownMenu
+          class="dropdown-menu dropdown dropdown-primary"
+          role="menu"
+        >
+          <a class="dropdown-item waves-light" mdbWavesEffect href="#"
+            >Action</a
+          >
+          <a class="dropdown-item waves-light" mdbWavesEffect href="#"
+            >Another action</a
+          >
+          <a class="dropdown-item waves-light" mdbWavesEffect href="#"
+            >Something else here</a
+          >
+          <div class="divider dropdown-divider"></div>
+          <a class="dropdown-item waves-light" mdbWavesEffect href="#"
+            >Separated link</a
+          >
+        </div>
+      </li> -->
+      <!-- </ul> -->
+      <!-- Links -->
+
+      <!-- <div class="main">
+      <div class="form-group has-search mb-0">
+        <span class="fa fa-search form-control-feedback"></span>
+        <input type="text" class="form-control" placeholder="Search" />
+      </div>
+      <div class="searched-items">
+        <div class="list-group">
+          <a
+            href="#"
+            class="list-group-item list-group-item-action waves-light"
+            mdbWavesEffect
+            ><img src="assets/images/default.jpg"> Dapibus ac facilisis in</a
+          >
+          <a
+            href="#"
+            class="list-group-item list-group-item-action waves-light"
+            mdbWavesEffect
+            ><img src="assets/images/default.jpg"> Morbi leo risus</a
+          >
+          <a
+            href="#"
+            class="list-group-item list-group-item-action waves-light"
+            mdbWavesEffect
+            ><img src="assets/images/default.jpg"> Porta ac consectetur ac</a
+          >
+         
+        </div>
+      </div>
+    </div> -->
+
+      <!-- <ul class="navbar-nav ml-auto nav-flex-icons"> -->
+      <ul class="navbar-nav ml-auto nav-flex-icons">
+        <!-- <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >Home<span class="sr-only">(current)</span></a
+        >
+      </li> -->
+
+
+    <li class="nav-item" *ngIf="customer">
+
+      <a
+        routerLink="/checkout"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        mdbWavesEffect
+        >
+        <i
+        style="font-size: '20px'; margin-top : '10px'"
+        class="fas fa-shopping-cart"></i>
+  
+        
+        </a
+      >
+    </li>
+
+  
+      <li class="nav-item">
+        <a
+          routerLink="/contact/store-locator"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >Store locator</a
+        >
+      </li>
+
+
+        <li class="nav-item">
+          <a
+            routerLink="/shop"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link waves-light"
+            mdbWavesEffect
+            >Shop</a
+          >
+        </li>
+
+        <!-- <li class="nav-item">
+        <a
+          routerLink="/about"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >About Us</a
+        >
+      </li> -->
+
+        <li class="nav-item">
+          <a
+            routerLink="/contact/1"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link waves-light"
+            mdbWavesEffect
+            >Contact us</a
+          >
+        </li>
+
+
+        <!-- 
+      <li class="nav-item" *ngIf="navbarService.isLogedIn">
+        <a
+          routerLink="/orders"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >Orders</a
+        >
+      </li>
+      <li class="nav-item" *ngIf="navbarService.isLogedIn">
+        <a
+          routerLink="/reviews"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          >Reviews</a
+        >
+      </li> -->
+
+        <li class="nav-item" *ngIf="navbarService.isLogedIn">
+          <a
+            routerLink="/account"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link waves-light"
+            mdbWavesEffect
+            >My Account</a
+          >
+        </li>
+
+        <!-- <li class="nav-item" *ngIf="navbarService.isLogedIn">
+          <a
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link waves-light"
+            mdbWavesEffect
+            (click)="logout()"
+            >Logout</a
+          >
+        </li> -->
+        <!-- <li class="nav-item" *ngIf="navbarService.isLogedIn"> -->
+        <!-- <a class="nav-link pt-3" routerLink="/cart" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+                    <mdb-icon fas icon="shopping-cart"></mdb-icon>
+                    <sup>{{ navbarService.cartItemsTotal }}</sup>
+                </a> -->
+        <!-- <a class="nav-link" (click)="showCartItems()">
+          <mdb-icon fas icon="shopping-cart"></mdb-icon>
+          <sup>{{ cartService.getCartDetailItemsTotal() }}</sup>
+        </a>
+      </li> -->
+
+        <!-- <li
+        class="nav-item avatar dropdown"
+        dropdown
+        *ngIf="navbarService.isLogedIn"
+      >
+        <a
+          dropdownToggle
+          mdbWavesEffect
+          type="button"
+          class="nav-link dropdown-toggle waves-light"
+          mdbWavesEffect
+        >
+          <img
+            src="assets/avatar.png"
+            alt=""
+            class="img-fluid profile-img rounded-circle z-depth-0"
+        /></a>
+
+        <div
+          *dropdownMenu
+          class="dropdown-menu dropdown-menu-right dropdown dropdown-primary"
+          role="menu"
+        >
+          <a
+            class="dropdown-item waves-light"
+            mdbWavesEffect
+            routerLink="/account"
+          >
+            <mdb-icon
+              fas
+              icon="smile"
+              [ngStyle]="{ color: stPrimaryHexColor }"
+              [ngClass]="['pr-2']"
+            ></mdb-icon
+            >Manage My Account
+          </a>
+          <a
+            class="dropdown-item waves-light"
+            mdbWavesEffect
+            routerLink="/orders"
+          >
+            <mdb-icon
+              fas
+              icon="box"
+              [ngStyle]="{ color: stPrimaryHexColor }"
+              [ngClass]="['pr-2']"
+            ></mdb-icon>
+            My Orders
+          </a>
+          <a
+            class="dropdown-item waves-light"
+            mdbWavesEffect
+            routerLink="/reviews"
+          >
+            <mdb-icon
+              fas
+              icon="star"
+              [ngStyle]="{ color: stPrimaryHexColor }"
+              [ngClass]="['pr-2']"
+            ></mdb-icon
+            >My Reviews
+          </a>
+          
+          <a
+            class="dropdown-item waves-light"
+            mdbWavesEffect
+            (click)="logout()"
+          >
+            <mdb-icon
+              fas
+              icon="sign-out-alt"
+              [ngStyle]="{ color: stPrimaryHexColor }"
+              [ngClass]="['pr-2']"
+            ></mdb-icon>
+            Log out</a
+          >
+        </div>
+      </li> -->
+
+        <li class="nav-item" *ngIf="!navbarService.isLogedIn">
+          <a
+            class="nav-link"
+            routerLink="/login"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Login</a
+          >
+        </li>
+
+        <li class="nav-item buy-now" *ngIf="!navbarService.isLogedIn">
+          <a
+            class="nav-link"
+            routerLink="/verify-phone"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Register</a
+          >
+        </li>
+      </ul>
+    </links>
+    <!-- Collapsible content -->
+    <p-sidebar
+      [(visible)]="display"
+      position="right"
+      blockScroll="true"
+      [style]="{
+        width: '32em',
+        margin: '0px',
+        padding: '0px',
+        'background-color': '#eeeeee',
+        height: '100%',
+        'overflow-y': 'scroll'
+      }"
+      styleClass="mobile-psidebar"
+    >
+      <!-- <cart></cart> -->
+      <div [ngClass]="[stPrimaryLightColor1]" style="color: #fff;">
+        <div class="cart-heading p-3">
+          My Cart ({{ cartService.getCartDetailItemsTotal() }} items)
+        </div>
+      </div>
+      <div class="p-3 row m-0" style="background-color: #fff;">
+        <div class="col-6 cart-label">Subtotal</div>
+        <div class="col-6 cart-label text-right">Rs {{ getTotalAmount() }}</div>
+        <div class="col-6 cart-label">Delivery Charges</div>
+        <div class="col-6 cart-label text-right">
+          Rs {{ CartDetailShippingCost() }}
+        </div>
+      </div>
+      <!-- <div class="p-3 row m-0 mt-1" style="background-color: #fff;">
+      <div class="col-6 cart-label">Your total saving</div>
+      <div class="col-6 cart-label text-right">Rs 20,100</div>
+    </div> -->
+      <div
+        class="p-3 mt-1 row m-0"
+        style="background-color: #fff;"
+        *ngFor="let cartDetail of cartService.cartDetailList; index as i"
+      >
+        <div class="col-3">
+          <mdb-card>
+            <div class="view rgba-white-slight waves-light" mdbWavesEffect>
+              <!-- Card img -->
+              <mdb-card-img
+                src="{{ cartDetail.newImageUrl }}"
+                alt="Card image cap"
+              ></mdb-card-img>
+              <a>
+                <div class="mask"></div>
+              </a>
+            </div>
+          </mdb-card>
+        </div>
+        <div class="col-9 cart-detail">
+          <mdb-icon
+            fas
+            icon="times"
+            [ngClass]="[stPrimaryColor, 'p-2', 'total-value']"
+            style="color: #fff;"
+            (click)="removeCartDetailItem(cartDetail)"
+          ></mdb-icon>
+          <mdb-badge
+            pill="true"
+            style="visibility: hidden;"
+            [ngClass]="[stPrimaryColor, 'p-2', 'mb-1']"
+          >
+            20% OFF
+          </mdb-badge>
+          <div class="cart-label">
+            {{ cartDetail.Item.ItemName || "None" }}
+          </div>
+          <div class="cart-label">
+            {{ cartDetail.Item.ItemWeightValue || "" }}
+          </div>
+          <div>
+            <mdb-icon
+              fas
+              icon="minus"
+              [ngClass]="[stPrimaryColor, 'p-2', 'cart-pm-icon']"
+              (click)="decrementQty(cartDetail)"
+            ></mdb-icon>
+            <span class="pr-2 pl-2"> {{ cartDetail.CartDetailQTY }} </span>
+            <mdb-icon
+              fas
+              icon="plus"
+              [ngClass]="[stPrimaryColor, 'p-2', 'cart-pm-icon']"
+              (click)="incrementQty(cartDetail)"
+            ></mdb-icon>
+            <span class="pl-2"> X </span>
+            <span class="pl-2 cart-value"
+              >Rs {{ cartDetail.CartDetailUnitCost }}</span
+            >
+            <!-- <span class="pl-2 cart-value" style="text-decoration: line-through;"
+            >Rs 2000</span
+          > -->
+            <span class="cart-value total-value"
+              >Rs
+              {{
+                cartDetail.CartDetailQTY * cartDetail.CartDetailUnitCost
+              }}</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="p-3 mt-1">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff' }"
+          size="lg"
+          mdbWavesEffect
+          (click)="checkout()"
+          style="width: 100%;"
+        >
+          Proceed To Checkout
+        </button>
+      </div>
+      <!-- <div class="p-3 mt-1 row m-0" style="background-color: #fff;">
+      <div class="col-3">
+        <mdb-card>
+          <div class="view rgba-white-slight waves-light" mdbWavesEffect>
+            <mdb-card-img
+              src="assets\images\default.jpg"
+              alt="Card image cap"
+            ></mdb-card-img>
+            <a>
+              <div class="mask"></div>
+            </a>
+          </div>
+        </mdb-card>
+      </div>
+      <div class="col-9 cart-detail">
+        <mdb-icon
+            fas
+            icon="times"
+            [ngClass]="[stPrimaryColor,'p-2', 'total-value']"
+            style="color: #fff;"
+        ></mdb-icon>
+        <mdb-badge pill="true" [ngClass]="[stPrimaryColor, 'p-2', 'mb-1']">
+          20% OFF
+        </mdb-badge>
+        <div class="cart-label">
+          Description for the item listed in the.
+        </div>
+        <div class="cart-label">
+          500 g
+        </div>
+        <div>
+          <mdb-icon
+            fas
+            icon="minus"
+            [ngClass]="[stPrimaryColor, 'p-2', 'cart-pm-icon']"
+          ></mdb-icon>
+          <span class="pr-2 pl-2"> 6 </span>
+          <mdb-icon
+            fas
+            icon="plus"
+            [ngClass]="[stPrimaryColor, 'p-2', 'cart-pm-icon']"
+          ></mdb-icon>
+          <span class="pl-2"> X </span>
+          <span class="pl-2 cart-value">Rs 2000</span>
+          <span class="pl-2 cart-value" style="text-decoration: line-through;"
+            >Rs 2000</span
+          >
+          <span class="cart-value total-value">Rs 12000</span>
+        </div>
+      </div>
+    </div> -->
+    </p-sidebar>
+  </mdb-navbar>
+
+  <div class="fixed2">
+    <navbar2></navbar2>
+  </div>
+  <div class="top-setting">
+    <navbar4 [itemClasses]="itemClassesWithChildren"></navbar4>
+  </div>
+  <p-toast position="center" key="cart"></p-toast>
+
+</span>

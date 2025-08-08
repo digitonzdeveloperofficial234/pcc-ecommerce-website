@@ -1,0 +1,45 @@
+<div class="st-padding-rl p-1">
+  <div class="container pt-2" style="min-height: 500px;">
+    <h2 class="d-inline" style="font-weight: 500;">Find my list</h2>
+    <a [ngStyle]="{ color: stPrimaryHexColor }" (click)="clearList()"> Clear List </a>
+    <p>
+      Type your list here, please add a comma or a new line between each item.
+    </p>
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="md-form m-0" *ngFor="let customerSearchList of customerSearchLists; let i = index;">
+          <input
+            mdbInput
+            [placeholder]="getPlaceHolder(i)"
+            autocomplete="off"
+            type="text"
+            name="text"
+            maxlength="100"
+            [(ngModel)]="customerSearchList.CustomerSearchListString"
+            id="form1"
+            class="form-control"
+            (focus)="incrementItemCount(i)"
+            id="input{{i}}"
+            (keydown.enter)="setFocusToNextControl(i)"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-*">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff' }"
+          size="md"
+          mdbWavesEffect
+          (click)="filterItems()"
+          style="width: 100%;"
+        >
+          Find these items
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div class="st-padding-rl profile-setting">
+  <div class="row">
+    <div class="col-sm-8 offset-2">
+      <ng-container>
+        <div class="webProfileView">
+          <ng-content *ngTemplateOutlet="webTemplate"></ng-content>
+        </div>
+        <div class="mobileProfileView">
+          <ng-content *ngTemplateOutlet="mobileTemplate"></ng-content>
+        </div>
+      </ng-container>
+
+      <ng-template #webTemplate>
+        <p class="h2 text-left pt-3">My Profile</p>
+        <form *ngIf="customer">
+          <div class="profile-data row p-3">
+            <div class="col-sm-6">
+              <div style="font-weight: 700; font-size: 16px;">
+                Name
+              </div>
+              <div style="font-size: 16px; color: rgb(102, 102, 102);">
+                {{ customer.CustomerFirstName }}
+                {{ customer.CustomerLastName }}
+              </div>
+            </div>
+            <div class="col-sm-6 text-center">
+              <button
+                mdbBtn
+                type="button"
+                [ngClass]="[stPrimaryColor]"
+                [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+                size="sm"
+                mdbWavesEffect
+                (click)="changeProfile('/change-profile')"
+                style="width: 35%;"
+              >
+                Change
+              </button>
+            </div>
+          </div>
+          <div class="profile-data row p-3 mt-3">
+            <div class="col-sm-6">
+              <div style="font-weight: 700; font-size: 16px;">
+                Email address
+              </div>
+              <div style="font-size: 16px; color: rgb(102, 102, 102);">
+                {{ customer.CustomerEmail1 }}
+              </div>
+            </div>
+            <div class="col-sm-6 text-center">
+              <button
+                mdbBtn
+                type="button"
+                [ngClass]="[stPrimaryColor]"
+                [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+                size="sm"
+                mdbWavesEffect
+                (click)="changeProfile('/change-email')"
+                style="width: 35%;"
+              >
+                Change
+              </button>
+            </div>
+          </div>
+        </form>
+      </ng-template>
+
+      <ng-template #mobileTemplate>
+        <p class="h2 text-left pt-3">My Profile</p>
+        <form *ngIf="customer">
+          <div class="profile-data row p-3">
+            <div class="col-sm-6">
+              <div style="font-weight: 700; font-size: 16px;">
+                Name
+              </div>
+              <div style="font-size: 16px; color: rgb(102, 102, 102);">
+                {{ customer.CustomerFirstName }}
+                {{ customer.CustomerLastName }}
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <button
+                mdbBtn
+                type="button"
+                [ngClass]="[stPrimaryColor]"
+                [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+                size="sm"
+                mdbWavesEffect
+                (click)="changeProfile('change-profile')"
+              >
+                Change
+              </button>
+            </div>
+          </div>
+          <div class="profile-data row p-3 mt-3">
+            <div class="col-sm-6">
+              <div style="font-weight: 700; font-size: 16px;">
+                Email address
+              </div>
+              <div style="font-size: 16px; color: rgb(102, 102, 102);">
+                {{ customer.CustomerEmail1 }}
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <button
+                mdbBtn
+                type="button"
+                [ngClass]="[stPrimaryColor]"
+                [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+                size="sm"
+                mdbWavesEffect
+                (click)="changeProfile('/change-email')"
+              >
+                Change
+              </button>
+            </div>
+          </div>
+        </form>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<p-toast position="bottom-right" key="apptst2"></p-toast>
+<!-- <change-phone
+  [displayPhoneForm]="displayPhoneForm"
+  (onChange)="customer.CustomerPhone1 = $event"
+  (onClose)="displayPhoneForm = false"
+></change-phone>
+<change-email
+  [displayEmailForm]="displayEmailForm"
+  (onChange)="customer.CustomerEmail1 = $event"
+  (onClose)="displayEmailForm = false"
+></change-email>
+<change-password
+  [displayPasswordForm]="displayPasswordForm"
+  (onClose)="displayPasswordForm = false"
+></change-password> -->

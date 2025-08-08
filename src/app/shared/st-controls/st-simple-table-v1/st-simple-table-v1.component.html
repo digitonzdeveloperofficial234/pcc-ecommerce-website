@@ -1,0 +1,110 @@
+<div class="limiter">
+    <div class="">
+      <div class="table100">
+        <p-table
+          [columns]="cols"
+          [value]="data"
+          [reorderableColumns]="isReorderable"
+          [resizableColumns]="isResizable"
+          columnResizeMode="expand"
+          [scrollHeight]="tableHeight"
+          [responsive]="isResponsive"
+          [scrollable]="true"
+          #dt1
+          selectionMode="single"
+          [(selection)]="selectedRecord"
+          (onRowSelect)="rowClicked($event.data)"
+        >
+          <!-- we have scrollable option if we need we can add that too -->
+
+          <ng-template pTemplate="header" let-columns>
+            <tr>
+              <th
+                [ngClass]="['column1']"
+                [ngStyle]="getHeaderStyle()"
+                *ngFor="let col of columns"
+                pResizableColumn
+                pReorderableColumn
+                [pSortableColumn]="col.Label"
+                [style.width]="col.width"
+                [style.text-align]="col.align"
+                [style.padding-right]="col.paddingRight"
+              >
+                {{ col.Label }}
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template
+            pTemplate="body"
+            let-record
+            let-columns="columns"
+            let-index="rowIndex"
+          >
+            <tr
+              [pSelectableRow]="record"
+              [pReorderableRow]="index"
+              [ngStyle]="getStyle(record, index)"
+            >
+              <td
+                *ngFor="let col of columns"
+                class="ui-resizable-column"
+                [style.text-align]="col.align"
+                [style.width]="col.width"
+                [style.padding-right]="col.paddingRight"
+                class="ui-resizable-column"
+                [ngClass]="['column1']"
+              >
+                <span *ngIf="col.fieldType == 'NUMBER'">
+                  {{ record[col.Name] | number: numberFormat }}
+                </span>
+                <span *ngIf="col.fieldType == 'DATE'">
+                  {{ record[col.Name] | date: dateFormat }}
+                </span>
+                <span *ngIf="col.fieldType == 'DATETIME'">
+                  {{ record[col.Name] | date: dateTimeFormat }}
+                </span>
+                <span *ngIf="col.fieldType == 'TEXT'">
+                  <ng-container *ngIf="!col.isLOV">
+                    {{ record[col.Name] }}
+                  </ng-container>
+                  <ng-container *ngIf="col.isLOV">
+                    {{ getLabelFromLOV(record, col) }}
+                  </ng-container>
+                </span>
+              </td>
+            </tr>
+          </ng-template>
+          <!-- 
+<span *ngIf="isShowFooter">
+  <ng-template pTemplate="footer" let-columns="cols">
+    <tr>
+      <td
+        class="ui-resizable-column"
+        *ngFor="let col of cols"
+        [style.text-align]="col.align"
+      >
+        <span *ngIf="col.fieldType == 'NUMBER'">
+          {{ getColTotal(col) | number: numberFormat }}
+        </span>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="paginatorleft" let-state>
+    <div class="m-2">
+      Showing records {{ state.totalRecords ? state.first + 1 : 0 }} to
+      {{
+        state.first + state.rows < state.totalRecords
+          ? state.first + state.rows
+          : state.totalRecords
+      }}
+      of
+      {{ state.totalRecords }}
+    </div>
+  </ng-template>
+  <ng-template pTemplate="paginatorright"> </ng-template>
+</span> -->
+        </p-table>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,431 @@
+<div class="st-padding-rl">
+  <div class="h4 text-left pt-3" *ngIf="customer">
+    Hello,
+    <span class="name-setting"
+      >{{ customer.CustomerFirstName }} {{ customer.CustomerLastName }}
+    
+  </span>
+
+   <!-- <li class="nav-item" *ngIf="navbarService.isLogedIn"> -->
+    <span style="float: right;">
+      <!-- <a
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="waves-light"
+      [ngStyle]="{ color: stPrimaryHexColor }"
+      mdbWavesEffect
+      (click)="logout()"
+      >Logout</a> -->
+      <button
+            mdbBtn
+            type="button"
+            [ngClass]="[stPrimaryAccentColor2]"
+            [ngStyle]="{ color: '#fff', 'border-radius': '5px', 'margin-top': '0px', 'margin-bottom': '0px'}"
+            size="sm"
+            mdbWavesEffect
+            (click)="logout()"
+          >
+          Logout
+        </button>
+    </span>
+  <!-- </li> -->    
+  </div>
+
+  <ng-container>
+    <div class="mobile-account-view">
+      <ng-content *ngTemplateOutlet="mobileTemplate"> </ng-content>
+    </div>
+    <div class="web-account-view">
+      <ng-content *ngTemplateOutlet="webTemplate"></ng-content>
+    </div>
+  </ng-container>
+</div>
+
+<change-phone
+  [displayPhoneForm]="displayPhoneForm"
+  (onClose)="displayPhoneForm = false"
+></change-phone>
+<change-password
+  [displayPasswordForm]="displayPasswordForm"
+  (onClose)="displayPasswordForm = false"
+></change-password>
+
+<!-- <ng-template #mobileTemplate>
+  <ul class="list-group text-left mobile-list">
+    <li
+      class="list-group-item list-header"
+      [ngStyle]="{
+        'background-color': '#ebebeb'
+      }"
+    >
+      GROCERIES
+    </li>
+    <li
+      class="list-group-item"
+      [ngStyle]="{
+        color: showMegaMenu ? '#fff' : stPrimaryHexColor,
+        'background-color': showMegaMenu ? stPrimaryLightHexColor1 : ''
+      }"
+      (click)="toggleMenu()"
+    >
+      <mdb-icon
+        fas
+        icon="shopping-cart"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: showMegaMenu ? '#fff' : stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Shop all groceies
+    </li>
+  </ul>
+</ng-template> -->
+
+<ng-template #mobileTemplate>
+  <div class="mt-1 my-orders">
+    <div class="row p-0 m-0 mt-3 mobile-account-list-setting">
+      <div class="col-sm-12">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            cursor: 'pointer',
+            'font-size': '18px',
+            'font-weight': '600'
+          }"
+          class="form-control"
+        >
+          <i
+            class="fas fa-shopping-bag p-1"
+            [ngStyle]="{ color: stPrimaryHexColor }"
+            aria-hidden="true"
+          ></i>
+          My Orders
+        </label>
+      </div>
+      <div class="col-sm-12">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/orders')"
+        >
+          Takeaway Orders
+        </label>
+
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/orders')"
+        >
+          Delivery Orders
+        </label>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0 mt-3 mobile-account-list-setting">
+      <div class="col-sm-12">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            cursor: 'pointer',
+            'font-size': '18px',
+            'font-weight': '600'
+          }"
+          class="form-control"
+        >
+          <i
+            class="fas fa-user p-1"
+            [ngStyle]="{ color: stPrimaryHexColor }"
+            aria-hidden="true"
+          ></i>
+          My Details
+        </label>
+      </div>
+      <div class="col-sm-12">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/profile')"
+        >
+          Personal Details
+        </label>
+
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/change-phone')"
+
+        >
+          Phone & Address Book
+        </label>
+
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/change-password')"
+        >
+          Change Password
+        </label>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0 mt-3 mobile-account-list-setting">
+      <div class="col-sm-12">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            cursor: 'pointer',
+            'font-size': '18px',
+            'font-weight': '600'
+          }"
+          class="form-control"
+        >
+          <i
+            class="fas fa-heart p-1"
+            [ngStyle]="{ color: stPrimaryHexColor }"
+            aria-hidden="true"
+          ></i>
+          My Favourites
+        </label>
+      </div>
+      <div class="col-sm-12">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeToFavourite('/favourite-list', 'fav')"
+        >
+          Favourites
+        </label>
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeToFavourite('/favourite-list', 'usual')"
+        >
+          My Usuals
+        </label>
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeToFavourite('/favourite-list', 'shopList')"
+        >
+          My Shopping List
+        </label>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #webTemplate>
+  <div class="mt-1 p-2 my-orders" style="background-color: #fff;">
+    <div class="row pt-3">
+      <div class="col-sm-4">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            cursor: 'pointer',
+            'font-size': '18px',
+            'font-weight': '600'
+          }"
+          class="form-control"
+        >
+          <i
+            class="fas fa-shopping-bag p-1"
+            [ngStyle]="{ color: stPrimaryHexColor }"
+            aria-hidden="true"
+          ></i>
+          My Orders
+        </label>
+      </div>
+      <div class="col-sm-4">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            cursor: 'pointer',
+            'font-size': '18px',
+            'font-weight': '600'
+          }"
+          class="form-control"
+        >
+          <i
+            class="fas fa-user p-1"
+            [ngStyle]="{ color: stPrimaryHexColor }"
+            aria-hidden="true"
+          ></i>
+          My Details
+        </label>
+      </div>
+      <div class="col-sm-4">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            cursor: 'pointer',
+            'font-size': '18px',
+            'font-weight': '600'
+          }"
+          class="form-control"
+        >
+          <i
+            class="fas fa-heart p-1"
+            [ngStyle]="{ color: stPrimaryHexColor }"
+            aria-hidden="true"
+          ></i>
+          My Favourites
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/orders')"
+        >
+          Takeaway Orders
+        </label>
+
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/orders')"
+        >
+          Delivery Orders
+        </label>
+      </div>
+      <div class="col-sm-4">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/profile')"
+        >
+          Personal Details
+        </label>
+
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/change-phone')"
+
+        >
+          Phone & Address Book
+        </label>
+
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeRoute('/change-password')"
+        >
+          Change Password
+        </label>
+      </div>
+      <div class="col-sm-4">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeToFavourite('/favourite-list', 'fav')"
+        >
+          Favourites
+        </label>
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeToFavourite('/favourite-list', 'usual')"
+        >
+          My Usuals
+        </label>
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            color: stPrimaryHexColor,
+            cursor: 'pointer'
+          }"
+          class="form-control"
+          (click)="changeToFavourite('/favourite-list', 'shopList')"
+        >
+          My Shopping List
+        </label>
+      </div>
+    </div>
+  </div>
+</ng-template>

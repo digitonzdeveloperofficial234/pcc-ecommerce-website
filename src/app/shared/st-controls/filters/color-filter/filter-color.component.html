@@ -1,0 +1,16 @@
+<div class="mt-2">
+  <span class="color-heading-style">
+    Colors
+  </span>
+  <ul class="p-0">
+    <li *ngFor="let color of filterColors" style="list-style: none;">
+      <mdb-checkbox mdbInput class="mb-1 form-check">
+        <label
+          class="color-filter checkbox-label"
+          [style.background-color]="color.value"
+          for="color-filter1"
+        ></label>
+      </mdb-checkbox>
+    </li>
+  </ul>
+</div>

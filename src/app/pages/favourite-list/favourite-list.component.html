@@ -1,0 +1,612 @@
+<div class="st-padding-rl contact-us">
+  <div class="container pt-2">
+    <div class="home-category-info-header pt-3 pb-3">
+      <h2 class="d-inline" style="font-weight: 500;">My Favourites</h2>
+    </div>
+
+    <div class="mobile-favourite-menu">
+      <ng-content *ngTemplateOutlet="mobileTemplate"></ng-content>
+    </div>
+
+    <div class="web-favourite-menu">
+      <ng-content *ngTemplateOutlet="webTemplate"></ng-content>
+    </div>
+
+    <ng-content *ngTemplateOutlet="menuTemplate"></ng-content>
+  </div>
+</div>
+
+<ng-template #mobileTemplate>
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isFavouriteList }"
+        id="home-tab"
+        data-toggle="tab"
+        (click)="toggle('fav')"
+        role="tab"
+        aria-controls="home"
+        aria-selected="true"
+      >
+        <span class="d-block">
+          <i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '9px!important'
+            }"
+            class="fas fa-heart p-2"
+          >
+          </i>
+          Favourites</span
+        >
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isUsualList }"
+        id="profile-tab"
+        data-toggle="tab"
+        (click)="toggle('usual')"
+        role="tab"
+        aria-controls="profile"
+        aria-selected="false"
+      >
+        <span class="d-block"
+          ><i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '9px!important'
+            }"
+            class="fas fa-file p-2"
+          >
+          </i>
+          Usuals</span
+        >
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isShopList }"
+        id="contact-tab"
+        data-toggle="tab"
+        (click)="toggle('shopList')"
+        role="tab"
+        aria-controls="contact"
+        aria-selected="false"
+      >
+        <span class="d-block"
+          ><i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '9px!important'
+            }"
+            class="fas fa-list p-2"
+          >
+          </i>
+          Shopping List</span
+        >
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isCart }"
+        id="contact-tab"
+        data-toggle="tab"
+        (click)="toggle('cart')"
+        role="tab"
+        aria-controls="contact"
+        aria-selected="false"
+      >
+        <span class="d-block"
+          ><i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '9px!important'
+            }"
+            class="fas fa-shopping-cart p-2"
+          >
+          </i>
+          Cart</span
+        >
+      </a>
+    </li>
+  </ul>
+</ng-template>
+
+<ng-template #webTemplate>
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isFavouriteList }"
+        id="home-tab"
+        data-toggle="tab"
+        (click)="toggle('fav')"
+        role="tab"
+        aria-controls="home"
+        aria-selected="true"
+      >
+        <span class="d-block">
+          <i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '13px!important'
+            }"
+            class="fas fa-heart p-2"
+          >
+          </i>
+          My Favourites</span
+        >
+        <span class="p-2 d-block heading-small"
+          >Purchase in store & online from last 13 months.</span
+        >
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isUsualList }"
+        id="profile-tab"
+        data-toggle="tab"
+        (click)="toggle('usual')"
+        role="tab"
+        aria-controls="profile"
+        aria-selected="false"
+      >
+        <span class="d-block"
+          ><i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '13px!important'
+            }"
+            class="fas fa-file p-2"
+          >
+          </i>
+          My Usuals</span
+        >
+
+        <span class="p-2 d-block heading-small"
+          >Items you regularly buy online.</span
+        >
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isShopList }"
+        id="contact-tab"
+        data-toggle="tab"
+        (click)="toggle('shopList')"
+        role="tab"
+        aria-controls="contact"
+        aria-selected="false"
+      >
+        <span class="d-block"
+          ><i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '13px!important'
+            }"
+            class="fas fa-list p-2"
+          >
+          </i>
+          My Shopping List</span
+        >
+
+        <span class="p-2 d-block heading-small"
+          >Your saved list, ready to add to basket.</span
+        >
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [ngClass]="{ active: isCart }"
+        id="contact-tab"
+        data-toggle="tab"
+        (click)="toggle('cart')"
+        role="tab"
+        aria-controls="contact"
+        aria-selected="false"
+      >
+        <span class="d-block"
+          ><i
+            [ngStyle]="{
+              color: stPrimaryHexColor,
+              'font-size': '13px!important'
+            }"
+            class="fas fa-shopping-cart p-2"
+          >
+          </i>
+          My Cart</span
+        >
+
+        <span class="p-2 d-block heading-small"
+          >Your basket ready to checkout.</span
+        >
+      </a>
+    </li>
+  </ul>
+</ng-template>
+
+<ng-template #menuTemplate>
+  <div class="tab-content" id="myTabContent">
+    <div
+      class="tab-pane fade"
+      *ngIf="isFavouriteList"
+      [ngClass]="{ active: isFavouriteList, show: isFavouriteList }"
+      role="tabpanel"
+      aria-labelledby="home-tab"
+    >
+      <ng-content *ngTemplateOutlet="favouriteTabTemplate"></ng-content>
+    </div>
+    <div
+      class="tab-pane fade"
+      [ngClass]="{ active: isUsualList, show: isUsualList }"
+      role="tabpanel"
+      *ngIf="isUsualList"
+      aria-labelledby="profile-tab"
+    >
+      <!-- as both are same so used the favourite template  -->
+      <ng-content *ngTemplateOutlet="favouriteTabTemplate"></ng-content>
+    </div>
+
+    <div
+      class="tab-pane fade"
+      *ngIf="isShopList"
+      [ngClass]="{ active: isShopList, show: isShopList }"
+      role="tabpanel"
+      aria-labelledby="home-tab"
+    >
+      <my-shopping-list-detail></my-shopping-list-detail>
+    </div>
+
+    <div
+      class="tab-pane fade"
+      [ngClass]="{ active: isCart, show: isCart }"
+      role="tabpanel"
+      *ngIf="isCart"
+      aria-labelledby="profile-tab"
+    >
+      <ng-content *ngTemplateOutlet="cartTabTemplate"></ng-content>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #favouriteTabTemplate>
+  <div class="row p-0 m-0">
+    <div class="col-md-12 p-0 m-0">
+      <div class="container p-0 m-0">
+        <div class="table-responsive">
+          <table class="table table-font-setting">
+            <thead
+              [ngStyle]="{
+                color: '#fff',
+                'background-color': stPrimaryDarkHexColor1
+              }"
+            >
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Image</th>
+                <th scope="col">Name</th>
+                <th scope="col" style="text-align: right;">Price</th>
+                <th scope="col" style="text-align: right;">Cart</th>
+                <th scope="col" class="text-center">Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let fav of myFavList; index as i"
+                style="background-color: #fff;"
+                class="cart-items"
+              >
+                <th scope="row">{{ i + 1 }}</th>
+                <td class="cart-image">
+                  <!-- Card -->
+                  <mdb-card>
+                    <div
+                      class="view rgba-white-slight waves-light"
+                      mdbWavesEffect
+                    >
+                      <!-- Card img -->
+                      <mdb-card-img
+                        src="{{ fav.Item.newImageUrl }}"
+                        alt="Card image cap"
+                      ></mdb-card-img>
+                      <a>
+                        <div class="mask"></div>
+                      </a>
+                    </div>
+                  </mdb-card>
+                  <!-- Card -->
+                </td>
+                <td>{{ fav.Item.ItemName || "None" }}</td>
+                <td style="text-align: right;">
+                  {{ fav.Item.ItemCurSale }}
+                </td>
+                <td>
+                  <div
+                    *ngIf="!isItemInCart(fav.Item)"
+                    class="row"
+                    align="center"
+                    style="
+                      margin: 0;
+                      padding: 0;
+                      flex-wrap: inherit !important;
+                    "
+                  >
+                    <div class="col-sm-10" style="margin: 0; padding: 0px;">
+                      <button
+                        class="block"
+                        (click)="addToCart(fav.Item)"
+                        style="
+                          font-size: 12px;
+                          font-family: Celias, Helvetica;
+                          padding: 5px;
+                        "
+                        [ngClass]="[stPrimaryAccentColor4]"
+                      >
+                        ADD
+                      </button>
+                    </div>
+                    <div class="col-sm-2" style="margin: 0; padding: 0;">
+                      <button
+                        class="block table-button"
+                        (click)="addToCart(fav.Item)"
+                        style="
+                          font-size: 12px;
+                          font-family: Celias, Helvetica;
+                          padding: 5px;
+                        "
+                        [ngClass]="[stPrimaryDarkColor4]"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    *ngIf="isItemInCart(fav.Item)"
+                    class="row"
+                    align="center"
+                    style="
+                      margin: 0;
+                      padding: 0;
+                      flex-wrap: inherit !important;
+                    "
+                  >
+                    <div class="col-sm-2" style="margin: 0; padding: 0px;">
+                      <button
+                        class="block table-button"
+                        (click)="
+                          cartService.decrementLineItemDetailQty(fav.Item)
+                        "
+                        style="
+                          font-size: 12px;
+                          font-family: Celias, Helvetica;
+                          padding: 5px;
+                        "
+                        [ngClass]="[stPrimaryDarkColor4]"
+                      >
+                        -
+                      </button>
+                    </div>
+                    <div class="col-sm-8" style="margin: 0; padding: 0;">
+                      <label>{{ cartService.getLineItemQty(fav.Item) }}</label>
+                    </div>
+
+                    <div class="col-sm-2" style="margin: 0; padding: 0;">
+                      <button
+                        class="block table-button"
+                        (click)="
+                          cartService.incrementLineItemDetailQty(fav.Item)
+                        "
+                        style="
+                          font-size: 12px;
+                          font-family: Celias, Helvetica;
+                          padding: 5px;
+                        "
+                        [ngClass]="[stPrimaryDarkColor4]"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td class="text-center">
+                  <mdb-icon
+                    fas
+                    icon="trash"
+                    (click)="removeItem(fav)"
+                  ></mdb-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="text-right">
+            <button
+              mdbBtn
+              type="button"
+              [ngClass]="[stPrimaryColor]"
+              [ngStyle]="{ color: '#fff' }"
+              size="sm"
+              mdbWavesEffect
+              (click)="goToStore()"
+            >
+              Browse the store
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #cartTabTemplate>
+  <div class="row p-0 m-0">
+    <div class="col-md-12 p-0 m-0">
+      <div class="container p-0 m-0">
+        <div class="table-responsive">
+          <table class="table table-font-setting">
+            <thead
+              [ngStyle]="{
+                color: '#fff',
+                'background-color': stPrimaryDarkHexColor1
+              }"
+            >
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Image</th>
+                <th scope="col">Name</th>
+                <th scope="col">Price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col" class="text-right">Total</th>
+                <th scope="col" class="text-center">Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="
+                  let cartDetail of cartService.cartDetailList;
+                  index as i
+                "
+                style="background-color: #fff;"
+                class="cart-items"
+              >
+                <th scope="row">{{ i + 1 }}</th>
+                <td class="cart-image">
+                  <!-- Card -->
+                  <mdb-card>
+                    <div
+                      class="view rgba-white-slight waves-light"
+                      mdbWavesEffect
+                    >
+                      <!-- Card img -->
+                      <mdb-card-img
+                        src="{{ cartDetail.newImageUrl }}"
+                        alt="Card image cap"
+                      ></mdb-card-img>
+                      <a>
+                        <div class="mask"></div>
+                      </a>
+                    </div>
+                  </mdb-card>
+                  <!-- Card -->
+                </td>
+                <td>{{ cartDetail.Item.ItemName || "None" }}</td>
+                <td>{{ cartDetail.CartDetailUnitCost }}</td>
+                <td style="width: 10%;">
+                  <input
+                    type="number"
+                    min="1"
+                    class="form-control p-3"
+                    [(ngModel)]="cartDetail.CartDetailQTY"
+                    (change)="updateCustomerCart(cartDetail)"
+                    placeholder="Qty"
+                  />
+                  <!-- <div class="p-grid md-form input-group">
+                  <div class="p-col-1 p-col-sm-1">
+                      <button class="like btn btn-primary p-3" type="button" (click)="qty= qty > 0 ? qty-1 : qty">
+                          <span class="fa fa-minus"></span>
+                      </button>
+                  </div>
+                  <div class="p-col-1 p-col-sm-1 qty-product-detail">
+                      <input type="number" min="1" class="form-control  p-3" [(ngModel)]="qty" placeholder="Qty">
+                  </div>
+                  <div class="p-col-1 p-col-sm-1">
+                      <button class="like btn btn-red p-3" type="button" (click)="qty=qty+1">
+                          <span class="fa fa-plus"></span>
+                      </button>
+                  </div>
+              </div> -->
+                </td>
+                <td class="text-right">
+                  {{ cartDetail.CartDetailQTY * cartDetail.CartDetailUnitCost }}
+                </td>
+                <td class="text-center">
+                  <mdb-icon
+                    fas
+                    icon="trash"
+                    (click)="removeCartDetailItem(cartDetail)"
+                  ></mdb-icon>
+                </td>
+              </tr>
+              <tr>
+                <!-- <td colspan="3" style="color: red;"> {{checkShippingCost()}} </td> -->
+                <td colspan="3" class="primary"> {{cartService.getCartShippingMessage()}} </td>
+                
+
+                <th
+                  scope="row"
+                  class="mobile-grand-total"
+                  colspan="3"
+                  style="background-color: #fff;"
+                >
+                  <div class="row p-0 m-0 mt-2">
+                    <div class="col-sm-6 p-0 m-0">
+                      <span>Grand Total</span>
+                    </div>
+                    <div class="col-sm-6 p-0 m-0 text-right">
+                      <span>{{ getTotalAmount() }}</span>
+                    </div>
+                  </div>
+                  <div class="row p-0 m-0 mt-2">
+                    <div class="col-sm-6 p-0 m-0">
+                      <span>Shipping Cost</span>
+                    </div>
+                    <div class="col-sm-6 p-0 m-0 text-right">
+                      <span>{{ getShippingCost() }}</span>
+                    </div>
+                  </div>
+                  <div class="row p-0 m-0 mt-2">
+                    <div class="col-sm-6 p-0 m-0">
+                      <span>Total</span>
+                    </div>
+                    <div class="col-sm-6 p-0 m-0 text-right">
+                      <span>{{ getTotal() }}</span>
+                    </div>
+                  </div>
+                </th>
+                <th
+                  scope="row"
+                  class="text-left"
+                  style="background-color: #fff;"
+                ></th>
+              </tr>
+            </tbody>
+          </table>
+          <div class="text-right">
+            <!-- <button
+            mdbBtn
+            type="button"
+            mdbWavesEffect
+            (click)="checkout()"
+            class="mr-0"
+            [ngClass]="[stPrimaryColor]"
+          >
+            Checkout
+          </button> -->
+
+            <button
+              mdbBtn
+              type="button"
+              [ngClass]="[stPrimaryColor]"
+              [ngStyle]="{ color: '#fff' }"
+              size="sm"
+              mdbWavesEffect
+              (click)="checkout()"
+            >
+              Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<p-toast position="bottom-right" key="shoping"></p-toast>

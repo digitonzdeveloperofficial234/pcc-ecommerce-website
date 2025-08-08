@@ -1,0 +1,85 @@
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 999900;
+  top: 0;
+  left: 0;
+  background-color: #fff;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+  text-align: center;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 16px;
+  color: #034ea2;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: red;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+.mobile-menue {
+  font-size: 8px;
+  margin-top: -12px;
+  padding-left: 2px;
+}
+
+.logo-mobile {
+  /*margin-left: -55px; FAROOQ*/
+  margin-top: 11px;
+}
+
+.mobile-list {
+  .list-group-item {
+    border-bottom: 1px solid #b4b4b4;
+  }
+}
+
+.list-header {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+.mobile-top-row {
+  margin-top: -60px;
+  flex-wrap: inherit !important;
+  height: 50px;
+
+  .mobile-top-text {
+    color: #fff;
+    font-size: 17px;
+    margin-top: 12px;
+    border-right: 1px solid #fff;
+  }
+}
+
+.search {
+  .input-group.md-form.form-sm.form-2 input {
+    border: 1px solid #bdbdbd;
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+  }
+}
+
+.header-guide-price--sub-label {
+  font-size: 10px;
+  line-height: 10px;
+  color: #666;
+  text-transform: uppercase;
+  padding-top: 8px;
+}

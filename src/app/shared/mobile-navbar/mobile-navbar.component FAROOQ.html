@@ -1,0 +1,441 @@
+<div id="mySidenav" class="sidenav">
+  <div
+    class="row mobile-top-row"
+    [ngStyle]="{ 'background-color': stPrimaryHexColor }"
+  >
+    <div
+      class="col-sm-4 text-center mobile-top-text"
+      *ngIf="!getLoginOpitonStatus()"
+      (click)="changeRoute('/login')"
+    >
+      Sign in
+    </div>
+    <div
+      class="col-sm-4 text-center mobile-top-text"
+      *ngIf="!getLoginOpitonStatus()"
+      (click)="changeRoute('/signup')"
+    >
+      Register
+    </div>
+    <div class="col-sm-8 mobile-top-text" *ngIf="getLoginOpitonStatus()">
+      Hello, {{ customer.CustomerFirstName || null }}
+    </div>
+    <div class="col-sm-2 mobile-top-text">
+      <!-- <a class="closebtn" (click)="closeNav()">&times;</a>  -->
+      <i
+        [ngStyle]="{ 'font-size': '20px', color: '#fff' }"
+        (click)="closeNav()"
+        class="fas fa-times"
+      ></i>
+    </div>
+  </div>
+
+  <ul class="list-group text-left mobile-list">
+    <li
+      class="list-group-item list-header"
+      [ngStyle]="{
+        'background-color': '#ebebeb'
+      }"
+    >
+      GROCERIES
+    </li>
+    <li
+      class="list-group-item"
+      [ngStyle]="{
+        color: showMegaMenu ? '#fff' : stPrimaryHexColor,
+        'background-color': showMegaMenu ? stPrimaryLightHexColor1 : ''
+      }"
+      (click)="toggleMenu()"
+    >
+      <mdb-icon
+        fas
+        icon="shopping-cart"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: showMegaMenu ? '#fff' : stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Shop all groceies
+    </li>
+
+    <!-- Level 2  -->
+    <div style="background-color: #fff;" *ngIf="showMegaMenu">
+      <ul class="list-group list-group-flush itemClass-list">
+        <li
+          class="list-group-item"
+          *ngFor="let itemClass of itemClasses"
+          [ngStyle]="{
+            'background-color': itemClass.backgroundColor,
+            color: itemClass.color
+          }"
+          (click)="
+            setLevel3List(itemClass);
+            itemClass.toggleExpandIcon = !itemClass.toggleExpandIcon;
+            adjustColor(itemClass, itemClasses)
+          "
+        >
+          <span>{{ itemClass.label }} </span>
+          <mdb-icon
+            fas
+            icon="{{ currentLevel2SelectedItem ? 'angle-up' : 'angle-down' }}"
+            [ngClass]="['p-1', 'mr-2']"
+            [ngStyle]="{
+              color: currentLevel2SelectedItem ? '#fff' : stPrimaryHexColor,
+              visibility:
+                itemClass.children && itemClass.children.length > 0
+                  ? 'show'
+                  : 'hidden',
+              float: 'right'
+            }"
+          ></mdb-icon>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Level 3 -->
+
+    <div style="background-color: #fff;" *ngIf="currentLevel2SelectedItem">
+      <ul class="list-group list-group-flush itemClass-list">
+        <li class="list-group-item" *ngIf="currentLevel2SelectedItem">
+          <span
+            style="font-weight: 600;"
+            (click)="itemClassSelected(currentLevel2SelectedItem, 2)"
+            >All {{ currentLevel2SelectedItem.label }}
+          </span>
+        </li>
+
+        <li
+          class="list-group-item"
+          *ngFor="let itemClass of level3Items"
+          [ngStyle]="{
+            'background-color': itemClass.backgroundColor,
+            color: itemClass.color
+          }"
+          (click)="
+            setLevel4List(itemClass);
+            itemClass.toggleExpandIcon = !itemClass.toggleExpandIcon;
+            adjustColor(itemClass, level3Items)
+          "
+        >
+          <span>{{ itemClass.label }} </span>
+          <mdb-icon
+            fas
+            icon="{{ currentLevel3SelectedItem ? 'angle-up' : 'angle-down' }}"
+            [ngClass]="['p-1', 'mr-2']"
+            [ngStyle]="{
+              color: currentLevel3SelectedItem ? '#fff' : stPrimaryHexColor,
+              visibility:
+                itemClass.children && itemClass.children.length > 0
+                  ? 'show'
+                  : 'hidden',
+              float: 'right'
+            }"
+          ></mdb-icon>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Level 4 -->
+
+    <div style="background-color: #fff;" *ngIf="currentLevel3SelectedItem">
+      <ul class="list-group list-group-flush itemClass-list">
+        <li class="list-group-item">
+          <span
+            style="font-weight: 600;"
+            (click)="itemClassSelected(currentLevel3SelectedItem, 3)"
+            >All {{ currentLevel3SelectedItem.label }}
+          </span>
+        </li>
+        <li
+          class="list-group-item"
+          *ngFor="let itemClass of level4Items"
+          (click)="itemClassSelected(itemClass, 4)"
+        >
+          <span>{{ itemClass.label }} </span>
+        </li>
+      </ul>
+    </div>
+
+    <li
+      *ngIf="!showMegaMenu && getLoginOpitonStatus()"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+      (click)="changeRoute('/favourite-list')"
+    >
+      <mdb-icon
+        fas
+        icon="heart"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Favourites
+    </li>
+
+    <li
+      *ngIf="!showMegaMenu"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+      (click)="changeRoute('/shop')"
+    >
+      <mdb-icon
+        fas
+        icon="building"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Shop
+    </li>
+
+    <li
+      *ngIf="!showMegaMenu"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+      (click)="changeRoute('/my-list')"
+    >
+      <mdb-icon
+        fas
+        icon="search"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Search with list of items
+    </li>
+
+    <li
+      *ngIf="!showMegaMenu && getLoginOpitonStatus()"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+      (click)="changeRoute('/checkout')"
+    >
+      <mdb-icon
+        fas
+        icon="shopping-cart"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Checkout
+    </li>
+
+    <li
+      *ngIf="!showMegaMenu"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+      (click)="changeRoute('/contact')"
+    >
+      <mdb-icon
+        fas
+        icon="address-card"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Contact us
+    </li>
+
+    <!-- <li
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+    >
+      <mdb-icon
+        fas
+        icon="calendar-alt"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Book a slot
+    </li> -->
+    <!-- <li
+      *ngIf="!showMegaMenu"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+      (click)="changeRoute('/orders')"
+    >
+      <mdb-icon
+        fas
+        icon="clipboard-list"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      My orders
+    </li> -->
+    <li
+      *ngIf="!showMegaMenu && getLoginOpitonStatus()"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+      (click)="changeRoute('/account')"
+    >
+      <mdb-icon
+        fas
+        icon="user"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          float: 'left'
+        }"
+      ></mdb-icon>
+      My account
+    </li>
+    <li
+      *ngIf="!showMegaMenu"
+      class="list-group-item"
+      [ngStyle]="{
+        color: stPrimaryHexColor
+      }"
+    >
+      <mdb-icon
+        fas
+        icon="download"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: 'red',
+          float: 'left'
+        }"
+      ></mdb-icon>
+      Download th app
+    </li>
+  </ul>
+</div>
+
+<div class="row" style="flex-wrap: inherit !important;">
+  <div class="col-sm-2">
+    <span
+      style="font-size: 30px; cursor: pointer;"
+      [ngStyle]="{ color: stPrimaryHexColor, 'font-weight': '800' }"
+      (click)="openNav()"
+      >&#9776; <span class="d-block mobile-menue">Menu</span></span
+    >
+  </div>
+  <div class="col-sm-4">
+    <mdb-navbar-brand>
+      <img
+        class="responsive logo-mobile"
+        src="assets/images/logo.jpg"
+        height="30px"
+        (click)="changeRoute('/home')"
+      />
+      <span class="sr-only">(current)</span>
+    </mdb-navbar-brand>
+  </div>
+  <div class="col-sm-3">
+    <span
+      ><i
+        (click)="
+          isShowSearch = !isShowSearch; navbarService.filterItemProduct = null
+        "
+        [ngStyle]="{
+          'font-size': '20px',
+          color: stPrimaryHexColor,
+          'margin-top': '15px',
+          'margin-left': '30px'
+        }"
+        class="fas fa-search"
+      ></i
+    ></span>
+  </div>
+  <div class="col-sm-3">
+    <div class="header-guide-price--sub-label">
+      <!-- <span class="d-block" style="margin-left: -25px;">GUIDE PRICE</span>
+      
+            <span
+        class="d-block"
+        style="
+          margin-left: -20px;
+          font-weight: 800;
+          font-size: 11px;
+          padding-top: 5px;
+          color: #000000;
+        "
+        >Rs {{ cartService.getTotalAmount() || 0 }}</span
+      >
+
+      -->
+      <!-- FAROOQ -->
+      <span class="d-block" >GUIDE PRICE</span>
+      <span
+        class="d-block"
+        style="
+          font-weight: 800;
+          font-size: 11px;
+          padding-top: 5px;
+          color: #000000;
+        "
+        >Rs {{ cartService.getTotalAmount() || 0 }}</span
+      >
+    </div>
+    <div style="margin-top: -20px;"
+      ><i
+        [ngStyle]="{
+          'font-size': '20px',
+          color: stPrimaryHexColor,
+          'margin-top': '0px',
+          'margin-left': '50px'
+        }"
+        class="fas fa-shopping-cart"
+        (click)="changeRoute('/cart')"
+      ></i>
+      </div>
+  </div>
+</div>
+<div class="search" *ngIf="isShowSearch">
+  <div class="input-group md-form form-sm form-2 pl-0">
+    <input
+      class="form-control my-0 py-1"
+      [ngStyle]="{ border: '1px solid ' + stPrimaryHexColor }"
+      type="text"
+      (keyDown.enter)="onEnterKeySearch(navbarService.filterItemProduct)"
+      placeholder="Enter a keyword to find product"
+      name="filterItemProduct"
+      [(ngModel)]="navbarService.filterItemProduct"
+      aria-label="Search"
+    />
+    <div
+      class="input-group-append"
+      [ngClass]="[stPrimaryColor]"
+      (click)="onEnterKeySearch(navbarService.filterItemProduct)"
+    >
+      <span
+        class="input-group-text"
+        [ngStyle]="{ 'background-color': stPrimaryHexColor }"
+        id="basic-text1"
+        ><i class="fas fa-search text-white" aria-hidden="true"></i
+      ></span>
+    </div>
+  </div>
+</div>

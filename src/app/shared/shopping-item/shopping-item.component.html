@@ -1,0 +1,46 @@
+<p-dialog
+  header="Shopping List Detail"
+  showHeader="false"
+  [(visible)]="displayShoppingItemForm"
+  [modal]="true"
+  [responsive]="true"
+  [focusTrap]="true"
+  [maximizable]="false"
+  [blockScroll]="true"
+  [closable]="true"
+  baseZIndex="1000"
+  [styleClass]="stPrimaryColor"
+  [style]="{ width: '50%' }"
+  (onHide)="onHide()"
+>
+  <div class="container mt-3 mb-3 login-form">
+    <!-- <h5>
+     The item request for shopping were as follow <span style="font-weight: 500;"> {{shopingDetailItem}}</span>
+    </h5> -->
+    <div class="row">
+      <div class="col-sm-12">
+        <div
+          class="md-form m-0"
+          *ngFor="
+            let customerShopingListDetail of customerShopingListDetails;
+            let i = index
+          "
+        >
+          <input
+            mdbInput
+            type="text"
+            name="CustomerShopingListDetailItem{{i}}"
+            [(ngModel)]="customerShopingListDetail.CustomerShopingListDetailItem"
+            id="form1"
+            class="form-control"
+            (focus)="incrementItemCount(i)"
+            id="input{{ i }}"
+            (keydown.enter)="setFocusToNextControl(i)"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+
+<p-toast position="center" key="shopping-item"></p-toast>

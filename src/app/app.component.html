@@ -1,0 +1,24 @@
+<!-- Start your project here-->
+<div style="height: 100vh" class="pl-3 pr-3">
+  <!--Navbar-->
+    <div class="web-navbar">
+      <st-nav-bar></st-nav-bar>
+    </div>
+    <div class="mobile-navbar">
+      <mobile-navbar></mobile-navbar>
+    </div>
+    <!-- <st-mega-navbar></st-mega-navbar> -->
+  <!--/.Navbar-->
+
+  <!-- Routes -->
+   <!-- <div class="animated fadeInLeft"> -->
+    <router-outlet (activate)="onActivate($event)" ></router-outlet>
+   <!-- </div> -->
+    <!-- /.Routes -->
+    
+    <!-- footer -->
+    <st-footer></st-footer>
+    <!-- <p-toast position="bottom-right" key="apptst"></p-toast> -->
+  <p-toast baseZIndex="2000" position="bottom-right" key="login"></p-toast>
+   
+  </div>

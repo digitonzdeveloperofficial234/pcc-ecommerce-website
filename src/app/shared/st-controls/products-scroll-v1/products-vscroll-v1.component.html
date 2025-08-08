@@ -1,0 +1,571 @@
+<div class="mt-2 st-padding-rl" [style.background-color]="backgroundColor">
+  <!-- <div class="home-headings">{{ title }}</div> -->
+  <div class="row">
+
+    <div class="col-sm-4 text-right">
+      <!-- <h2 class="d-inline" style="font-weight: 500;">{{ title }}</h2> -->
+    </div>
+
+    <div class="col-sm-4 text-center">
+      <h2 class="d-inline" style="font-weight: 500;">{{ title }}</h2>
+    </div>
+
+    <div class="col-sm-4 text-right">
+      <h2 class="d-inline" style="font-weight: 500;">{{ showAllLabel }}</h2>
+    </div>
+  
+  </div>
+  <!-- <div class="home-category-info-header  text-center">
+    <h2 class="d-inline" style="font-weight: 500;">{{ title }}</h2>
+  </div> -->
+
+  
+
+  <div class="row">
+  
+  </div>
+  <div class="container-fluid">
+    <div class="row card-deck overflow-auto flex-row flex-nowrap">
+      <div class="col-5 px-0 mobile-shop-products" *ngFor="let item of items">
+
+        <div class="product-widget--offer-flash">
+          <p class="icon-offer-flash-group sc-jzJRlG dyukzK">
+            <strong class="sc-cSHVUG hqmuwQ">Offer</strong>
+          </p>
+        </div>
+
+        <a class="daz-product-slot3-product-item" >
+          <img
+            class="product-item-product-img"
+            
+              src="{{
+                item.ItemImages && item.ItemImages.length > 0
+                  ? serverPath +
+                    item.ItemImages[0].ItemImageFileName +
+                    '?token=' +
+                    token
+                  : 'assets/  images/sanitizer.jpg'
+              }} "
+
+            (click)="viewProductDetail(item)"
+          />
+          <div style="min-height: 30px;">
+            <p class="product-item-title two-line-clamp" style="text-transform: capitalize;">
+              {{ item.ItemNameProper }}
+            </p>
+          </div>
+          <div class="product-item-price">
+            <span class="product-item-price-currency">Rs.</span
+            ><span class="product-item-price-value">{{ item.ItemCurSale }}</span>
+          </div>
+          <!-- <div class="product-item-action-btn" (click)="addToCart(item)">Add</div> -->
+
+          <div
+          *ngIf="!isItemInCart(item)"
+          class="row"
+          align="center"
+          style="
+            margin: 0;
+            padding: 0;
+            flex-wrap: inherit !important;
+            width: 50%;
+          "
+        >
+          <div class="col-sm-8" style="margin: 0; padding: 0px;">
+            <button
+              class="block px-2"
+              (click)="addToCart(item)"
+              style="
+                font-size: 10px;
+                font-family: Celias, Helvetica;
+                padding: 3px;
+              "
+              [ngClass]="[stPrimaryAccentColor4]"
+            >
+              ADD
+            </button>
+          </div>
+          <div class="col-sm-2" style="margin: 0; padding: 0;">
+            <button
+              class="block px-2"
+              (click)="addToCart(item)"
+              style="
+                font-size: 10px;
+                font-family: Celias, Helvetica;
+                padding: 3px;
+              "
+              [ngClass]="[stPrimaryDarkColor4]"
+            >
+              +
+            </button>
+          </div>
+          <div class="col-sm-2">
+            <span
+              (click)="item.isFavourite = true; onAddToFavourite(item)"
+              *ngIf="!item.isFavourite" 
+              ><i  class="far fa-heart heart-size"></i
+            ></span>
+            <span
+              (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+              *ngIf="item.isFavourite" 
+              ><i  [ngStyle]="{'color': stPrimaryHexColor, 'font-size': '13px!important'}" class="fas fa-heart heart-size"></i
+            ></span>
+          </div>
+          </div>
+    
+          <div
+            *ngIf="isItemInCart(item)"
+            class="row"
+            align="center"
+            style="
+              margin: 0;
+              padding: 0;
+              flex-wrap: inherit !important;
+              width: 50%;
+            "
+          >
+            <div class="col-sm-2" style="margin: 0; padding: 0px;">
+              <button
+                class="block px-2"
+                (click)="cartService.decrementLineItemDetailQty(item)"
+                style="
+                  font-size: 10px;
+                  font-family: Celias, Helvetica;
+                  padding: 3px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+              >
+                -
+              </button>
+            </div>
+            <div class="col-sm-6" style="margin: 0; padding: 0;">
+              <label>{{ cartService.getLineItemQty(item) }}</label>
+            </div>
+    
+            <div class="col-sm-2" style="margin: 0; padding: 0;">
+              <button
+                class="block px-2"
+                (click)="cartService.incrementLineItemDetailQty(item)"
+                style="
+                  font-size: 10px;
+                  font-family: Celias, Helvetica;
+                  padding: 3px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+              >
+                +
+              </button>
+            </div>
+            <!-- <div class="col-sm-2">
+              <span
+                (click)="item.isFavourite = true; onAddToFavourite(item)"
+                *ngIf="!item.isFavourite" 
+                ><i  class="far fa-heart heart-size"></i
+              ></span>
+              <span
+                (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+                *ngIf="item.isFavourite" 
+                ><i  [ngStyle]="{'color': stPrimaryHexColor, 'font-size': '13px!important'}" class="fas fa-heart heart-size"></i
+              ></span>
+            </div> -->
+          </div>
+
+          
+          <div class="item-footer" >
+            <p class="red-color-text-mobile my-0 py-0">
+              <strong class="red-color-text-mobile">Save Rs. {{item.ItemMarket && item.ItemCurSale ? item.ItemMarket - item.ItemCurSale : 0}} </strong>
+            </p>
+            <p class="red-color-text-mobile my-0 py-0">
+              <strong class="red-color-text-mobile"><span *ngIf="item.ItemMarket"> Was Rs. {{item.ItemMarket}} </span>Now Rs. {{item.ItemCurSale}}</strong>
+            </p>
+          </div>
+  
+        </a>
+    
+
+      </div>
+
+
+
+<!-- 
+      <div class="col-3 web-shop-products" *ngFor="let item of items">
+        <mdb-card >
+          <mdb-card-body>
+
+
+            <div class="product-widget--offer-flash">
+              <p class="icon-offer-flash-group sc-jzJRlG dyukzK">
+                <strong class="sc-cSHVUG hqmuwQ">Offer</strong>
+              </p>
+            </div>
+  
+            <div
+              class="view overlay waves-light image-height image-padding"
+              (click)="viewProductDetail(item)"
+              mdbWavesEffect
+            >
+              <mdb-card-img
+                src="{{
+                  item.ItemImages && item.ItemImages.length > 0
+                    ? serverPath +
+                      item.ItemImages[0].ItemImageFileName +
+                      '?token=' +
+                      token
+                    : 'assets/images/sanitizer.jpg'
+                }} "
+                alt="Card image cap"
+              ></mdb-card-img>
+              <a>
+                <div class="mask rgba-white-slight"></div>
+              </a>
+            </div>
+  
+            <mdb-card-title>
+              <span class="d-block"
+                ><b>Rs. {{ item.ItemCurSale }}</b></span
+              >
+            </mdb-card-title>
+            <mdb-card-text>
+
+              <div class="d-block text-style"> {{ item.ItemLimitedNameHome }} </div>
+            </mdb-card-text>
+  
+            
+            <div
+              *ngIf="!isItemInCart(item)"
+              class="row"
+              align="center"
+              style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+            >
+              <div
+                class="col-lg-10 col-md-10 col-sm-10"
+                style="margin: 0;padding: 0px;"
+              >
+                <button
+                  class="block"
+                  (click)="addToCart(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;;padding:5px"
+                  [ngClass]="[stPrimaryAccentColor4]"
+
+                >
+                  ADD
+                </button>
+              </div>
+              <div
+                class="col-lg-2 col-md-2 col-sm-2"
+                style="margin: 0;padding: 0;"
+              >
+
+              <button
+                  class="block"
+                  (click)="addToCart(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;"
+
+                [ngClass]="[stPrimaryDarkColor4]"
+
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div
+              *ngIf="isItemInCart(item)"
+              class="row"
+              align="center"
+              style="margin: 0;padding: 0;  flex-wrap: inherit!important;"
+            >
+              <div
+                class="col-lg-2 col-md-2  col-sm-2"
+                style="margin: 0;padding: 0px;"
+              >
+                <button
+                  class="block"
+                  (click)="cartService.decrementLineItemDetailQty(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px"
+                [ngClass]="[stPrimaryDarkColor4]"
+
+                >
+                  -
+                </button>
+              </div>
+              <div
+                class="col-lg-8 col-md-8 col-sm-8"
+                style="margin: 0;padding: 0;"
+              >
+                <label>{{ cartService.getLineItemQty(item) }}</label>
+              </div>
+
+              <div
+                class="col-lg-2 col-md-2 col-sm-2"
+                style="margin: 0;padding: 0;"
+              >
+                <button
+                  class="block"
+                  (click)="cartService.incrementLineItemDetailQty(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;"
+                [ngClass]="[stPrimaryDarkColor4]"
+
+                >
+                  +
+                </button>
+              </div>
+  
+            </div>
+            
+            <div class="item-footer" >
+              <p class="red-color-text-web my-0 py-0">
+                <strong class="red-color-text-web" >Save Rs. {{item.ItemMarket && item.ItemCurSale ? item.ItemMarket - item.ItemCurSale : 0}} </strong>
+              </p>
+              <p class="red-color-text-web my-0 py-0">
+                <strong class="red-color-text-web"><span *ngIf="item.ItemMarket"> Was Rs. {{item.ItemMarket}} </span>Now Rs. {{item.ItemCurSale}}</strong>
+              </p>
+            </div>
+
+          </mdb-card-body>
+        </mdb-card>
+      </div> -->
+
+    </div>
+  </div>
+
+
+
+  <div class="web-shop-products">
+    <p-carousel
+      [value]="items"
+      styleClass="custom-carousel"
+      [numVisible]="4"
+      [numScroll]="1"
+      [circular]="true"
+      [autoplayInterval]="5000"
+      [responsiveOptions]="responsiveOptions"
+    >
+      <div class="card-deck">
+        <ng-template let-item pTemplate="item">
+          <mdb-card class="m-1 p-0">
+            <div
+              class="view overlay waves-light image-height image-padding"
+              (click)="viewProductDetail(item)"
+              mdbWavesEffect
+            >
+            <div class="product-widget--offer-flash">
+              <p class="icon-offer-flash-group sc-jzJRlG dyukzK">
+                <strong class="sc-cSHVUG hqmuwQ">Offer</strong>
+              </p>
+            </div>
+    
+              <mdb-card-img
+                src="{{
+                  item.ItemImages && item.ItemImages.length > 0
+                    ? serverPath +
+                      item.ItemImages[0].ItemImageFileName +
+                      '?token=' +
+                      token
+                    : 'assets/images/sanitizer.jpg'
+                }} "
+                alt="Card image cap"
+              ></mdb-card-img>
+              <a>
+                <div class="mask rgba-white-slight"></div>
+              </a>
+            </div>
+            <mdb-card-body>
+              <mdb-card-title>
+                <span class="d-block"
+                  ><b>Rs. {{ item.ItemCurSale }}</b></span
+                >
+                <!-- <span class="d-block"> {{ item.limitedName }} </span>  -->
+              </mdb-card-title>
+              <mdb-card-text>
+                <!-- {{ item.limitedDescription}} -->
+                <div class="d-block text-style"> {{ item.ItemLimitedNameHome }} </div>
+              </mdb-card-text>
+              <!-- <div class="row">
+                <div class="col-sm-6">
+                  <button
+                    mdbBtn
+                    type="button"
+                    [color]="stPrimaryColor"
+                    [gradient]="stGradientColor"
+                    size="sm"
+                    class="d-inline"
+                    mdbWavesEffect
+                    (click)="viewProductDetail(item)"
+                  >
+                    Detail
+                  </button>
+                </div>
+                <div class="col-sm-6 cart-plus-button">
+                  <button
+                    mdbBtn
+                    type="button"
+                    class="float-right d-inline"
+                    [color]="stPrimaryColor"
+                    size="sm"
+                    mdbWavesEffect
+                    (click)="addToCart(item)"
+                  >
+                    <mdb-icon fas icon="shopping-cart"></mdb-icon>
+                  </button>
+                </div>
+                
+              </div> -->
+
+              <div
+                *ngIf="!isItemInCart(item)"
+                class="row"
+                align="center"
+                style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+              >
+                <div
+                  class="col-sm-8"
+                  style="margin: 0;padding: 0px;"
+                >
+                  <button
+                    class="block"
+                    (click)="addToCart(item)"
+                    style="font-size: 12px;font-family: Celias, Helvetica;;padding:5px"
+                    [ngClass]="[stPrimaryAccentColor4]"
+
+                  >
+                    ADD
+                  </button>
+                </div>
+                <div
+                  class="col-sm-2"
+                  style="margin: 0;padding: 0;"
+                >
+                <!-- background-color: #2c9831; -->
+                  <button
+                    class="block"
+                    (click)="addToCart(item)"
+                    style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;"
+
+                  [ngClass]="[stPrimaryDarkColor4]"
+
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div class="col-sm-2">
+                  <span
+                    (click)="item.isFavourite = true; onAddToFavourite(item)"
+                    *ngIf="!item.isFavourite" 
+                    ><i  class="far fa-heart heart-size"></i
+                  ></span>
+                  <span
+                    (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+                    *ngIf="item.isFavourite" 
+                    ><i  [ngStyle]="{'color': stPrimaryHexColor, 'font-size': '13px!important'}" class="fas fa-heart heart-size"></i
+                  ></span>
+                </div>
+  
+              </div>
+
+              <div
+                *ngIf="isItemInCart(item)"
+                class="row"
+                align="center"
+                style="margin: 0;padding: 0;  flex-wrap: inherit!important;"
+              >
+                <div
+                  class="col-sm-2"
+                  style="margin: 0;padding: 0px;"
+                >
+                  <button
+                    class="block"
+                    (click)="cartService.decrementLineItemDetailQty(item)"
+                    style="font-size: 12px;font-family: Celias, Helvetica;padding:5px"
+                  [ngClass]="[stPrimaryDarkColor4]"
+
+                  >
+                    -
+                  </button>
+                </div>
+                <div
+                  class="col-sm-6"
+                  style="margin: 0;padding: 0;"
+                >
+                  <label>{{ cartService.getLineItemQty(item) }}</label>
+                </div>
+
+                <div
+                  class="col-sm-2"
+                  style="margin: 0;padding: 0;"
+                >
+                  <button
+                    class="block"
+                    (click)="cartService.incrementLineItemDetailQty(item)"
+                    style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;"
+                  [ngClass]="[stPrimaryDarkColor4]"
+
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div class="col-sm-2">
+                  <span
+                    (click)="item.isFavourite = true; onAddToFavourite(item)"
+                    *ngIf="!item.isFavourite" 
+                    ><i  class="far fa-heart heart-size"></i
+                  ></span>
+                  <span
+                    (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+                    *ngIf="item.isFavourite" 
+                    ><i  [ngStyle]="{'color': stPrimaryHexColor, 'font-size': '13px!important'}" class="fas fa-heart heart-size"></i
+                  ></span>
+                </div>
+  
+              </div>
+
+    
+              <div class="item-footer" >
+                <p class="red-color-text-web my-0 py-0">
+                  <strong class="red-color-text-web" >Save Rs. {{item.ItemMarket && item.ItemCurSale ? item.ItemMarket - item.ItemCurSale : 0}} </strong>
+                </p>
+                <p class="red-color-text-web my-0 py-0">
+                  <strong class="red-color-text-web"><span *ngIf="item.ItemMarket"> Was Rs. {{item.ItemMarket}} </span>Now Rs. {{item.ItemCurSale}}</strong>
+                </p>
+              </div>
+
+
+              <!-- <div class="d-flex flex-row">
+                <div class="col-8">
+                  <button
+                    mdbBtn
+                    type="button"
+                    [color]="stPrimaryColor"
+                    [gradient]="stGradientColor"
+                    size="sm"
+                    mdbWavesEffect
+                    (click)="viewProductDetail(item)"
+                  >
+                    Detail
+                  </button>
+                </div>
+                <div class="col-4">
+                  <button
+                    mdbBtn
+                    type="button"
+                    class="float-right"
+                    [color]="stPrimaryColor"
+                    size="sm"
+                    mdbWavesEffect
+                    (click)="addToCart(item)"
+                  >
+                  <mdb-icon fas icon="plus"></mdb-icon>
+                  </button>
+                </div>
+              </div> -->
+            </mdb-card-body>
+          </mdb-card>
+        </ng-template>
+      </div>
+    </p-carousel>
+  </div>
+
+
+</div>

@@ -1,0 +1,113 @@
+<div class="st-padding-rl m-2 reviews">
+  <div class="home-category-info-header text-center">
+    <h2 class="d-inline" style="font-weight: 500;">My Reviews</h2>
+  </div>
+  <div
+    class="row p-2 mt-2"
+    style="background-color: #fff; flex-wrap: inherit !important;"
+  >
+    <div class="col-sm-3">
+      <button
+        mdbBtn
+        color="{{ isToBeReviewed ? 'primary' : stPrimaryColor }}"
+        class="waves-light"
+        type="button"
+        (click)="isHistory = false; isToBeReviewed = true"
+        mdbWavesEffect
+      >
+        To Be Reviewed ({{ toBeReviewedList.length }})
+      </button>
+    </div>
+    <div class="col-sm-3">
+      <button
+        mdbBtn
+        color="{{ isHistory ? 'primary' : stPrimaryColor }}"
+        class="waves-light"
+        type="button"
+        (click)="isHistory = true; isToBeReviewed = false"
+        mdbWavesEffect
+      >
+        History ({{ historyReviewList.length }})
+      </button>
+    </div>
+  </div>
+
+  <span *ngIf="isToBeReviewed">
+    <div class="row white p-2 mt-2" *ngFor="let review of toBeReviewedList">
+      <div class="col-sm-8">
+        <label class="light-color rate-label light-color d-block"
+          >Deliverd on {{ review.Order.OrderDate | date: "d MMMM  y" }}</label
+        >
+        <div class="row">
+          <div class="col-sm-2">
+            <mdb-card-img
+              src="{{
+                review.Item.ItemImages && review.Item.ItemImages.length > 0
+                  ? serverPath +
+                    review.Item.ItemImages[0].ItemImageFileName +
+                    '?token=' +
+                    token
+                  : 'assets/images/item-default.jpeg'
+              }}"
+              alt="Card image cap"
+            ></mdb-card-img>
+          </div>
+          <div class="col-sm-10">
+            <label class="d-block">{{ review.Item.ItemName }}</label>
+            <label class="light-color rate-label d-block"
+              >Color Family: BLACK</label
+            >
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-4 review-border">
+        <button
+          mdbBtn
+          block="true"
+          type="submit"
+          (click)="addReview(review)"
+          style="width: 130px;"
+          [ngStyle]="{'background-color': stPrimaryLightHexColor2, 'color': '#fff'}"
+        >
+          Review
+        </button>
+      </div>
+    </div>
+  </span>
+  <span *ngIf="isHistory">
+    <div class="row white p-2 mt-2" *ngFor="let review of historyReviewList">
+      <div class="col-sm-8">
+        <label class="light-color rate-label light-color d-block"
+          >Deliverd on {{ review.Order.OrderDate | date: "d MMMM  y" }}</label
+        >
+        <div class="row">
+          <div class="col-sm-2">
+            <mdb-card-img
+              src="{{
+                review.Item.ItemImages && review.Item.ItemImages.length > 0
+                  ? serverPath +
+                    review.Item.ItemImages[0].ItemImageFileName +
+                    '?token=' +
+                    token
+                  : 'assets/images/item-default.jpeg'
+              }}"
+              alt="Card image cap"
+            ></mdb-card-img>
+          </div>
+          <div class="col-sm-10">
+            <label class="d-block">{{ review.Item.ItemName }}</label>
+            <label class="light-color rate-label d-block"
+              >Color Family: BLACK</label
+            >
+            <p-rating [(ngModel)]="review.OrderDetailReviewRating" [cancel]="false"> </p-rating>
+            <span *ngFor="let rate of ratingValues">
+              <label *ngIf="rate.id == review.OrderDetailReviewRating">{{ rate.value }}</label></span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-4 review-border">
+      </div>
+    </div>
+  </span>
+</div>

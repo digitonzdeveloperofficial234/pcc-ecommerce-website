@@ -1,0 +1,56 @@
+<div class="st-padding-rl pt-3">
+  <!-- <p-tabMenu [model]="menue"> </p-tabMenu>
+  <div style="padding-top: 0.5em;">
+    <router-outlet></router-outlet>
+  </div> -->
+  <p-tabView (onChange)="onTabChange($event)">
+    <p-tabPanel header="All" [selected]="true">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+      ></orders-table>
+    </p-tabPanel>
+    <p-tabPanel header="Placed">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+        ></orders-table>
+    </p-tabPanel>
+    <p-tabPanel header="Under Processed">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+        ></orders-table>
+    </p-tabPanel>
+    <p-tabPanel header="Ready">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+        ></orders-table>
+    </p-tabPanel>
+    <p-tabPanel header="In Transit">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+        ></orders-table>
+    </p-tabPanel>
+    <p-tabPanel header="In dispute">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+        ></orders-table>
+    </p-tabPanel>
+    <p-tabPanel header="Completed">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+        ></orders-table>
+    </p-tabPanel>
+    <p-tabPanel header="Canceled">
+      <orders-table
+        *ngIf="orderTable && orderTable.data"
+        [orderTable]="orderTable"
+        ></orders-table>
+    </p-tabPanel>
+  </p-tabView>
+</div>

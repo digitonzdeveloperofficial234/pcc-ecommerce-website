@@ -1,0 +1,13 @@
+<div class="md-form m-0 select-field">
+  <select
+    class="custom-select pl-3"
+    name="select"
+    [(ngModel)]="field"
+    (ngModelChange)="inputFieldValueChange.emit(field)"
+  >
+    <option [value]="null" disabled>Choose Option</option>
+    <option *ngFor="let option of options" value="{{ option.value }}" selected>{{
+      option.label
+    }}</option>
+  </select>
+</div>

@@ -1,0 +1,109 @@
+<div class="st-padding-rl review" *ngIf="orderDetail">
+  <div class="home-category-info-header text-center">
+    <h2 class="d-inline" style="font-weight: 500;">Write a Review</h2>
+  </div>
+  <div class="mt-2" style="background-color: #fff;">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12">
+        <label class="p-1 d-block light-color">Deliverd on {{orderDetail.Order.OrderDate | date: "d MMMM  y"}}</label>
+        <label class="p-1 d-block rate-label"
+          >Rate and Review purchased product:</label
+        >
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-2 col-md-2 col-sm-3 text-center">
+        <mdb-card-img
+          src="{{
+            orderDetail.Item.ItemImages && orderDetail.Item.ItemImages.length > 0
+              ? serverPath +
+              orderDetail.Item.ItemImages[0].ItemImageFileName +
+                '?token=' +
+                token
+              : 'assets/images/item-default.jpeg'
+          }}"
+          alt="Card image cap"
+        ></mdb-card-img>
+      </div>
+      <div class="col-lg-8 col-md-8 col-sm-9">
+        <label class="d-block"
+          >{{ orderDetail.Item.ItemName }}</label
+        >
+        <label class="light-color rate-label d-block"
+          >Color Family: BLACK</label
+        >
+        <p-rating [(ngModel)]="orderDetail.OrderDetailReviewRating" [cancel]="false"></p-rating>
+        <span *ngFor="let rate of ratingValues">
+          <label *ngIf="rate.id == orderDetail.OrderDetailReviewRating">{{ rate.value }}</label></span
+        >
+        <div class="row">
+          <div class="col-sm-6">
+            <label class="questions">
+              Please share your product experience: Was the product as
+              described? What is the quality like? What do you like or dislike
+              about the product?
+            </label>
+          </div>
+          <div class="col-sm-6">
+            <a class="link" [ngStyle]="{ color: stPrimaryLightHexColor1 }">
+              How to write a good review
+            </a>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="form-group">
+              <textarea
+                class="form-control rounded-0"
+                name="ReviewComment"
+                id="exampleFormControlTextarea1"
+                rows="3"
+                placeholder="What do you think of this product?"
+                maxlength="500"
+                [(ngModel)]="orderDetail.OrderDetailRaviewComments"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="dropzone">
+              <img src="assets/images/upload.svg" class="upload-icon" />
+              <input type="file" class="upload-input" placeholder="Upload Photo"/>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-2">
+          <div class="col-sm-12 image-rules">
+            <label class="d-block"> <b style="font-weight: 600;">Important:</b></label>
+            <label class="d-block"> Maximum 2 images can be uploaded</label>
+            <label class="d-block"> - Image size can be maximam 5mb</label>
+            <label class="d-block"> - It takes upto 24 hours for image to be reviewed</label>
+            <label class="d-block"> - Please ensure you meet these <a class="link" style="color: blue;">Comunity Guideline</a> before uploading images</label>
+          </div>
+        </div>
+        <div class="row mt-2 text-right">
+          <div class="col-sm-5 offset-4">
+            <label class="mr-4">Review as <span *ngIf="!orderDetail.OrderDetailReviewAsAnonymous"> {{customer.CustomerName}}</span></label> 
+            <p-inputSwitch [(ngModel)]="orderDetail.OrderDetailReviewAsAnonymous"></p-inputSwitch>
+            <label *ngIf="orderDetail.OrderDetailReviewAsAnonymous" class="ml-2 rate-label" [ngStyle]="{'color': stPrimaryLightHexColor1}">{{ orderDetail.OrderDetailReviewAsAnonymous ? 'Anonymous' : ''}}</label>
+          </div>
+          <div class="col-sm-3 text-center">
+            <button
+            mdbBtn
+            [ngClass]="[stPrimaryLightColor1]"
+            [ngStyle]="{ color: '#fff' }"
+            block="true"
+            type="submit"
+            (click)="updateOrderDetail()"
+            [ngClass]="['mb-2']"
+          >
+            Submit
+          </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p-toast key="status" position="center"></p-toast>

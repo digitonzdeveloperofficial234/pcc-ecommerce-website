@@ -1,0 +1,45 @@
+<div class="st-padding-rl pt-4 item-class-carousel">
+  <!-- <h1 class="text-center home-headings">Categories</h1> -->
+  <p-carousel
+    [value]="itemClasses"
+    styleClass="custom-carousel"
+    [numVisible]="8"
+    [numScroll]="8"
+    [circular]="false"
+    [responsiveOptions]="responsiveOptions"
+  >
+    <div class="card-deck" style="text-align: center;">
+      <ng-template let-itemClass pTemplate="item">
+        <mdb-card class="p-3" style="box-shadow: none;">
+          <div
+            class="view overlay waves-light itemClass-image-v1"
+            mdbWavesEffect
+            (click)="onItemClassClicked(itemClass)"
+          >
+            <mdb-card-img
+              src="{{
+                itemClass.ItemClassImages &&
+                itemClass.ItemClassImages.length > 0
+                  ? serverPath +
+                    '/upload' +
+                    itemClass.ItemClassImages[0].ItemClassImageRelativeURL +
+                    itemClass.ItemClassImages[0].ItemClassImageSafeFileName +
+                    '?token=' + token
+                  : ' assets/images/category-default.png'
+              }}"
+              alt="Card image cap"
+            ></mdb-card-img>
+          </div>
+          <mdb-card-body class="card-body-v1" style="padding: 0px!important;">
+            <span class="float-left font-style-v1" style="display: inline;">
+              {{ itemClass.ItemClassNameLimited }}
+            </span>
+            <!-- <mdb-card-title>
+              
+            </mdb-card-title> -->
+          </mdb-card-body>
+        </mdb-card>
+      </ng-template>
+    </div>
+  </p-carousel>
+</div>

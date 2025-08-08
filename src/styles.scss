@@ -1,0 +1,735 @@
+/* You can add global styles to this file, and also import other style files */
+/* Chrome, Safari, Edge, Opera */
+body {
+  font-family: Celias, Helvetica;
+  // background-color: #eeeeee;
+  background-color: #f9f9f9;
+}
+
+// slider setting
+
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey;
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #034ea2;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #022955;
+}
+
+.qty-product-detail {
+  width: 17%;
+  input {
+    width: 78%;
+  }
+}
+
+.text-style {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.st-padding {
+  padding: 1rem !important;
+}
+.st-padding-rl {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  .ui-panel {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.sticky-top {
+  z-index: none !important;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+/*
+.center {
+  text-align: center;
+  align-items: center;
+  align-self: center;
+  align-content: center;
+  justify-items: center;
+  justify-self: center;
+  justify-content: center;
+  place-items: center;
+  vertical-align: middle;
+  line-height: 100%;
+  margin: auto;
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  transform: translate(-50%, -50%);
+}
+*/
+
+/* login and signup page */
+
+.login-form {
+  width: 100%;
+}
+
+/* login and signup page */
+
+/* shop and product card setting */
+
+.block {
+  display: block;
+  width: 100%;
+  border: none;
+  background-color: #034ea2; // change according to theme
+  color: white;
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.image-padding {
+  img {
+    padding: 3rem;
+    padding-bottom: 0px;
+  }
+}
+
+body .ui-dialog .ui-dialog-titlebar {
+  border: 1px solid #034ea2; // change according to theme
+  background-color: #034ea2; // change according tot theme.
+  color: #fff;
+  padding: 1em;
+  font-weight: 700;
+  border-bottom: 0 none;
+}
+
+body .ui-dialog-titlebar-icon {
+  color: #fff !important;
+}
+
+.white {
+  background-color: #fff;
+}
+
+.ui-rating-icon {
+  font-size: 30px !important;
+  color: #ffc800 !important;
+}
+
+.mydialog {
+  width: 50vw;
+}
+
+.select-setting {
+  border: none;
+  border-bottom: solid #ced4da;
+}
+.select-setting:focus {
+  border: none;
+  border-bottom: solid #ced4da;
+}
+
+@media screen and (max-width: 40em) {
+  .mydialog {
+    width: 75vw;
+  }
+}
+
+/* shop and product card setting */
+
+// responsiveness
+
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px) {
+  .mobile-navbar {
+    display: block;
+  }
+
+  .st-padding-rl {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    .ui-panel {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+  }
+
+  .resultString {
+    font-size: 1.25em !important;
+    padding-top: 0px !important;
+  }
+
+  .mobile-category-dropdown {
+    p-dropdown {
+      padding: 0px !important;
+      width: 100%;
+      margin-left: -23px;
+    }
+  }
+
+  table {
+    thead {
+      font-size: 10px;
+    }
+    td {
+      font-size: 12px;
+    }
+  }
+  .mobile-grand-total {
+    font-size: 12px;
+  }
+  .mobile-checkout-list {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .web-navbar {
+    display: none;
+  }
+
+  .mobile-favourite-menu {
+    font-size: 9px;
+    .nav-link {
+      padding: 0.2rem 0.1rem !important;
+    }
+  }
+  .mobile-list-info {
+    font-size: 11px;
+  }
+  .web-favourite-menu {
+    display: none;
+  }
+
+  .mobile-account-view {
+    display: block;
+  }
+  .web-account-view {
+    display: none;
+  }
+
+  .login-form {
+    width: 100%;
+  }
+  .mobile-psidebar {
+    width: 27em !important;
+  }
+  .display-control-level3-list {
+    display: none;
+  }
+  .home-page-items {
+    display: none;
+  }
+
+  .mobile-cart {
+    display: block;
+  }
+  .web-cart {
+    display: none;
+  }
+  .web-shop-cart {
+    display: none;
+  }
+
+  .web-whatsapp-link {
+    display: none;
+  }
+  .mobile-whatsapp-link {
+    display: block;
+  }
+  .mobile-modal-heading {
+    font-size: 13px;
+  }
+  .mobile-modal-label {
+    text-align: left;
+  }
+  .modal-width {
+    width: 100% !important;
+  }
+  .mobile-footer {
+    display: block;
+  }
+  .web-footer {
+    display: none;
+  }
+
+  .web-store-locator {
+    display: none;
+  }
+  .mobile-store-locator {
+    display: block;
+  }
+  .mobile-checkout {
+    font-size: xx-small;
+  }
+  .mobile-profile-view {
+    display: block;
+    flex-wrap: inherit;
+  }
+  .web-profile-page {
+    display: none;
+  }
+
+  // shop products
+  .mobile-shop-products {
+    display: block;
+  }
+  .web-shop-products {
+    display: none;
+  }
+
+  // favourite tab
+  .table-font-setting {
+    font-size: 10px;
+  }
+  .table-button {
+    width: 15px;
+  }
+
+  // career
+  .mobile-career-form {
+    display: block;
+  }
+  .web-career-form {
+    display: none;
+  }
+
+  .only-tablet-view {
+    display: none;
+  }
+  .only-mobile-view {
+    display: block;
+  }
+
+  .webProfileView {
+    display: none;
+  }
+
+  .mobileProfileView {
+    display: block;
+  }
+}
+
+/*.avoid-clicks {
+  pointer-events: none;
+}*/
+
+/* Small devices (portrait tablets and large phones, 600px and up)  (AN: Use this when setting you dont have in higher devices
+but want in smaller devices then dont include here rather include previous one.) */
+@media only screen and (min-width: 600px) {
+  .mobile-navbar {
+    display: block;
+  }
+  .resultString {
+    font-size: 1.25em !important;
+    padding-top: 0px !important;
+  }
+  // .mobile-category-dropdown {
+  //   p-dropdown {
+  //     padding: 0px !important;
+  //     width: 100%;
+  //     margin-left: -23px;
+  //   }
+  // }
+  // table {
+  //   thead {
+  //     font-size: 10px;
+  //   }
+  //   td {
+  //     font-size: 12px;
+  //   }
+  // }
+  .web-navbar {
+    display: none;
+  }
+  .mobile-favourite-menu {
+    font-size: 9px;
+    .nav-link {
+      padding: 0.2rem 0.1rem !important;
+    }
+  }
+  .web-favourite-menu {
+    display: none;
+  }
+
+  .mobile-account-view {
+    display: block;
+  }
+  .web-account-view {
+    display: none;
+  }
+
+  .login-form {
+    width: 100%;
+  }
+  .display-control-level3-list {
+    display: none;
+  }
+  .home-page-items {
+    display: none;
+  }
+  .mobile-cart {
+    display: none;
+  }
+  .web-cart {
+    display: block;
+  }
+  .web-whatsapp-link {
+    display: none;
+  }
+  .mobile-whatsapp-link {
+    display: block;
+  }
+  .modal-width {
+    width: 70% !important;
+  }
+  .mobile-footer {
+    display: block;
+  }
+  .web-footer {
+    display: none;
+  }
+
+  .web-store-locator {
+    display: none;
+  }
+  .mobile-store-locator {
+    display: block;
+  }
+  .mobile-profile-view {
+    display: block;
+    flex-wrap: inherit;
+  }
+  .web-profile-page {
+    display: none;
+  }
+
+  // shop products
+  .mobile-shop-products {
+    display: block;
+  }
+  .web-shop-products {
+    display: none;
+  }
+
+  // shopt cart
+  .web-shop-cart {
+    display: none;
+  }
+
+  .product-row {
+    .product-item-title {
+      font-size: 2.8vh !important;
+    }
+    .product-item-price-currency {
+      font-size: 1.93333vw !important;
+    }
+    .product-item-price-value {
+      font-size: 2.73333vw !important;
+    }
+  }
+
+  // favourite tab
+  .table-font-setting {
+    font-size: 10px;
+  }
+  .table-button {
+    width: 15px;
+  }
+
+  // career
+  .mobile-career-form {
+    display: block;
+  }
+  .web-career-form {
+    display: none;
+  }
+
+  .only-tablet-view {
+    display: block;
+  }
+  .only-mobile-view {
+    display: none;
+  }
+  .webProfileView {
+    display: none;
+  }
+
+  .mobileProfileView {
+    display: block;
+  }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+  .mobile-navbar {
+    display: none;
+  }
+  .web-navbar {
+    display: block;
+  }
+  .mobile-favourite-menu {
+    display: none;
+  }
+  .web-favourite-menu {
+    display: block;
+    // .nav-item {
+    //   display: inline;
+    // }
+  }
+
+  .mobile-account-view {
+    display: none;
+  }
+  .web-account-view {
+    display: block;
+  }
+
+  .login-form {
+    width: 100%;
+  }
+  .display-control-level3-list {
+    display: inline;
+  }
+  .home-page-items {
+    display: inline;
+  }
+  .fixed2 {
+    top: 42px !important;
+  }
+  .web-whatsapp-link {
+    display: none;
+  }
+  .mobile-whatsapp-link {
+    display: block;
+  }
+  .modal-width {
+    width: 50% !important;
+  }
+  .mobile-footer {
+    display: none;
+  }
+  .web-footer {
+    display: block;
+  }
+  .web-store-locator {
+    display: block;
+  }
+  .mobile-store-locator {
+    display: none;
+  }
+  .mobile-profile-view {
+    display: none;
+    flex-wrap: inherit;
+  }
+  .web-profile-page {
+    display: block;
+  }
+  .mobile-shop-products {
+    display: none;
+  }
+  .web-shop-products {
+    display: block;
+  }
+  .product-row {
+    .product-item-title {
+      font-size: 3vh !important;
+    }
+  }
+  .table-font-setting {
+    font-size: initial;
+  }
+  .table-button {
+    width: initial;
+  }
+  .mobile-career-form {
+    display: none;
+  }
+  .web-career-form {
+    display: block;
+  }
+  .only-tablet-view {
+    display: block;
+  }
+  .only-mobile-view {
+    display: none;
+  }
+  .web-shop-cart {
+    display: block;
+  }
+  .webProfileView {
+    display: block;
+  }
+
+  .mobileProfileView {
+    display: none;
+  }
+}
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (min-width: 992px) {
+  .login-form {
+    width: 100%;
+  }
+  .navbar-height {
+    nav {
+      height: 32px;
+    }
+  }
+  .web-whatsapp-link {
+    display: block;
+  }
+  .mobile-whatsapp-link {
+    display: none;
+  }
+  .web-store-locator {
+    display: block;
+  }
+  .mobile-store-locator {
+    display: none;
+  }
+}
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (min-width: 1200px) {
+  .login-form {
+    width: 100%;
+  }
+
+  .st-padding-rl {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    .ui-panel {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+}
+
+// pcg theme colors
+
+//  pcg color scheme
+
+.pcg {
+  background-color: #5cdb95;
+  color: #fff;
+}
+
+.pcg-light-1 {
+  background-color: #71e0a3;
+  color: #fff;
+}
+
+.pcg-light-2 {
+  background-color: #86e4b0;
+  color: #fff;
+}
+
+.pcg-light-3 {
+  background-color: #9be9be;
+  color: #fff;
+}
+
+.pcg-dark-1 {
+  background-color: #47d687;
+  color: #fff;
+}
+
+.pcg-dark-2 {
+  background-color: #32d27a;
+  color: #fff;
+}
+.pcg-dark-3 {
+  background-color: #2ac06e;
+  color: #fff;
+}
+
+//  pcg color scheme
+
+.pcg2 {
+  background-color: #034ea2;
+  color: #fff;
+}
+
+.pcg2-light-1 {
+  background-color: #0357b5;
+  color: #fff;
+}
+
+.pcg2-light-2 {
+  background-color: #0461c9;
+  color: #fff;
+}
+
+.pcg2-light-3 {
+  background-color: #046adc;
+  color: #fff;
+}
+
+.pcg2-light-4 {
+  background-color: #0473ef;
+  color: #fff;
+}
+
+.pcg2-dark-1 {
+  background-color: #03458f;
+  color: #fff;
+}
+
+.pcg2-dark-2 {
+  background-color: #023b7b;
+  color: #fff;
+}
+.pcg2-dark-3 {
+  background-color: #023268;
+  color: #fff;
+}
+.pcg2-dark-4 {
+  background-color: #022955;
+  color: #fff;
+}
+
+.pcg2-accent-1 {
+  background-color: #2087fb;
+  color: #fff;
+}
+
+.pcg2-accent-2 {
+  background-color: #469cfc;
+  color: #fff;
+}
+
+.pcg2-accent-3 {
+  background-color: #6db1fc;
+  color: #fff;
+}
+
+.pcg2-accent-4 {
+  background-color: #0d7dfb;
+  color: #fff;
+}
+
+.st-wrapper {
+  display: inline-block; /* change the default display type to inline-block */
+  overflow: hidden; /* hide the overflow */
+}
+
+.st-wrapper img {
+  transition: all 0.2s ease;
+  vertical-align: middle;
+}

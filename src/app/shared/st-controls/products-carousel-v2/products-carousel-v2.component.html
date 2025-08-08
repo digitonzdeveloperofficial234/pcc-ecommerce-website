@@ -1,0 +1,49 @@
+<div class="mt-2 st-padding-rl" [style.background-color]="backgroundColor">
+  <!-- <div class="home-headings">{{ title }}</div> -->
+  <div class="home-category-info-header  text-center">
+    <!-- <h2 class="d-inline" style="font-weight: 500;">{{ title }}</h2> -->
+    <h3 class="d-inline" style="font-weight: 600;" [ngStyle]="{'color': stPrimaryHexColor}" >
+      {{ title }}
+    </h3>
+  </div>
+ 
+    <div class="card-deck row">
+      <div class="col-sm-3" *ngFor="let item of items">
+        <mdb-card class="m-0 p-0">
+          <div
+            class="view overlay waves-light brand-image"
+            (click)="viewProductDetail(item)"
+            mdbWavesEffect
+          >
+            <mdb-card-img
+              src="{{
+                item.ItemImages && item.ItemImages.length > 0
+                  ? serverPath +
+                    item.ItemImages[0].ItemImageFileName +
+                    '?token=' +
+                    token
+                  : 'assets/images/item-default.jpeg'
+              }} "
+              alt="Card image cap"
+            ></mdb-card-img>
+            <a>
+              <div class="mask rgba-white-slight"></div>
+            </a>
+          </div>
+          <mdb-card-body style="padding-bottom: 0px;">
+            <mdb-card-title>
+              <span class="d-block"
+                ><b>Rs. {{ item.ItemCurSale }}</b></span
+              >
+              <!-- <span class="d-block"> {{ item.limitedName }} </span>  -->
+            </mdb-card-title>
+            <mdb-card-text>
+              <!-- {{ item.limitedDescription}} -->
+              <div class="d-block text-style"> {{ item.ItemLimitedNameHome }} </div>
+            </mdb-card-text>
+          </mdb-card-body>
+        </mdb-card>
+      </div>
+    </div>
+  
+</div>

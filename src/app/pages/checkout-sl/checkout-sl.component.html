@@ -1,0 +1,311 @@
+<div class="st-padding-rl m-2">
+  <!-- Default form contact -->
+  <!-- <p class="h4 mb-4">Checkout</p> -->
+
+  <!-- New Setting -->
+  <div class="row mt-2">
+    <div class="col-lg-7 col-md-6 col-sm-12" style="background-color: #fff;">
+      <div class="container pt-2">
+        <div class="home-category-info-header pt-3 pb-3">
+          <h4 class="d-inline" style="font-weight: 500;">Checkout</h4>
+        </div>
+        <ul class="nav nav-tabs mobile-checkout-list mobile-checkout" id="myTab" role="tablist">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              [ngClass]="{ active: isHomeDelivery }"
+              id="home-tab"
+              data-toggle="tab"
+              (click)="toggle('homeDelivery')"
+              role="tab"
+              aria-controls="home"
+              aria-selected="true"
+            >
+              <span class="d-block">
+                <i
+                  [ngStyle]="{
+                    color: stPrimaryHexColor,
+                    'font-size': '13px!important'
+                  }"
+                  class="fas fa-truck p-2"
+                >
+                </i>
+                Home Delivery</span
+              >
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              [ngClass]="{ active: isTakeAway }"
+              id="profile-tab"
+              data-toggle="tab"
+              (click)="toggle('takeaway')"
+              role="tab"
+              aria-controls="profile"
+              aria-selected="false"
+            >
+              <span class="d-block"
+                ><i
+                  [ngStyle]="{
+                    color: stPrimaryHexColor,
+                    'font-size': '13px!important'
+                  }"
+                  class="fas fa-store p-2"
+                >
+                </i>
+                Self-Pickup</span
+              >
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="myTabContent">
+        <div
+          class="tab-pane fade"
+          *ngIf="isHomeDelivery"
+          [ngClass]="{ active: isHomeDelivery, show: isHomeDelivery }"
+          role="tabpanel"
+          aria-labelledby="home-tab"
+        >
+          <div class="row p-0 m-0">
+            <div class="col-md-12 p-0 m-0">
+              <div class="container p-0 m-0">
+                <!-- <div class="row text-center p-0 m-0 pt-4">
+                  <div class="col-sm-4">
+                    <hr
+                      [ngStyle]="{ 'border-top-color': stPrimaryDarkHexColor4 }"
+                    />
+                  </div>
+                  <div class="col-sm-4"><h6>Your delivery address</h6></div>
+                  <div class="col-sm-4">
+                    <hr
+                      [ngStyle]="{ 'border-top-color': stPrimaryDarkHexColor4 }"
+                    />
+                  </div>
+                </div>
+                <div class="row p-0 m-0 pt-2">
+                  <div class="col-sm-12">
+                    <span class="delivery-to">Delivery to</span>
+                    <span class="delivery-address pl-2"
+                      > {{ customer.CustomerAddress1 }} {{ customer.CustomerAddress2 }}
+                    </span>
+                    <hr
+                      [ngStyle]="{ 'border-top-color': stPrimaryDarkHexColor4 }"
+                    />
+                  </div>
+                </div> -->
+
+                <div class="row p-0 m-0">
+                  <div class="col-sm-12">
+                    <i
+                      [ngStyle]="{
+                        color: stPrimaryHexColor,
+                        'font-size': '13px!important'
+                      }"
+                      class="fas fa-arrow-circle-up p-2"
+                      *ngIf="isShowAddress"
+                      (click)="isShowAddress = false"
+                    >
+                    </i>
+                    <i
+                      [ngStyle]="{
+                        color: stPrimaryHexColor,
+                        'font-size': '13px!important'
+                      }"
+                      class="fas fa-arrow-circle-down p-2"
+                      *ngIf="!isShowAddress"
+                      (click)="isShowAddress = true" 
+                    >
+                    </i>
+                    <label (click)="isShowAddress = !isShowAddress" [ngStyle]="{
+                      color: stPrimaryHexColor }"> Change Delivery Details </label>
+                  </div>
+                </div>
+
+                <div [ngStyle]="{ border: '1px solid ' + stPrimaryHexColor }" *ngIf="isShowAddress">
+                  <!-- <div class="row p-0 m-0">
+                    <div class="col-sm-4">
+                      <span class="delivery-to">Your delivery address</span>
+                    </div>
+                    <div class="col-sm-8">
+                      Home
+                    </div>
+                  </div> -->
+                  <div class="row p-0 m-0 address-icons">
+                    <div class="col-sm-12">
+                      <span *ngIf="!isEditAddress">{{ customer.CustomerFirstName }}</span> 
+                      <div class="md-form p-0 m-0" *ngIf="isEditAddress">
+                        <mdb-icon far icon="user" class="prefix pl-4"></mdb-icon>
+                        <input mdbInput type="text" [(ngModel)]="customer.CustomerFirstName" placeholder="First Name" name="fname" id="form1" class="form-control address-input">
+                      </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                      <span *ngIf="!isEditAddress">{{ customer.CustomerLastName }}</span> 
+                      <div class="md-form p-0 m-0" *ngIf="isEditAddress">
+                        <mdb-icon far icon="user" class="prefix pl-4"></mdb-icon>
+                        <input mdbInput type="text" [(ngModel)]="customer.CustomerLastName" name="lname" id="form1" class="form-control address-input">
+                      </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                      <span *ngIf="!isEditAddress">{{ customer.CustomerPhone1 }}</span> 
+                      <div class="md-form p-0 m-0" *ngIf="isEditAddress">
+                        <mdb-icon fas icon="phone-volume" class="prefix pl-4"></mdb-icon>
+                        <input mdbInput type="text" [(ngModel)]="customer.CustomerPhone1" name="phone" id="form1" class="form-control address-input">
+                      </div>
+                    </div>
+
+                    <div class="col-sm-12"> 
+                      <span *ngIf="!isEditAddress">{{ getListItemName(cities, customer.CustomerCityId) }}</span> 
+                      <div class="md-form p-0 m-0" *ngIf="isEditAddress">
+                        <mdb-icon fas icon="city" class="prefix pl-4"></mdb-icon>
+                        <!-- <img src="assets/building.png" class="prefix pl-4" style="width: 20px;"> -->
+                        <select
+                          class="browser-default custom-select address-select mb-4"
+                          name="CartDeliveryCity"
+                          [(ngModel)]="customer.CustomerCityId"
+                          (change)="getCityAreas(customer.CustomerCityId)"
+                        >
+                          <option [value]="null" disabled>Select City</option>
+                          <option
+                            *ngFor="let city of cities"
+                            value="{{ city.value }}"
+                            selected
+                            >{{ city.label }}</option
+                          >
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                      <span *ngIf="!isEditAddress">{{ customer.CustomerAddress1 }} {{ customer.CustomerAddress2 }}</span> 
+                      <div class="md-form p-0 m-0" *ngIf="isEditAddress">
+                        <mdb-icon fas icon="gavel" class="prefix pl-4"></mdb-icon>
+                        <input mdbInput type="text" [(ngModel)]="customer.CustomerAddress1" placeholder="Delivery Address" name="address" id="form1" class="form-control address-input">
+                      </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                      <span *ngIf="!isEditAddress">{{ getListItemName(areas, customer.CustomerAreaId) }}</span> 
+                      <div class="md-form p-0 m-0" *ngIf="isEditAddress">
+                        <mdb-icon fas icon="map-marker-alt" class="prefix pl-4"></mdb-icon>
+                        <select
+                          class="browser-default custom-select address-select mb-4"
+                          name="CustomerAreaId"
+                          [(ngModel)]="customer.CustomerAreaId"
+                        >
+                          <option [value]="null" disabled>Select Area</option>
+                          <option
+                            *ngFor="let area of areas"
+                            value="{{ area.value }}"
+                            selected
+                            >{{ area.label }}</option
+                          >
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="tab-pane fade"
+          *ngIf="isTakeAway"
+          [ngClass]="{ active: isTakeAway, show: isTakeAway }"
+          role="tabpanel"
+          aria-labelledby="home-tab"
+        >
+          <div class="row p-0 m-0">
+            <div class="col-md-12 p-0 m-0">
+              <div class="container p-0 m-0">
+                <div class="row mt-3">
+                  <div class="col-sm-4" style="max-height: 350px!important;overflow: auto;">
+                    <div class="cat-heading-style mb-3">
+                      Stores
+                    </div>
+                    <ul class="list-group list-group-flush shop-list">
+                      <li class="list-group-item d-flex justify-content-between align-items-center" 
+                      *ngFor="let store of storeList; let i = index;"
+
+                      (click)="setCurrentStoreLocation(store)"
+                      [ngClass]="{'active': store.isActive}"
+                      > 
+                        <mdb-badge pill="true" [color]="stPrimaryColor">{{i+1}}</mdb-badge>  
+                        <span>{{store.label}}</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="col-sm-8">
+                    <iframe
+                      [src]="currentLocation | safe"
+                      width="100%"
+                      height="450"
+                      frameborder="0"
+                      style="border: 0px; pointer-events: none;"
+                      allowfullscreen=""
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 col-sm-3">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff' }"
+          size="sm"
+          mdbWavesEffect
+          (click)="checkout()"
+          style="width: 100%;"
+        >
+          Checkout
+        </button>
+      </div>
+
+    </div>
+    <div class="col-lg-5 col-md-6 col-sm-12 web-cart">
+      <div [ngClass]="[stPrimaryLightColor1]" style="color: #fff;">
+        <div class="cart-heading p-3">
+          My Current Shopping List
+        </div>
+      </div>
+      <div class="p-3 mt-1 row m-0"
+      style="background-color: #fff;">
+        <div class="col-sm-12">
+          <div
+            class="md-form m-0"
+            *ngFor="
+              let customerShopingListDetail of customerShopingListDetails;
+              let i = index
+            "
+          >
+            <input
+              mdbInput
+              type="text"
+              name="text"
+              [(ngModel)]="
+                customerShopingListDetail.CustomerShopingListDetailItem
+              "
+              id="form1"
+              class="form-control"
+              id="input{{ i }}"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p-toast position="center" key="checkout"></p-toast>
+
+

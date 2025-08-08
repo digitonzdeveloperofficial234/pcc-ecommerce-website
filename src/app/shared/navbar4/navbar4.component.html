@@ -1,0 +1,206 @@
+
+<mdb-navbar
+  [SideClass]="navbarColor"
+  [containerInside]="false"
+  class="navbar-height navbar4"
+  [ngStyle]="{'z-index': '50', 'color': stPrimaryHexColor}"
+
+>
+  <links [ngClass]="['menu-header2']">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item" (click)="showMegaMenu = !showMegaMenu; resetMenu()">
+        <a class="nav-link waves-light" [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" mdbWavesEffect
+          >Groceries<span class="sr-only">(current)</span></a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/favourite-list"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" 
+          mdbWavesEffect
+          (click)="showMegaMenu = false;"
+          >My Favourites</a
+        >
+      </li> <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" 
+          mdbWavesEffect
+          (click)="showMegaMenu = false;"
+          >Stationeries</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" 
+          (click)="showMegaMenu = false;"
+          mdbWavesEffect
+          >Toys</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" 
+          (click)="showMegaMenu = false;"
+          mdbWavesEffect
+          >Crockery</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" 
+          (click)="showMegaMenu = false;"
+          mdbWavesEffect
+          >Electronics</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" 
+          (click)="showMegaMenu = false;"
+          mdbWavesEffect
+          >Garments</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/home"
+          routerLinkActive="active"
+          class="nav-link waves-light"
+          mdbWavesEffect
+          [ngStyle]="{'color': stPrimaryHexColor, 'text-shadow': 'none', 'font-weight': '600'}" 
+          (click)="showMegaMenu = false;"
+          >Special Offers</a
+        >
+      </li>
+    </ul>
+  </links>
+</mdb-navbar>
+
+<div id="outerWrap">
+  <div class="row m-0" id="layer1" style="width: -webkit-fill-available;">
+    <div class="navbar2 m-0" style="width: inherit;">
+      <div class="dropdown2 m-0">
+        <div  #_eref
+          class="dropdown2-content m-0"
+          [ngStyle]="{ display: showMegaMenu ? 'block' : 'none' }"
+        >
+          <div class="row m-0">
+            <div class="column" style="height: auto;">
+              <div style="background-color: #fff;">
+                <ul class="list-group list-group-flush itemClass-list">
+                  <li
+                    class="list-group-item"
+                    *ngFor="let itemClass of itemClasses"
+                    [ngStyle]="{
+                      'background-color': itemClass.backgroundColor,
+                      color: itemClass.color
+                    }"
+                    (click)="
+                      setLevel3List(itemClass);
+                      itemClass.toggleExpandIcon = !itemClass.toggleExpandIcon;
+                      adjustColor(itemClass, itemClasses)
+                    "
+                  >
+                    <span>{{ itemClass.label }} </span>
+                    <mdb-icon
+                      fas
+                      icon="angle-right"
+                      [ngClass]="['p-1', 'mr-2']"
+                      [ngStyle]="{
+                        color: stPrimaryHexColor,
+                        visibility:
+                          itemClass.children && itemClass.children.length > 0
+                            ? 'show'
+                            : 'hidden',
+                        float: 'right'
+                      }"
+                    ></mdb-icon>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="column" style="height: auto;">
+              <div style="background-color: #fff;">
+                <ul class="list-group list-group-flush itemClass-list">
+                  <li class="list-group-item" 
+                  (click)="itemClassSelected(currentLevel2SelectedItem, 2)"
+                  *ngIf="currentLevel2SelectedItem">
+                    <span style="font-weight: 600;" 
+                      >All {{ currentLevel2SelectedItem.label }}
+                    </span>
+                  </li>
+
+                  <li
+                    class="list-group-item"
+                    *ngFor="let itemClass of level3Items"
+                    [ngStyle]="{
+                      'background-color': itemClass.backgroundColor,
+                      color: itemClass.color
+                    }"
+                    (click)="
+                      setLevel4List(itemClass);
+                      itemClass.toggleExpandIcon = !itemClass.toggleExpandIcon;
+                      adjustColor(itemClass, level3Items)
+                    "
+                  >
+                    <span>{{ itemClass.label }} </span>
+                    <mdb-icon
+                      fas
+                      icon="angle-right"
+                      [ngClass]="['p-1', 'mr-2']"
+                      [ngStyle]="{
+                        color: stPrimaryHexColor,
+                        visibility:
+                          itemClass.children && itemClass.children.length > 0
+                            ? 'show'
+                            : 'hidden',
+                        float: 'right'
+                      }"
+                    ></mdb-icon>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="column" style="height: auto;">
+              <div style="background-color: #fff;">
+                <ul class="list-group list-group-flush itemClass-list">
+                  <li class="list-group-item" (click)="itemClassSelected(currentLevel3SelectedItem , 3)"
+                    *ngIf="currentLevel3SelectedItem">
+                    <span style="font-weight: 600;" 
+                      >All {{ currentLevel3SelectedItem.label }}
+                    </span>
+                  </li>
+                  <li
+                    class="list-group-item"
+                    *ngFor="let itemClass of level4Items"
+                    (click)="itemClassSelected(itemClass, 4)"
+                  >
+                    <span>{{ itemClass.label }} </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <home-carousel></home-carousel> -->
+</div>

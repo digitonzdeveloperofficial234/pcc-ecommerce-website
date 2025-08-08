@@ -1,0 +1,537 @@
+<!-- <div
+  class="search-results"
+  infiniteScroll
+  [infiniteScrollDistance]="2"
+  [infiniteScrollThrottle]="50"
+  (scrolled)="onScroll()"
+> -->
+<div class="mobile-shop-products">
+
+  <!-- <div class="responsive-box daraz">
+    <ul class="flex-grid-col3 J_dynamic_box product-group clearfix placeholder-box daraz">
+      <li class="li-pagination J_pagination" data-page="1"></li>
+  
+    <li class="flex-item region-pk">
+      <a class="card-product-slot-link " href="//www.daraz.pk/products/super-asia-electric-kettle-ek-1112-white-i2997950-s12137450.html?search=1&amp;abtest=&amp;mp=1&amp;pos=1&amp;abbucket=&amp;clickTrackInfo=%7B%22rs%22%3A%222.0171%22%2C%22resource_code%22%3A%22icms-zebra-101782772-6035796%22%2C%22utdid%22%3A%22XCTcFzzXkw8DACbhOEIB%2BUMJ%22%2C%22ms%22%3A%222.0171%22%2C%22mt%22%3A%22HOT%22%2C%22is%22%3A%220%22%2C%22tr_id%22%3A%220%22%2C%22type%22%3A%22itemFall%22%2C%22userid%22%3A%22421210%22%2C%22traffic_source%22%3A%22null%22%2C%22platform%22%3A%22android%22%2C%22venture%22%3A%22PK%22%2C%22itemid%22%3A%222997950%22%2C%22gmv%22%3A%226434.0%22%2C%22pvid%22%3A%2245654ecf-26d0-4e80-95c7-4ea84ddae8f2%22%2C%22pos%22%3A%220%22%2C%22domain%22%3A%22bumblebee%22%2C%22pg%22%3A%22null%22%2C%22ids%22%3A%223%22%2C%22scm%22%3A%221007.24322.128725%22%2C%22config%22%3A%228594408%22%7D&amp;acm=101301.1003.1.3327069&amp;scm=1007.24322.128725.0">
+        <div class="thumb-bx card-product-slot-image">
+          <img class="thumb" src="https://static-01.daraz.pk/original/fd266993cb405636cc7383fdba26a1c4.jpg" alt="Ek-1112 - Electric Kettle - White">
+        </div>
+        <div class="card-product-desc">
+          <div class="card-product-slot-title two-line-clamp">Ek-1112 - Electric Kettle - White</div>
+          <div class="card-product-slot-price sale-price">
+          
+            <span class="currency">Rs.</span>
+            <span class="price">1,999</span>
+          
+          </div>
+          <div class="card-product-slot-price second-line-price">
+          
+            <span class="original-price">
+            
+              <span class="currency">Rs.</span>
+              <span class="price">2,499</span>
+            
+            </span>
+            <span class="discount">-20%</span>
+          
+          </div>
+        </div>
+      </a>
+    </li>
+
+    </ul>
+  </div> -->
+
+
+
+<!-- 
+  <div class="row">
+    <a  class="col-xs-4 daz-product-slot3-product-item">
+      <img
+        class="product-item-product-img"
+        src="assets/images/item-default.jpeg"
+      />
+      <p class="product-item-title two-line-clamp">
+        Shahi Aas Pass Chocolate Pan Masala
+      </p>
+      <div class="product-item-price">
+        <span class="product-item-price-currency">Rs.</span
+        ><span class="product-item-price-value">105</span>
+      </div>
+      <div class="product-item-action-btn">Shop Now</div>
+    </a>
+    <a class="col-xs-4 daz-product-slot3-product-item">
+      <img
+        class="product-item-product-img"
+        src="assets/images/item-default.jpeg"
+      />
+      <p class="product-item-title two-line-clamp">
+        Shahi Aas Pass Chocolate Pan Masala
+      </p>
+      <div class="product-item-price">
+        <span class="product-item-price-currency">Rs.</span
+        ><span class="product-item-price-value">105</span>
+      </div>
+      <div class="product-item-action-btn">Shop Now</div>
+    </a>
+    <a class="col-xs-4 daz-product-slot3-product-item">
+      <img
+        class="product-item-product-img"
+        src="assets/images/item-default.jpeg"
+      />
+      <p class="product-item-title two-line-clamp">
+        Shahi Aas Pass Chocolate Pan Masala
+      </p>
+      <div class="product-item-price">
+        <span class="product-item-price-currency">Rs.</span
+        ><span class="product-item-price-value">105</span>
+      </div>
+      <div class="product-item-action-btn">Shop Now</div>
+    </a>
+    <a class="col-xs-4 daz-product-slot3-product-item">
+      <img
+        class="product-item-product-img"
+        src="assets/images/item-default.jpeg"
+      />
+      <p class="product-item-title two-line-clamp">
+        Shahi Aas Pass Chocolate Pan Masala
+      </p>
+      <div class="product-item-price">
+        <span class="product-item-price-currency">Rs.</span
+        ><span class="product-item-price-value">105</span>
+      </div>
+      <div class="product-item-action-btn">Shop Now</div>
+    </a>
+  </div> -->
+  <div class="product-row" *ngFor="let mobileList of mobileItemList;">
+    <a class="daz-product-slot3-product-item" *ngFor="let item of mobileList.items">
+      <img
+        class="product-item-product-img"
+        src="{{ item.newImageUrl }}"
+        (click)="viewProductDetail(item)"
+      />
+      <div style="min-height: 30px;">
+        <p class="product-item-title two-line-clamp" style="text-transform: capitalize;">
+          {{ item.ItemNameProper }}
+        </p>
+      </div>
+      <div class="product-item-price">
+        <span class="product-item-price-currency">Rs.</span
+        ><span class="product-item-price-value">{{ item.ItemCurSale }}</span>
+      </div>
+      
+      <!-- <div class="product-item-action-btn" (click)="addToCart(item)">Add</div> -->
+
+      <div
+        *ngIf="!isItemInCart(item)"
+        class="row"
+        align="center"
+        style="
+          margin: 0;
+          padding: 0;
+          flex-wrap: inherit !important;
+        "
+      >
+        <div class="col-sm-10" style="margin: 0; padding: 0px;">
+          <button
+            class="block px-2"
+            (click)="addToCart(item)"
+            style="
+              font-size: 10px;
+              font-family: Celias, Helvetica;
+              padding: 3px;
+            "
+            [ngClass]="[stPrimaryAccentColor4]"
+          >
+            ADD
+          </button>
+        </div>
+        <div class="col-sm-2" style="margin: 0; padding: 0;">
+          <button
+            class="block px-2"
+            (click)="addToCart(item)"
+            style="
+              font-size: 10px;
+              font-family: Celias, Helvetica;
+              padding: 3px;
+            "
+            [ngClass]="[stPrimaryDarkColor4]"
+          >
+            +
+          </button>
+        </div>
+        <!-- <div class="col-sm-2">
+          <span
+            (click)="item.isFavourite = true; onAddToFavourite(item)"
+            *ngIf="!item.isFavourite" 
+            ><i  class="far fa-heart heart-size"></i
+          ></span>
+          <span
+            (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+            *ngIf="item.isFavourite" 
+            ><i  [ngStyle]="{'color': stPrimaryHexColor, 'font-size': '13px!important'}" class="fas fa-heart heart-size"></i
+          ></span>
+        </div> -->
+      </div>
+
+      <div
+        *ngIf="isItemInCart(item)"
+        class="row"
+        align="center"
+        style="
+          margin: 0;
+          padding: 0;
+          flex-wrap: inherit !important;
+          font-size: 10px;
+        "
+      >
+      
+        <div class="col-sm-2" style="margin: 0; padding: 0px;">
+          <button
+            class="block px-2"
+            (click)="cartService.decrementLineItemDetailQty(item)"
+            style="
+              font-size: 10px;
+              font-family: Celias, Helvetica;
+              padding: 4px;
+            "
+            [ngClass]="[stPrimaryDarkColor4]"
+          >
+            -
+          </button>
+        </div>
+        <div class="col-sm-6" style="margin: 0; padding: 0;">
+          <label class="px-2 m-0 py-0" style="font-size: 10px;">{{ cartService.getLineItemQty(item) }}</label>
+        </div>
+
+        <div class="col-sm-2" style="margin: 0; padding: 0;">
+          <button
+            class="block px-2"
+            (click)="cartService.incrementLineItemDetailQty(item)"
+            style="
+              font-size: 10px;
+              font-family: Celias, Helvetica;
+              padding: 3px;
+            "
+            [ngClass]="[stPrimaryDarkColor4]"
+          >
+            +
+          </button>
+        </div>
+
+      </div>
+
+
+    </a>
+  </div>
+</div>
+
+<div class="web-shop-products">
+  <div class="card-deck row">
+    <!-- <mdb-card class="p-3 col-sm-12 col-md-4 col-lg-4" *ngFor="let item of items">
+          <div class="view overlay waves-light image-height" mdbWavesEffect>
+            <mdb-card-img
+              src="{{item.newImageUrl}}"
+              alt="{{ item.limitedName }}"
+            ></mdb-card-img>
+            <a>
+              <div class="mask rgba-white-slight"></div>
+            </a>
+          </div>
+          <mdb-card-body>
+            <mdb-card-title>
+              <h4 class="d-inline item-name">{{ item.limitedName }}  </h4> <span class="float-right"><b>Rs. {{item.ItemCurSale}}</b></span>
+            </mdb-card-title>
+            <mdb-card-text>
+            {{ item.limitedDescription}}
+            </mdb-card-text>
+            <div class="d-flex flex-row">
+              <div class="p-6">
+                <button
+                  mdbBtn
+                  type="button"
+                  color="primary"
+                  [gradient]="stGradientColor"
+                  size="sm"
+                  mdbWavesEffect
+                  (click)="addToCart(item)"
+                >
+                  <mdb-icon class="button-icon" fas icon="cart-plus"></mdb-icon>
+                </button>
+              </div>
+              <div class="p-6">
+                <button
+                  mdbBtn
+                  type="button"
+                  class="float-right"
+                  [color]="stPrimaryColor"
+                  size="sm"
+                  mdbWavesEffect
+                  (click)="viewProductDetail(item)"
+                >
+                  <mdb-icon class="button-icon" fas icon="eye"></mdb-icon>
+                </button>
+              </div>
+            </div>
+          </mdb-card-body>
+        </mdb-card>
+         -->
+    <div class="col-sm-3 p-0" *ngFor="let item of items">
+      <mdb-card class="p-1 m-1">
+        <div
+          class="view overlay waves-light image-padding image-height"
+          mdbWavesEffect
+        >
+          <!-- <mdb-badge pill="true" [ngClass]="[stPrimaryColor, 'p-2', 'mb-1']">
+              20% OFF
+            </mdb-badge> -->
+          <div>
+            <span
+              (click)="item.isFavourite = true; onAddToFavourite(item)"
+              *ngIf="!item.isFavourite"
+              ><i class="far fa-heart p-2"></i
+            ></span>
+            <span
+              (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+              *ngIf="item.isFavourite"
+              ><i
+                [ngStyle]="{
+                  color: stPrimaryHexColor,
+                  'font-size': '13px!important'
+                }"
+                class="fas fa-heart p-2"
+              ></i
+            ></span>
+          </div>
+          <div class="product-image-setting" (click)="viewProductDetail(item)">
+            <mdb-card-img
+              src="{{ item.newImageUrl }}"
+              alt="Card image cap"
+            ></mdb-card-img>
+            <!-- <a>
+              <div class="mask rgba-white-slight" ></div>
+            </a> -->
+          </div>
+        </div>
+        <mdb-card-body>
+          <mdb-card-title>
+            <span class="d-block"
+              ><b>Rs. {{ item.ItemCurSale }}</b></span
+            >
+          </mdb-card-title>
+          <mdb-card-text>
+            <div class="d-block itemNameHeight">{{ item.ItemName }}</div>
+            <!-- <span class="d-block text-style delivery-text-style">
+                <mdb-icon fas icon="motorcycle"></mdb-icon> Express: Same Day
+                Delivery
+              </span>
+              <span class="d-block text-style delivery-text-style">
+                <mdb-icon fas icon="truck"></mdb-icon> Standard: Next Day Delivery
+              </span> -->
+          </mdb-card-text>
+
+          <div
+            *ngIf="!isItemInCart(item)"
+            class="row"
+            align="center"
+            style="margin: 0; padding: 0; flex-wrap: inherit !important;"
+          >
+            <div class="col-sm-10" style="margin: 0; padding: 0px;">
+              <button
+                class="block"
+                (click)="addToCart(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryAccentColor4]"
+              >
+                ADD
+              </button>
+            </div>
+            <div class="col-sm-2" style="margin: 0; padding: 0;">
+              <button
+                class="block"
+                (click)="addToCart(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div
+            *ngIf="isItemInCart(item)"
+            class="row"
+            align="center"
+            style="margin: 0; padding: 0; flex-wrap: inherit !important;"
+          >
+            <div class="col-sm-2" style="margin: 0; padding: 0px;">
+              <button
+                class="block"
+                (click)="cartService.decrementLineItemDetailQty(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+              >
+                -
+              </button>
+            </div>
+            <div class="col-sm-8" style="margin: 0; padding: 0;">
+              <label>{{ cartService.getLineItemQty(item) }}</label>
+            </div>
+
+            <div class="col-sm-2" style="margin: 0; padding: 0;">
+              <button
+                class="block"
+                (click)="cartService.incrementLineItemDetailQty(item)"
+                style="
+                  font-size: 12px;
+                  font-family: Celias, Helvetica;
+                  padding: 5px;
+                "
+                [ngClass]="[stPrimaryDarkColor4]"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </mdb-card-body>
+      </mdb-card>
+    </div>
+
+    <!-- <p-virtualScroller [value]="items" scrollHeight="500px" [itemSize]="4" [rows]="4" [cache]="false" 
+      [lazy]="true" (onLazyLoad)="loadItemsLazy($event)" [totalRecords]="totalLazyItemsLength">
+      <ng-template let-item pTemplate="item">
+        <mdb-card class="p-1 m-1">
+          <div
+            class="view overlay waves-light image-height"
+            (click)="viewProductDetail(item)"
+            mdbWavesEffect
+          >
+            <mdb-badge pill="true" [ngClass]="[stPrimaryColor, 'p-2', 'mb-1']">
+              20% OFF
+            </mdb-badge>
+            <mdb-card-img
+              src="{{ item.newImageUrl }}"
+              alt="Card image cap"
+            ></mdb-card-img>
+            <a>
+              <div class="mask rgba-white-slight"></div>
+            </a>
+          </div>
+          <mdb-card-body>
+            <mdb-card-title>
+              <span class="d-block"
+                ><b>Rs. {{ item.ItemCurSale }}</b></span
+              >
+            </mdb-card-title>
+            <mdb-card-text>
+              <span class="d-block"> {{ item.ItemLimitedNameShop }} </span>
+              <span class="d-block delivery-text-style">
+                <mdb-icon fas icon="motorcycle"></mdb-icon> Express: Same Day
+                Delivery
+              </span>
+              <span class="d-block delivery-text-style">
+                <mdb-icon fas icon="truck"></mdb-icon> Standard: Next Day Delivery
+              </span>
+            </mdb-card-text>
+            
+            <div
+              *ngIf="!isItemInCart(item)"
+              class="row"
+              align="center"
+              style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+            >
+              <div class="col-sm-10" style="margin: 0;padding: 0px;">
+                <button
+                  class="block"
+                  (click)="addToCart(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;;padding:5px"
+                >
+                  ADD
+                </button>
+              </div>
+              <div class="col-sm-2" style="margin: 0;padding: 0;">
+                <button
+                  class="block"
+                  (click)="addToCart(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;background-color: #2c9831;"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+    
+            <div
+              *ngIf="isItemInCart(item)"
+              class="row"
+              align="center"
+              style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+            >
+              <div class="col-sm-2" style="margin: 0;padding: 0px;">
+                <button
+                  class="block"
+                  (click)="cartService.decrementLineItemDetailQty(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px"
+                >
+                  -
+                </button>
+              </div>
+              <div class="col-sm-8" style="margin: 0;padding: 0;">
+                <label>{{ cartService.getLineItemQty(item) }}</label>
+              </div>
+    
+              <div class="col-sm-2" style="margin: 0;padding: 0;">
+                <button
+                  class="block"
+                  (click)="cartService.incrementLineItemDetailQty(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </mdb-card-body>
+        </mdb-card>
+      </ng-template>
+      <ng-template let-item pTemplate="loadingItem">
+          Loading...
+      </ng-template>
+  </p-virtualScroller> -->
+  </div>
+</div>
+
+<!-- </div> -->
+<!-- style="float:right"  -->
+<p-toast key="status"></p-toast>
+
+<p-dialog
+  header="Login"
+  showHeader="false"
+  *ngIf="displayLoginForm"
+  [(visible)]="displayLoginForm"
+  [modal]="true"
+  [responsive]="true"
+  [focusTrap]="true"
+  [maximizable]="false"
+  [blockScroll]="true"
+  [closable]="true"
+  baseZIndex="1000"
+  styleClass="mydialog"
+>
+  <login-core
+    isDialogLogin="true"
+    [cartDetailItem]="cartDetailItem"
+    (onLoginSuccess)="displayLoginForm = false"
+  ></login-core>
+</p-dialog>

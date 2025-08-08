@@ -1,0 +1,120 @@
+<div class="container">
+  <h3 class="text-left mb-3 mt-3">Cart</h3>
+  <div class="table-responsive web-cart">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Image</th>
+          <th scope="col">Name</th>
+          <th scope="col">Price</th>
+          <th scope="col">Quantity</th>
+          <th scope="col" class="text-right">Total</th>
+          <th scope="col" class="text-center">Remove</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let cartDetail of cartService.cartDetailList; index as i"
+          style="background-color: #fff;" class="cart-items"
+        >
+          <th scope="row">{{ i + 1 }}</th>
+          <td class="cart-image">
+            <!-- Card -->
+            <mdb-card>
+              <div class="view rgba-white-slight waves-light" mdbWavesEffect>
+                <!-- Card img -->
+                <mdb-card-img
+                  src="{{ cartDetail.newImageUrl }}"
+                  alt="Card image cap"
+                ></mdb-card-img>
+                <a>
+                  <div class="mask"></div>
+                </a>
+              </div>
+            </mdb-card>
+            <!-- Card -->
+          </td>
+          <td>{{ cartDetail.Item.ItemName || 'None'}}</td>
+          <td>{{ cartDetail.CartDetailUnitCost }}</td>
+          <td style="width: 10%">
+            <input
+              type="number"
+              min="1"
+              class="form-control  p-3"
+              [(ngModel)]="cartDetail.CartDetailQTY"
+              (change)="updateCustomerCart(cartDetail)"
+              placeholder="Qty"
+            />
+            <!-- <div class="p-grid md-form input-group">
+              <div class="p-col-1 p-col-sm-1">
+                  <button class="like btn btn-primary p-3" type="button" (click)="qty= qty > 0 ? qty-1 : qty">
+                      <span class="fa fa-minus"></span>
+                  </button>
+              </div>
+              <div class="p-col-1 p-col-sm-1 qty-product-detail">
+                  <input type="number" min="1" class="form-control  p-3" [(ngModel)]="qty" placeholder="Qty">
+              </div>
+              <div class="p-col-1 p-col-sm-1">
+                  <button class="like btn btn-red p-3" type="button" (click)="qty=qty+1">
+                      <span class="fa fa-plus"></span>
+                  </button>
+              </div>
+          </div> -->
+          </td>
+          <td class="text-right">
+            {{ cartDetail.CartDetailQTY * cartDetail.CartDetailUnitCost }}
+          </td>
+          <td class="text-center">
+            <mdb-icon
+              fas
+              icon="trash"
+              (click)="removeCartDetailItem(cartDetail)"
+            ></mdb-icon>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4"></td>
+          <th
+            scope="row"
+            class="text-center"
+            colspan="2"
+            style="background-color: #fff;"
+          >
+            Grand Total
+          </th>
+          <th scope="row" class="text-left" style="background-color: #fff;">
+            {{ getTotalAmount() }}
+          </th>
+        </tr>
+      </tbody>
+    </table>
+    <div class="text-right">
+      <!-- <button
+        mdbBtn
+        type="button"
+        mdbWavesEffect
+        (click)="checkout()"
+        class="mr-0"
+        [ngClass]="[stPrimaryColor]"
+      >
+        Checkout
+      </button> -->
+
+      <button
+        mdbBtn
+        type="button"
+        [ngClass]="[stPrimaryColor]"
+        [ngStyle]="{ color: '#fff' }"
+        size="lg"
+        mdbWavesEffect
+        (click)="checkout()"
+      >
+      Checkout
+      </button>
+    </div>
+  </div>
+  <div class="mobile-cart">
+   <mobile-cart></mobile-cart>
+  </div>
+</div>

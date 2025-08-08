@@ -1,0 +1,71 @@
+<!-- <div class="mt-2 st-padding-rl">
+    <div class="home-headings">{{ title }}</div>
+    <div class="home-category-info-header  text-center">
+      <h2 class="d-inline" style="font-weight: 500;">My Store</h2>
+    </div>
+      <div class="card-deck row">
+        <div class="col-sm-4"  *ngFor="let itemClass of itemClasses">
+          <div class="card m-2 p-0" (click)="onItemClassClicked(itemClass)">
+            <img
+              class="card-img-top"
+              height="200px"
+              src="{{
+                itemClass.ItemClassImages &&
+                itemClass.ItemClassImages.length > 0
+                  ? serverPath +
+                    '/upload' +
+                    itemClass.ItemClassImages[0].ItemClassImageRelativeURL +
+                    itemClass.ItemClassImages[0].ItemClassImageSafeFileName +
+                    '?token=' + token
+                  : ' assets/images/more-from2.jpeg'
+              }}"
+              alt="Card image cap"
+            />
+            <div class="card-body">
+              <p class="card-text">
+                {{ itemClass.ItemClassNameLimited }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  
+ -->
+ <div class="mt-2 st-padding-rl">
+  <div class="home-category-info-header  text-center">
+    <!-- <h2 class="d-inline" style="font-weight: 500;"> -->
+      <!-- [ngStyle]="{'color': stPrimaryHexColor}" -->
+    <h3 class="d-inline" style="font-weight: 600;" >
+      <ng-container *ngIf="currentUser && currentUser.CustomerFirstName">{{currentUser.CustomerFirstName}}'s</ng-container>
+      <ng-container *ngIf="!currentUser">My</ng-container>
+      Store
+    </h3>
+  </div>
+    <div class="card-deck row">
+      <div class="col-sm-4"  *ngFor="let itemClass of itemClasses">
+        <div class="card m-2 p-0 st-wrapper" (click)="onItemClassClicked(itemClass)">
+          <img
+            class="card-img-top"
+            height="auto"
+            src="{{
+              itemClass.ItemClassImages &&
+              itemClass.ItemClassImages.length > 0
+                ? serverPath +
+                  '/upload' +
+                  itemClass.ItemClassImages[0].ItemClassImageRelativeURL +
+                  itemClass.ItemClassImages[0].ItemClassImageSafeFileName +
+                  '?token=' + token
+                : ' assets/images/more-from2.jpeg'
+            }}"
+            alt="Card image cap"
+          />
+          <!-- <div class="card-body">
+            <p class="card-text">
+              {{ itemClass.ItemClassNameLimited }}
+            </p>
+          </div> -->
+        </div>
+      </div>
+    </div>
+</div>

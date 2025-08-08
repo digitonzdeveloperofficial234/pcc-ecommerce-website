@@ -1,0 +1,10 @@
+<div class="text-center p-3">
+  <h1 class="jfVHIj capitalize">
+    {{ getTime() }} {{ getCustomerName() }}
+  </h1>
+  <p class="jqKjYa" *ngIf="!navbarService.getLoginOpitonStatus()">
+    <a  routerLink="/login"
+    [ngStyle]="{color: stPrimaryHexColor}"
+    mdbWavesEffect>Sign in </a>for the best experience. Not a customer yet? <a routerLink="/signup" [ngStyle]="{color: stPrimaryHexColor}"> Register</a>
+  </p>
+</div>

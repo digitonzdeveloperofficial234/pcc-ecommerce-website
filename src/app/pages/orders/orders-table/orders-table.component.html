@@ -1,0 +1,16 @@
+  <span *ngIf="orderTable">
+    <st-simple-table-v1
+     [id]="orderTable.id"
+     [cols]="orderTable.cols"
+     [data]="orderTable.data"
+     [isShowFooter]="orderTable.isShowFooter"
+     [isReorderable]="orderTable.isReorderable"
+     [isResizable]="orderTable.isResizable"
+     [isResponsive]="orderTable.isResponsive"
+     [tableHeaderBackgroundColor]="stPrimaryDarkHexColor4"
+     [tableHeaderForegroundColor]="stWhiteColor"
+     (onRowClick)="orderSelected($event)"
+
+    >
+    </st-simple-table-v1>
+  </span>

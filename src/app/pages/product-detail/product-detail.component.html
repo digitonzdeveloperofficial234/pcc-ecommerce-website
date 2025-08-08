@@ -1,0 +1,527 @@
+<div class="container-fliud p-3" *ngIf="item">
+  <div class="wrapper row">
+    <div class="preview col-lg-4 col-md-4 col-sm-4" id="images">
+      <div class="preview-pic tab-content">
+        <div class="tab-pane active" id="pic-1" (click)="viewImages('images')">
+          <img src="{{ selectedImageUrl }}" />
+        </div>
+      </div>
+      <ul class="preview-thumbnail nav nav-tabs">
+        <li class="m-1" *ngFor="let image of itemImages; i as index">
+          <a
+            data-target="#pic-{{index}"
+            data-toggle="tab"
+            (click)="
+              selectedImageUrl =
+                serverPath + image.ItemImageFileName + '?token=' + token
+            "
+            ><img
+              src="{{
+                serverPath + image.ItemImageFileName + '?token=' + token
+              }}"
+          /></a>
+        </li>
+      </ul>
+    </div>
+    <div class="details col-lg-4 col-md-4 col-sm-8">
+      <h3 class="product-title">{{ item.ItemName }}</h3>
+      <div class="rating">
+        <div class="stars">
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star"></span>
+          <span class="fa fa-star"></span>
+        </div>
+        <span class="review-no">41 reviews</span>
+      </div>
+      <p class="product-description">
+        {{ item.ItemDescription }}
+      </p>
+      <h4 class="price">
+        current price: <span>Rs. {{ item.ItemCurSale }}</span>
+      </h4>
+      <!-- <p class="vote">
+        <strong>91%</strong> of buyers enjoyed this product!
+        <strong>(87 votes)</strong>
+      </p> -->
+      <!-- <h5 class="sizes">
+        sizes:
+        <span class="size" data-toggle="tooltip" title="small">s</span>
+        <span class="size" data-toggle="tooltip" title="medium">m</span>
+        <span class="size" data-toggle="tooltip" title="large">l</span>
+        <span class="size" data-toggle="tooltip" title="xtra large">xl</span>
+      </h5> -->
+      <!-- <h5 class="colors">
+        colors:
+        <span
+          class="color orange not-available"
+          data-toggle="tooltip"
+          title="Not In store"
+        ></span>
+        <span class="color green"></span>
+        <span class="color blue"></span>
+      </h5> -->
+      <!-- <div class="p-grid md-form input-group">
+                <div class="p-col-1">
+                    <button class="like btn btn-primary p-3" type="button" (click)="qty= qty > 0 ? qty-1 : qty">
+                        <span class="fa fa-minus"></span>
+                    </button>
+                </div>
+                <div class="p-col-1 qty-product-detail ">
+                    <input type="number" min="1" class="form-control text-center p-3" [(ngModel)]="qty" placeholder="Qty">
+                </div>
+                <div class="p-col-1">
+                    <button class="like btn p-3" [ngClass]="['btn-'+stPrimaryColor]" type="button" (click)="qty=qty+1">
+                        <span class="fa fa-plus"></span>
+                    </button>
+                </div>
+                <div class="action p-col-3">
+                    <button mdbBtn type="button" [color]="stPrimaryColor" [gradient]="stGradientColor" mdbWavesEffect (click)="addToCart(item)">
+                        Add To Cart
+                    </button>
+    
+                    <button class="like btn btn-default" type="button">
+                        <span class="fa fa-heart"></span>
+                    </button>
+    
+                </div>
+            </div> -->
+
+      <div
+        *ngIf="!isItemInCart(item)"
+        class="row"
+        align="center"
+        style="
+          margin: 0;
+          padding: 0;
+          flex-wrap: inherit !important;
+          width: 50%;
+        "
+      >
+        <div class="col-sm-8" style="margin: 0; padding: 0px;">
+          <button
+            class="block"
+            (click)="addToCart(item)"
+            style="
+              font-size: 12px;
+              font-family: Celias, Helvetica;
+              padding: 5px;
+            "
+            [ngClass]="[stPrimaryAccentColor4]"
+          >
+            ADD
+          </button>
+        </div>
+        <div class="col-sm-2" style="margin: 0; padding: 0;">
+          <button
+            class="block"
+            (click)="addToCart(item)"
+            style="
+              font-size: 12px;
+              font-family: Celias, Helvetica;
+              padding: 5px;
+            "
+            [ngClass]="[stPrimaryDarkColor4]"
+          >
+            +
+          </button>
+        </div>
+        <div class="col-sm-2">
+          <span
+            (click)="item.isFavourite = true; onAddToFavourite(item)"
+            *ngIf="!item.isFavourite" 
+            ><i  class="far fa-heart heart-size"></i
+          ></span>
+          <span
+            (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+            *ngIf="item.isFavourite" 
+            ><i  [ngStyle]="{'color': stPrimaryHexColor, 'font-size': '13px!important'}" class="fas fa-heart heart-size"></i
+          ></span>
+        </div>
+      </div>
+
+      <div
+        *ngIf="isItemInCart(item)"
+        class="row"
+        align="center"
+        style="
+          margin: 0;
+          padding: 0;
+          flex-wrap: inherit !important;
+          width: 50%;
+        "
+      >
+        <div class="col-sm-2" style="margin: 0; padding: 0px;">
+          <button
+            class="block"
+            (click)="cartService.decrementLineItemDetailQty(item)"
+            style="
+              font-size: 12px;
+              font-family: Celias, Helvetica;
+              padding: 5px;
+            "
+            [ngClass]="[stPrimaryDarkColor4]"
+          >
+            -
+          </button>
+        </div>
+        <div class="col-sm-6" style="margin: 0; padding: 0;">
+          <label>{{ cartService.getLineItemQty(item) }}</label>
+        </div>
+
+        <div class="col-sm-2" style="margin: 0; padding: 0;">
+          <button
+            class="block"
+            (click)="cartService.incrementLineItemDetailQty(item)"
+            style="
+              font-size: 12px;
+              font-family: Celias, Helvetica;
+              padding: 5px;
+            "
+            [ngClass]="[stPrimaryDarkColor4]"
+          >
+            +
+          </button>
+        </div>
+        <div class="col-sm-2">
+          <span
+            (click)="item.isFavourite = true; onAddToFavourite(item)"
+            *ngIf="!item.isFavourite" 
+            ><i  class="far fa-heart heart-size"></i
+          ></span>
+          <span
+            (click)="item.isFavourite = false; onRemoveToFavourite(item)"
+            *ngIf="item.isFavourite" 
+            ><i  [ngStyle]="{'color': stPrimaryHexColor, 'font-size': '13px!important'}" class="fas fa-heart heart-size"></i
+          ></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrapper row">
+    <div class="details col-md-12">
+      <hr />
+      <div class="row">
+        <div class="col-sm-2">
+          <button
+            mdbBtn
+            color="primary"
+            class="waves-light"
+            type="button"
+            (click)="
+              isDescription = true; isReviews = false; isQuestions = false
+            "
+            mdbWavesEffect
+          >
+            Description
+          </button>
+        </div>
+        <div class="col-sm-2">
+          <button
+            mdbBtn
+            color="danger"
+            class="waves-light"
+            type="button"
+            (click)="
+              isDescription = false; isReviews = true; isQuestions = false
+            "
+            mdbWavesEffect
+          >
+            Reviews
+          </button>
+        </div>
+        <div class="col-sm-2">
+          <button
+            mdbBtn
+            color="success"
+            class="waves-light"
+            type="button"
+            (click)="
+              isDescription = false; isReviews = false; isQuestions = true
+            "
+            mdbWavesEffect
+          >
+            Questions
+          </button>
+        </div>
+      </div>
+
+      <div class="p-3" *ngIf="isDescription">
+        <div class="row white">
+          <div class="col-sm-12 pt-2">
+            <p>{{ item.ItemDescription }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-3 product-reviews" *ngIf="isReviews">
+        <!-- <div class="row">
+          <div class="col-sm-12 pt-2 review-title">
+            <label>Rating and Reviews of {{ item.ItemName }}</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12 col-md-6 col-lg-4">
+            <div class="row">
+              <div class="col-sm-12 pt-4">
+                <span style="font-size: 3em;">5.0</span
+                ><span style="font-size: 2em; color: #bebebe; font-weight: 500;"
+                  >/5</span
+                >
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-12">
+                <p-rating [(ngModel)]="rating" [cancel]="false"></p-rating>
+              </div>
+              <div class="col-sm-12">
+                <span style="font-size: 14px;
+                color: #a1a1a1;
+                font-weight: 500;">4 Ratings</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-6 col-lg-4">
+            <div class="row">
+              <div class="col-sm-12 pt-4 small-ratting">
+                <p-rating value="5" [cancel]="false"></p-rating>
+              </div>
+              <div class="col-sm-12">
+                <p-rating value="4" [cancel]="false"></p-rating>
+              </div>
+              <div class="col-sm-12">
+                <p-rating value="3" [cancel]="false"></p-rating>
+              </div>
+              <div class="col-sm-12">
+                <p-rating value="2" [cancel]="false"></p-rating>
+              </div>
+              <div class="col-sm-12">
+                <p-rating value="1" [cancel]="false"></p-rating>
+              </div>
+            </div>
+          </div>
+        </div> -->
+        <div class="row">
+          <div class="col-sm-12 pt-2 review-title">
+            <label>Rating and Reviews of {{ item.ItemName }}</label>
+          </div>
+        </div>
+        
+        <div class="row pt-3">
+          <div class="col-xs-12 col-md-6">
+            <div class="well well-sm">
+              <div class="row">
+                <div class="col-xs-12 col-md-6 text-center">
+                  <h1 class="rating-num">
+                    4.0
+                  </h1>
+                  <div class="rating">
+                    <p-rating [(ngModel)]="rating" [cancel]="false"></p-rating>
+                  </div>
+                  <div class="col-sm-12">
+                    <span
+                      style="font-size: 14px; color: #a1a1a1; font-weight: 500;"
+                      >4 Ratings</span
+                    >
+                  </div>
+                </div>
+                <div class="col-xs-12 col-md-6">
+                  <div class="row rating-desc">
+                    <div class="col-xs-2 col-md-2 text-right">
+                      <p-rating
+                        [(ngModel)]="rating1"
+                        stars="1"
+                        [cancel]="false"
+                      ></p-rating>
+                    </div>
+                    <div class="col-xs-1 col-md-1">
+                      <span class="pt-1">5</span>
+                    </div>
+                    <div class="col-xs-5 col-md-7">
+                      <div class="progress progress-striped">
+                        <div
+                          class="progress-bar"
+                          [ngClass]="[stPrimaryColor]"
+                          role="progressbar"
+                          aria-valuenow="20"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          [ngStyle]="{ width: '80%' }"
+                        >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-md-1">
+                      <span>1</span>
+                    </div>
+                    <!-- end 5 -->
+                    <div class="col-xs-2 col-md-2 text-right">
+                      <p-rating
+                        [(ngModel)]="rating1"
+                        stars="1"
+                        [cancel]="false"
+                      ></p-rating>
+                    </div>
+                    <div class="col-xs-1 col-md-1">
+                      <span>4</span>
+                    </div>
+                    <div class="col-xs-5 col-md-7">
+                      <div class="progress progress-striped">
+                        <div
+                          class="progress-bar"
+                          [ngClass]="[stPrimaryLightColor1]"
+                          role="progressbar"
+                          aria-valuenow="20"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          [ngStyle]="{ width: '80%' }"
+                        >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-md-1">
+                      <span>1</span>
+                    </div>
+                    <!-- end 4 -->
+                    <div class="col-xs-2 col-md-2 text-right">
+                      <p-rating
+                        [(ngModel)]="rating1"
+                        stars="1"
+                        [cancel]="false"
+                      ></p-rating>
+                    </div>
+                    <div class="col-xs-1 col-md-1">
+                      <span>3</span>
+                    </div>
+                    <div class="col-xs-5 col-md-7">
+                      <div class="progress progress-striped">
+                        <div
+                          class="progress-bar"
+                          [ngClass]="[stPrimaryLightColor2]"
+                          role="progressbar"
+                          aria-valuenow="20"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          [ngStyle]="{ width: '80%' }"
+                        >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-md-1">
+                      <span>1</span>
+                    </div>
+                    <!-- end 3 -->
+                    <div class="col-xs-2 col-md-2 text-right">
+                      <p-rating
+                        [(ngModel)]="rating1"
+                        stars="1"
+                        [cancel]="false"
+                      ></p-rating>
+                    </div>
+                    <div class="col-xs-1 col-md-1">
+                      <span>2</span>
+                    </div>
+                    <div class="col-xs-5 col-md-7">
+                      <div class="progress progress-striped">
+                        <div
+                          class="progress-bar"
+                          [ngClass]="[stPrimaryLightColor3]"
+                          role="progressbar"
+                          aria-valuenow="20"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          [ngStyle]="{ width: '80%' }"
+                        >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-md-1">
+                      <span>1</span>
+                    </div>
+                    <!-- end 2 -->
+                    <div class="col-xs-2 col-md-2 text-right">
+                      <p-rating
+                        [(ngModel)]="rating1"
+                        stars="1"
+                        [cancel]="false"
+                      ></p-rating>
+                    </div>
+                    <div class="col-xs-1 col-md-1">
+                      <span>1</span>
+                    </div>
+                    <div class="col-xs-5 col-md-7 ">
+                      <div class="progress progress-striped">
+                        <div
+                          class="progress-bar"
+                          [ngClass]="[stPrimaryLightColor4]"
+                          role="progressbar"
+                          aria-valuenow="20"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          [ngStyle]="{ width: '80%' }"
+                        >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-md-1">
+                      <span>1</span>
+                    </div>
+                    <!-- end 1 -->
+                  </div>
+                  <!-- end row -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-7">
+            <hr/>
+            <div class="review-block">
+              <div class="row">
+                <div class="col-sm-3">
+                  <img src="http://dummyimage.com/60x60/666/ffffff&text=No+Image" class="img-rounded">
+                  <div class="review-block-name"><a href="#">nktailor</a></div>
+                  <div class="review-block-date">January 29, 2016<br/>1 day ago</div>
+                </div>
+                <div class="col-sm-9">
+                  <div class="review-block-rate">
+                    <p-rating [(ngModel)]="rating" [cancel]="false"></p-rating>
+                    Delighted
+                  </div>
+                  <div class="review-block-title">this was nice in buy</div>
+                </div>
+              </div>
+              <hr/>
+             
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3" *ngIf="isQuestions"></div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  header="Login"
+  showHeader="false"
+  *ngIf="displayLoginForm"
+  [(visible)]="displayLoginForm"
+  [modal]="true"
+  [responsive]="true"
+  [focusTrap]="true"
+  [maximizable]="false"
+  [blockScroll]="true"
+  [closable]="true"
+  baseZIndex="1000"
+  [styleClass]="stPrimaryColor"
+  [style]="{ width: '75%' }"
+>
+  <login-core
+    isDialogLogin="true"
+    [cartDetailItem]="cartDetailItem"
+    (onLoginSuccess)="displayLoginForm = false"
+  ></login-core>
+</p-dialog>

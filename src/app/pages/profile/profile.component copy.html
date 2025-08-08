@@ -1,0 +1,283 @@
+<div class="st-padding-rl profile-setting">
+  <p class="h4 text-left pt-3">My Profile</p>
+  <form
+    class="border border-light p-3"
+    style="background-color: #fff;"
+    *ngIf="customer"
+  >
+  <div [ngClass]="{'mobile-profile-view': !isEditProfileForm}" [ngStyle]="{'display': isEditProfileForm ? 'none' : ''}">
+    <div class="row mb-3" style="flex-wrap: initial!important;">
+      <div class="col-sm-6"><span style="font-size: 12px; font-weight: 600;">First Name: </span> <span style="font-size: 12px;"> {{customer.CustomerFirstName}}</span></div>
+      <div class="col-sm-6"><span style="font-size: 12px; font-weight: 600;">Last Name: </span> <span style="font-size: 12px;"> {{customer.CustomerLastName}}</span></div>
+    </div>
+    <div class="row mb-3" style="flex-wrap: initial!important;">
+      <div class="col-sm-6"><span style="font-size: 12px; font-weight: 600;">Gender: </span> <span style="font-size: 12px;"> {{customer.CustomerGender}}</span></div>
+      <div class="col-sm-6"><span style="font-size: 12px; font-weight: 600;">Birthday: </span> <span style="font-size: 12px;"> {{customer.CustomerDOBText}}</span></div>
+    </div>
+    <div class="row mb-3" style="flex-wrap: initial!important;">
+      <div class="col-sm-6"><span style="font-size: 12px; font-weight: 600;">Email: </span> <span style="font-size: 12px;"> {{customer.CustomerEmail1}}</span></div>
+    </div>
+    <div class="row mb-3" style="flex-wrap: initial!important;">
+      <div class="col-sm-6"><span style="font-size: 12px; font-weight: 600;">Phone: </span> <span style="font-size: 12px;"> {{customer.CustomerPhone1}}</span></div>
+    </div>
+  </div>
+
+  <div class="web-profile-page" [ngStyle]="{'display': isEditProfileForm ? 'block': ''}">
+    <div class="row p-0 m-0">
+      <!-- <div class="col-sm-6 col-md-2 col-lg-2">
+        <div class="row">
+          <div class="col-sm-3">
+            <label class="font-setting">Title: </label>
+          </div>
+          <div class="col-sm-9">
+            <label *ngIf="!isEditProfileForm"
+              ><b>{{ customer.CustomerPrefix }}</b></label
+            >
+            <div class="md-form p-0 m-0" *ngIf="isEditProfileForm">
+              <input
+                mdbInput
+                type="text"
+                [(ngModel)]="customer.CustomerPrefix"
+                name="title"
+                id="form1"
+                class="form-control"
+              />
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <div class="col-sm-6 col-md-5 col-lg-5" >
+        <div class="row">
+          <div class="col-sm-4">
+            <label class="font-setting">First Name: </label>
+          </div>
+          <div class="col-sm-8">
+            <label *ngIf="!isEditProfileForm"
+              ><b>{{ customer.CustomerFirstName }}</b></label
+            >
+            <div class="md-form p-0 m-0" *ngIf="isEditProfileForm">
+              <input
+                mdbInput
+                type="text"
+                [(ngModel)]="customer.CustomerFirstName"
+                name="firstname"
+                id="form1"
+                class="form-control"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-5 col-lg-5">
+        <div class="row">
+          <div class="col-sm-4">
+            <label class="font-setting">Last Name: </label>
+          </div>
+          <div class="col-sm-8">
+            <label *ngIf="!isEditProfileForm"
+              ><b>{{ customer.CustomerLastName }}</b></label
+            >
+            <div class="md-form p-0 m-0" *ngIf="isEditProfileForm">
+              <input
+                mdbInput
+                type="text"
+                [(ngModel)]="customer.CustomerLastName"
+                name="lastname"
+                id="form1"
+                class="form-control"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0 mt-3">
+      <div class="col-sm-2">
+        <div class="row">
+          <div class="col-sm-5">
+            <label class="font-setting">Gender: </label>
+          </div>
+          <div class="col-sm-7">
+            <label *ngIf="!isEditProfileForm"
+              ><b>{{ customer.CustomerGender }}</b></label
+            >
+            <div class="md-form p-0 m-0" *ngIf="isEditProfileForm">
+              <!-- <input
+                mdbInput
+                type="text"
+                [(ngModel)]="customer.CustomerGender"
+                name="gender"
+                id="form1"
+                class="form-control"
+              /> -->
+              <select
+                class="form-control"
+                name="dob"
+                [(ngModel)]="customer.CustomerGender"
+              >
+                <option [value]="null">
+                  Select
+                </option>
+                <option value="{{ item.value }}" *ngFor="let item of items">
+                  {{ item.label }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-3">
+        <div class="row">
+          <div class="col-sm-5">
+            <label class="font-setting">Birthday: </label>
+          </div>
+          <div class="col-sm-7">
+            <label *ngIf="!isEditProfileForm"
+              ><b>{{ customer.CustomerDOBText }}</b></label
+            >
+            <div class="md-form p-0 m-0" *ngIf="isEditProfileForm">
+              <input
+                mdbInput
+                type="text"
+                [(ngModel)]="customer.CustomerDOBText"
+                name="CustomerDOBText"
+                placeholder="dd/mm/yyyy"
+                id="form1"
+                class="form-control"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="form-group">
+          <label class="font-setting">Email: </label>
+          <label class="pl-3"
+            ><b>
+              {{ getCustomerEmail() }}
+            </b>
+          </label>
+          <br />
+          <a
+            type="link"
+            class="light-blue-text"
+            (click)="displayEmailForm = true"
+          >
+            Change
+          </a>
+        </div>
+      </div>
+      <div class="col-sm-3">
+        <div class="form-group">
+          <label class="font-setting">Phone No: </label>
+          <label class="pl-3"
+            ><b>
+              <!-- {{ customer.CustomerPhone1 || "None" }} -->
+              {{ getCustomerPhone() }}
+            </b>
+          </label>
+          <br />
+          <a
+            type="link"
+            class="light-blue-text"
+            (click)="displayPhoneForm = true"
+          >
+            Change
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-0 m-0 pt-3">
+      <div class="col-sm-3">
+        <a type="link" class="light-blue-text">
+          Subscribe to our Newsletter
+        </a>
+      </div>
+    </div>
+  </div>
+
+ 
+ 
+   
+
+    <div class="row p-0 m-0 pt-3">
+      <div class="col-sm-3">
+        <button
+          *ngIf="!isEditProfileForm"
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor, 'st-max-width']"
+          [ngStyle]="{ color: '#fff' }"
+          size="md"
+          mdbWavesEffect
+          style="width: 100%;"
+          (click)="isEditProfileForm = true"
+        >
+          Edit Profile
+        </button>
+        <button
+          *ngIf="isEditProfileForm"
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor, 'st-max-width']"
+          [ngStyle]="{ color: '#fff' }"
+          size="md"
+          mdbWavesEffect
+          style="width: 100%;"
+          (click)="updateProfile()"
+        >
+          Update Profile
+        </button>
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor, 'st-max-width']"
+          [ngStyle]="{ color: '#fff' }"
+          size="md"
+          mdbWavesEffect
+          style="width: 100%;"
+          (click)="displayPasswordForm = true"
+        >
+          Change Password
+        </button>
+      </div>
+      <div class="col-sm-3" *ngIf="isEditProfileForm">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryLightColor3, 'st-max-width']"
+          [ngStyle]="{ color: '#fff' }"
+          size="md"
+          mdbWavesEffect
+          style="width: 100%;"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    
+
+
+  </form>
+</div>
+<!-- <password-change [displayForm]="displayPasswordForm" (onDialogClosed)="displayPasswordForm = false;"></password-change> -->
+
+<p-toast position="bottom-right" key="apptst2"></p-toast>
+<change-phone
+  [displayPhoneForm]="displayPhoneForm"
+  (onChange)="customer.CustomerPhone1 = $event"
+  (onClose)="displayPhoneForm = false"
+></change-phone>
+<change-email
+  [displayEmailForm]="displayEmailForm"
+  (onChange)="customer.CustomerEmail1 = $event"
+  (onClose)="displayEmailForm = false"
+></change-email>
+<change-password
+  [displayPasswordForm]="displayPasswordForm"
+  (onClose)="displayPasswordForm = false"
+></change-password>

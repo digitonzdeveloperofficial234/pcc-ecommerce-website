@@ -1,0 +1,71 @@
+<div class="mt-4" [style.background-color]="backgroundColor">
+  <h1 class="text-center home-headings">{{ title }}</h1>
+  <p-carousel
+    [value]="items"
+    styleClass="custom-carousel"
+    [numVisible]="3"
+    [numScroll]="1"
+    [circular]="true"
+    [autoplayInterval]="5000"
+    [responsiveOptions]="responsiveOptions"
+  >
+    <div class="card-deck">
+      <ng-template let-item pTemplate="item">
+        <mdb-card class="p-3">
+          <div class="view overlay waves-light image-height" mdbWavesEffect>
+            <mdb-card-img
+              src="{{
+                item.ItemImages && item.ItemImages.length > 0
+                  ? serverPath +
+                    item.ItemImages[0].ItemImageFileName +
+                    '?token=' +
+                    token
+                  : 'assets/images/item-default.jpeg'
+              }} "
+              alt="Card image cap"
+            ></mdb-card-img>
+            <a>
+              <div class="mask rgba-white-slight"></div>
+            </a>
+          </div>
+          <mdb-card-body>
+            <mdb-card-title>
+              <h4 class="d-inline text-style">{{ item.limitedName }}  </h4> <span class="float-right"><b>Rs. {{item.ItemCurSale}}</b></span>
+            </mdb-card-title>
+            <mdb-card-text>
+            <div class="text-style">{{ item.limitedDescription}}</div>
+            </mdb-card-text>
+            <div class="d-flex flex-row">
+              <div class="p-6">
+                <button
+                  mdbBtn
+                  type="button"
+                  [color]="stPrimaryColor"
+                  [gradient]="stGradientColor"
+                  size="sm"
+                  mdbWavesEffect
+                  (click)="addToCart(item)"
+                >
+                  Add To Cart
+                </button>
+              </div>
+              <div class="p-6">
+                <button
+                  mdbBtn
+                  type="button"
+                  class="float-right"
+                  [color]="stPrimaryColor"
+                  size="sm"
+                  mdbWavesEffect
+                  (click)="viewProductDetail(item)"
+                >
+                  View Detail
+                </button>
+              </div>
+            </div>
+          </mdb-card-body>
+        </mdb-card>
+      </ng-template>
+    </div>
+  </p-carousel>
+</div>

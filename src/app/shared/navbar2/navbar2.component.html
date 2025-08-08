@@ -1,0 +1,73 @@
+<div class="row m-0" style="background-color: #f9f9f9;">
+  <!-- <div class="col-sm-6 col-md-3 col-lg-3 pt-3"> -->
+    <div class="col-sm-6 pt-3">
+    <mdb-navbar-brand class="pl-4">
+      <a
+        routerLink="/home"
+        [ngStyle]="{color: stPrimaryHexColor}"
+        mdbWavesEffect
+      >
+        <img
+          class="responsive pr-5"
+          src="assets/images/logo.jpg"
+          height="50px"
+        />
+        <span class="sr-only">(current)</span></a
+      >
+    </mdb-navbar-brand>
+  </div>
+  <!-- <div class="col-sm-6 col-md-4 col-lg-4 offset-sm-5"> -->
+    <div class="col-sm-6">
+    <div class="main">
+        <div class="input-group" style="line-height: 1px">
+          <input type="text"
+          style="width: 16rem; border: 2px solid rgb(3, 87, 181);border-radius:7px;padding-left: 5px"
+          (keyDown.enter)="onEnterKeySearch()"
+          placeholder="Enter a keyword to find product"
+          name="filterItemProduct" [(ngModel)]="searchText"
+          >
+
+
+          <!-- <f-item-code-name
+            appendTo="body"
+            inputId="filterItemProductCodeNameInput"
+            (onSelectionChanged)="onItemChanged($event)"
+            (onEnterKeyUp)="onEnterKeySearch($event)"
+            class="p-autocomplete ItemProductCodeName"
+            [style]="pStyle100percent"
+            [(ngModel)]="searchText"
+            [inputStyle]="pInputStyle100percent"
+            [ngModelOptions]="{ standalone: true }"
+            inputStyleClass="has-search"
+          >
+          </f-item-code-name> -->
+        <!-- </div>
+
+        <div class="col-sm-3"> -->
+          <button
+            mdbBtn
+            type="button"
+            [ngClass]="[stPrimaryColor]"
+            [ngStyle]="{ color: '#fff', 'border-radius': '5px', 'margin-top': '0px', 'margin-bottom': '0px'}"
+            size="sm"
+            mdbWavesEffect
+            (click)="onEnterKeySearch()"
+          >
+          Search
+        </button>
+  
+        </div>
+    <!-- <i class="fas fa-search" [ngStyle]="{color: stPrimaryHexColor}" aria-hidden="true"></i> -->
+    <!-- <div class="p-1"> -->
+    <div class="p-0">
+      <a style="color: #0077ff;
+      font-size: 15px;
+      font-weight: 500;"
+        (click)="goToItemList()"
+        class="nav-link waves-light p-0"
+      mdbWavesEffect>Search with a list of items <i class="fas fa-angle-right p-1" [ngStyle]="{color: stPrimaryHexColor}" aria-hidden="true"></i></a>
+    </div>  
+    
+  </div>
+  </div>
+</div>

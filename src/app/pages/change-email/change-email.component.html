@@ -1,0 +1,82 @@
+<div class="st-padding-rl profile-setting">
+  <div class="row">
+    <div class="col-sm-8 offset-2">
+      <p class="h2 text-left pt-3">Chnage Email</p>
+      <form *ngIf="customer">
+        <div class="profile-data row p-3">
+          <div class="col-sm-12">
+            <ng-container>
+              <div class="webProfileView">
+                <ng-content *ngTemplateOutlet="webTemplate"></ng-content>
+              </div>
+              <div class="mobileProfileView">
+                <ng-content *ngTemplateOutlet="mobileTemplate"></ng-content>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<ng-template #webTemplate>
+  <div class="col-sm-8 offset-2 mt-3">
+    <div style="font-weight: 700; font-size: 16px;">
+      Email
+    </div>
+    <input
+      class="form-control mt-3"
+      type="text"
+      [(ngModel)]="customer.CustomerEmail1"
+      name="email"
+      style="font-size: 16px; color: rgb(102, 102, 102);"
+    />
+  </div>
+
+  <div class="col-sm-8 offset-2 mt-3">
+    <button
+      mdbBtn
+      type="button"
+      [ngClass]="[stPrimaryColor]"
+      [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+      size="sm"
+      mdbWavesEffect
+      (click)="changeEmail()"
+      style="width: 40%;"
+    >
+      Save changes
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #mobileTemplate>
+  <div class="col-sm-12 mt-3">
+    <div style="font-weight: 700; font-size: 16px;">
+      Email
+    </div>
+    <input
+      class="form-control mt-3"
+      type="text"
+      [(ngModel)]="customer.CustomerEmail1"
+      name="email"
+      style="font-size: 16px; color: rgb(102, 102, 102);"
+    />
+  </div>
+
+  <div class="col-sm-12 mt-3">
+    <button
+      mdbBtn
+      type="button"
+      [ngClass]="[stPrimaryColor]"
+      [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+      size="sm"
+      mdbWavesEffect
+      (click)="changeEmail()"
+    >
+      Save changes
+    </button>
+  </div>
+</ng-template>
+
+<p-toast position="bottom-right" key="apptst2"></p-toast>

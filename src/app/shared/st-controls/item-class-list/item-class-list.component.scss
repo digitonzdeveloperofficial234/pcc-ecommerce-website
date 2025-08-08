@@ -1,0 +1,14 @@
+.itemClass-list {
+    overflow-y: auto;
+    .list-group-item {
+        cursor: pointer;
+    }
+    .list-group-item2{
+        font-size: 13px!important;
+    }
+}
+.cat-heading-style {
+    font-weight: 500;
+    font-size: 20px;
+    cursor: pointer;
+}

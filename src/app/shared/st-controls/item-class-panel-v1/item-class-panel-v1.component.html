@@ -1,0 +1,144 @@
+<p-panel
+  *ngFor="let itemClass of itemClasses"
+  [ngClass]="['st-padding-rl']"
+  [transitionOptions]="'400ms cubic-bezier(0.86, 0, 0.07, 1)'"
+  [toggleable]="true"
+  [collapsed]="collapsed"
+  (onBeforeToggle)="itemClass.expandPanel = !itemClass.expandPanel"
+  toggler="header"
+  expandIcon="pi pi-chevron-down"
+  collapseIcon="pi pi-chevron-up"
+>
+  <p-header>
+    <div
+      class="ui-helper-clearfix "
+    >
+      <div class="row" style="flex-wrap: inherit!important;">
+        <div class="col-sm-2">
+          <img
+            src="{{
+              itemClass.ItemClassImages && itemClass.ItemClassImages.length > 0
+                ? serverPath +
+                  '/upload' +
+                  itemClass.ItemClassImages[0].ItemClassImageRelativeURL +
+                  itemClass.ItemClassImages[0].ItemClassImageSafeFileName +
+                  '?token=' +
+                  token
+                : ' assets/images/category-default.png'
+            }}"
+            alt="Card image cap"
+            style="width: 100px; height: 100px; margin-left: 2rem;"
+          />
+        </div>
+        <div class="col-sm-8">
+          <span
+            class="ui-panel-title"
+            style="font-size:12px;display:block;color: green; margin-top: 10px;"
+            >Up to 70% OFF</span
+          >
+          <span
+            class="ui-panel-title"
+            style="font-size:13px;display:block; margin-top: 5px;"
+            >{{ itemClass.ItemClassName }}</span
+          >
+          <span class="sub-itemClass-lists display-control-level3-list">{{
+            itemClass.subItemClasses
+          }}</span>
+        </div>
+      </div>
+    </div>
+  </p-header>
+  <span >
+    <div class="center row m-1">
+      <mdb-card
+        class="col-sm-2 p-2"
+        *ngFor="let subItemClass of itemClass.children"
+        (click)="onItemClassClicked(subItemClass, itemClass)"
+      >
+        <div
+          class="view overlay waves-light sub-itemClass-panel-image-v1"
+          mdbWavesEffect
+        >
+          <mdb-card-img
+            src="{{
+              subItemClass.ItemClassImages &&
+              subItemClass.ItemClassImages.length > 0
+                ? serverPath +
+                  '/upload' +
+                  subItemClass.ItemClassImages[0].ItemClassImageRelativeURL +
+                  subItemClass.ItemClassImages[0].ItemClassImageSafeFileName +
+                  '?token=' +
+                  token
+                : ' assets/images/category-default.png'
+            }}"
+          ></mdb-card-img>
+        </div>
+        <mdb-card-body class="sub-itemClass-panel-card-body-v1">
+          <span class="sub-itemClass">
+            {{ subItemClass.ItemClassName }}
+          </span>
+          <!-- <span class="sub-itemClass-off">
+            20% off
+          </span> -->
+        </mdb-card-body>
+      </mdb-card>
+    </div>
+  </span>
+</p-panel>
+<!-- 
+<div class="accordion" id="accordionExample275">
+  <div class="card z-depth-0 bordered">
+    <div class="card-header" id="headingOne2">
+      <h5 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne2"
+          aria-expanded="true" aria-controls="collapseOne2">
+          Collapsible Group Item #1
+        </button>
+      </h5>
+    </div>
+    <div id="collapseOne2" class="collapse" aria-labelledby="headingOne2"
+      data-parent="#accordionExample275">
+      <div class="card-body">
+        Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3
+        wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum
+        eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla
+        assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
+        nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer
+        farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus
+        labore sustainable.
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+ -->
+<!-- 
+ <div class="row">
+  <div class="col-sm-2">
+    <img
+    class="ml-5"
+    src="assets/images/sanitizer.jpg"
+    alt="Card image cap"
+    style="width: 100px; height: 100px;"
+  />
+  </div>
+  <div class="col-sm-10">
+    <span
+            class="ui-panel-title"
+            style="font-size:16px;display:block;color: green;"
+            >Up to 70% OFF</span
+          >
+          <span
+            class="ui-panel-title"
+            style="font-size:16px;display:block;"
+            >Grocery & Staples</span
+          >
+          <span
+            class="ui-panel-title"
+            style="font-size:16px;display:block;"
+            >abc abc abc lsadjflaskdjf aslfjlasdfja lsdjflasjdf alsdjfasl
+            fjsa</span
+          >
+  </div>
+ </div> -->

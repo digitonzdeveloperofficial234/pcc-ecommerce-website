@@ -1,0 +1,186 @@
+<div class="st-padding-rl contact-us">
+  <div class="container">
+    <div class="row text-center pt-1">
+      <div class="col-sm-12">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d106290.25852950678!2d73.10703662951931!3d33.64237470041869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1spunjab+cash+and+carry!5e0!3m2!1sen!2s!4v1536910175104"
+          width="100%"
+          height="450"
+          frameborder="0"
+          style="border: 0px;"
+          allowfullscreen=""
+        ></iframe>
+      </div>
+    </div>
+
+    <span *ngFor="let store of storeLocations">
+      <div class="web-store-locator">
+        <ng-content
+          *ngTemplateOutlet="webStoreLocatorTemplate; context: { store: store }"
+        ></ng-content>
+      </div>
+      <div class="mobile-store-locator">
+        <ng-content
+          *ngTemplateOutlet="
+            mobileStoreLocatorTemplate;
+            context: { store: store }
+          "
+        ></ng-content>
+      </div>
+    </span>
+
+    <ng-content *ngTemplateOutlet="contactUsTemplate"></ng-content>
+  </div>
+</div>
+<p-toast position="center" key="contact"></p-toast>
+
+<ng-template #webStoreLocatorTemplate let-store="store">
+  <div class="row text-center pt-1">
+    <div class="col-sm-5">
+      <hr [ngStyle]="{ 'border-top-color': stPrimaryDarkHexColor4 }" />
+    </div>
+    <div class="col-sm-2">
+      <h3>{{ store.city }}</h3>
+    </div>
+    <div class="col-sm-5">
+      <hr [ngStyle]="{ 'border-top-color': stPrimaryDarkHexColor4 }" />
+    </div>
+  </div>
+
+  <div class="row text-center pt-1">
+    <div
+      class="col-lg-4 col-md-4 col-sm-6"
+      *ngFor="let location of store.stores"
+    >
+      <a href="{{ location.LocationMapLink }}" target="_blank" rel="noopener">
+        {{ location.LocationName }}
+      </a>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #mobileStoreLocatorTemplate let-store="store">
+  <div class="row p-0 m-0 mt-3">
+    <div class="col-sm-12">
+      <label
+        [ngStyle]="{
+          border: 'none',
+          'border-bottom': '1px solid #ced4da',
+          cursor: 'pointer',
+          'font-size': '18px',
+          'font-weight': '600',
+          'background-color': 'rgba(254, 253, 253, 0.2)'
+        }"
+        class="form-control"
+      >
+        <i
+          *ngIf="!store.isOpened"
+          class="fas fa-plus-circle p-1"
+          [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+          aria-hidden="true"
+          (click)="store.isOpened = !store.isOpened"
+        ></i>
+        <i
+          *ngIf="store.isOpened"
+          class="fas fa-minus-circle p-1"
+          [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+          aria-hidden="true"
+          (click)="store.isOpened = !store.isOpened"
+        ></i>
+        {{ store.city }}
+      </label>
+    </div>
+    <div class="col-sm-12" *ngFor="let location of store.stores">
+      <div *ngIf="store.isOpened">
+        <label
+          [ngStyle]="{
+            border: 'none',
+            'border-bottom': '1px solid #ced4da',
+            cursor: 'pointer',
+            'font-size': '18px',
+            'font-weight': '600',
+            'background-color': 'rgba(254, 253, 253, 0.2)'
+          }"
+          class="form-control"
+        >
+          <a [ngStyle]="{ color: stPrimaryHexColor }" href="{{location.LocationMapLink}}">{{location.LocationName}}</a>
+        </label>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #contactUsTemplate>
+  <div class="row text-center pt-1">
+    <div class="col-sm-5">
+      <hr [ngStyle]="{ 'border-top-color': stPrimaryDarkHexColor4 }" />
+    </div>
+    <div class="col-sm-2"><h3>Contact us</h3></div>
+    <div class="col-sm-5">
+      <hr [ngStyle]="{ 'border-top-color': stPrimaryDarkHexColor4 }" />
+    </div>
+  </div>
+
+  <div class="row text-center pt-1 mt-1 cu-section">
+    <!-- <div class="col-sm-12 col-md-6 col-lg-4">
+      <mdb-icon
+        fab
+        icon="whatsapp"
+        size="lg"
+        [ngClass]="[stPrimaryColor, 'p-3', 'icon-style']"
+      ></mdb-icon>
+
+      <label class="d-block p-3">
+        <span class="web-whatsapp-link">
+          <a href="https://web.whatsapp.com/send?phone=00923304060637&text=Hello! I'm looking to buy some groceries."  target="_blank">
+            <span style="color: black;">+923304060637</span>
+          </a>
+        </span>
+
+        <span class="mobile-whatsapp-link">
+          <a href="https://api.whatsapp.com/send?phone=00923304060637&text=Hello! I'm looking to buy some groceries."  target="_blank">
+            <span style="color: black;">+923304060637</span>
+         </a>
+        </span>
+      </label>
+    </div> -->
+    <div class="col-sm-12 col-md-6 col-lg-4">
+      <mdb-icon
+        fas
+        icon="phone"
+        size="lg"
+        [ngClass]="[stPrimaryColor, 'p-3', 'icon-style']"
+      ></mdb-icon>
+      <!-- <label class="d-block p-3"> -->
+      <a class="d-block p-3" href="tel:+923304060638"> +92 3304060638</a>
+      <!-- </label> -->
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-4">
+      <mdb-icon
+        fas
+        icon="globe"
+        size="lg"
+        [ngClass]="[stPrimaryColor, 'p-3', 'icon-style']"
+      ></mdb-icon>
+      <a class="d-block p-3" href="mailto:care@punjabcashandcarry.com.pk"
+        >care@punjabcashandcarry.com.pk</a
+      >
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-4">
+      <mdb-icon
+        fas
+        icon="map-marker"
+        size="lg"
+        [ngClass]="[stPrimaryColor, 'p-3', 'icon-style']"
+      ></mdb-icon>
+      <label class="d-block p-3"
+        ><a
+          target="_blank"
+          style="color: black;"
+          href="https://www.google.com/maps/dir/''/punjab+cash+and+carry+G9%2F1+Markaz/data=!4m5!4m4!1m0!1m2!1m1!1s0x38dfbe31fc46e901:0x549e3a25fbd5bc10?sa=X&amp;ved=2ahUKEwiuq8nRyPPcAhURmuAKHd42DGgQ9RcwLXoECAwQEQ"
+          >Head office:&nbsp;G9 Markaz, Karachi Company, Islamabad</a
+        ></label
+      >
+    </div>
+  </div>
+</ng-template>

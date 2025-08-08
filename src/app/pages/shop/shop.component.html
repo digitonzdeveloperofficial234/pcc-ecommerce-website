@@ -1,0 +1,268 @@
+<div class="m-0">
+  <!-- <p class="h2 text-center mb-3 mt-3">Shop</p> -->
+  <!-- <p class="h4 mb-4">Shop</p> -->
+  <!-- <ul class="list-group list-group-horizontal-sm">
+    <li
+      class="list-group-item flex-fill"
+      [ngClass]="[stPrimaryLightColor5]"
+      *ngFor="let itemClassLevel2 of limitedItemClassLevel2List" (click)="setItemClassFilter(itemClassLevel2)"
+    >
+      {{ itemClassLevel2.ItemClassName }}
+    </li>
+    <li class="list-group-item flex-fill p-0">
+      <div class="btn-group fill-space" mdbDropdown>
+         <a mdbDropdownToggle type="button" mdbBtn [ngClass]="[stPrimaryLightColor5]"  class="dropdown-toggle waves-light"
+           mdbWavesEffect>
+            More
+         </a>
+       
+         <div class="dropdown-menu dropdown-primary">
+         <div class="list-group">
+            <a *ngFor="let itemClassLevel2 of itemClassLevel2List" (click)="setItemClassFilter(itemClassLevel2)" class="list-group-item list-group-item-action waves-light" mdbWavesEffect>{{itemClassLevel2.ItemClassName}}</a>
+          </div>
+         </div>
+       </div>
+    </li>
+  </ul> -->
+
+  <!-- <item-class-carousel-v1
+    [itemClasses]="itemClassLevel2List"
+    (onItemClicked)="setItemClassFilter($event)"
+  ></item-class-carousel-v1> -->
+
+  <div class="row m-0 st-padding">
+    <!-- <div class="col-lg-3" [ngClass]="[stPrimaryLightColor4]"> -->
+    <div class="col-lg-3">
+      <div class="col-md-12">
+        <!-- <tools-section>
+            </tools-section> -->
+        <div class="leftbar p-r-20 p-r-0-sm">
+          <item-class-list
+            *ngIf="!isShowItemClassListsOnSearch"
+            [itemClassName]="itemClassName"
+            [itemClasses]="itemClassLevel3List"
+            (onItemClassItemClicked)="filterByItemClass($event)"
+          ></item-class-list>
+
+          <item-class-list-search
+          *ngIf="isShowItemClassListsOnSearch"
+          [itemClassesOnSearch]="itemClassListsOnSearch"
+          (onItemClassItemClicked)="filterByItemClass($event)"
+        ></item-class-list-search>
+          <!-- 
+          <filter-slider
+            [fromValue]="0"
+            [toValue]="50000"
+            filterLabel="Price Range Filter"
+            (onChangeRange)="filterByPriceRange($event)"
+          ></filter-slider>
+          <filter-color
+            [filterColors]="colors"
+            filterLabel="Colors"
+          ></filter-color>
+          <filter-checkbox
+            [items]="checkItems"
+            filterLabel="Brands"
+          ></filter-checkbox>
+           -->
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-9 mt-2">
+      <!-- <div class="row">
+            <div class="col-sm-3 col-md-8">
+
+            </div>
+            <div class="col-sm-3 col-md-4">
+            </div>
+         </div> -->
+      <div class="row mb-2">
+        <div class="col-md-8 breadcrum-style">
+
+          <div class="mt-3 p-2" style="background-color: #fff;" *ngIf="myItemClasses && myItemClasses.length > 0 && currentMyItemClass">
+            <div class="p-2">
+              My Lists
+            </div>
+            <!-- <ul class="list-group list-group-flush itemClass-list list-group-horizontal">
+              <li class="list-group-item" *ngFor="let itemClass of myItemClasses">
+                <span (click)="myItemClassItemSelected(itemClass.ItemClassName)"
+                  >{{ itemClass.ItemClassName }}
+                </span>
+              </li>
+            </ul> -->
+
+            <ul class="list-group list-group-horizontal-sm">
+              <li
+                class="list-group-item flex-fill"
+                [ngClass]="[stPrimaryLightColor5]"
+                *ngFor="let itemClass of myItemClasses" (click)="filterByMyItemClass(itemClass.ItemClassName)"
+              >
+              {{ itemClass.ItemClassName }}
+              </li>
+            </ul>
+
+          </div>
+          
+
+          <!-- <label> Showing 3 records</label> -->
+          <!-- <mdb-breadcrumb [customClass]="[stPrimaryLightColor2]" >
+            <mdb-breadcrumb-item [ngClass]="{'active': false, 'white-text': true}">Data</mdb-breadcrumb-item>
+            <mdb-breadcrumb-item [ngClass]="{'active': false, 'white-text': true}">Data</mdb-breadcrumb-item>
+            <mdb-breadcrumb-item [ngClass]="{'active': true, 'white-text': true}">Data</mdb-breadcrumb-item>
+          </mdb-breadcrumb> -->
+          <label *ngIf="isShowItemClassListsOnSearch" class="mt-1"> {{ resultRecordsString }}</label>
+          <!-- <p-breadcrumb *ngIf="!isShowItemClassListsOnSearch" [model]="crumbs" [home]="home"></p-breadcrumb> -->
+        </div>
+        <div class="col-md-4 text-right">
+          <!-- <sort-filter [items]="sortList"></sort-filter> -->
+
+          <p-dropdown
+            [options]="sortList"
+            [(ngModel)]="selectedFilter"
+            (onChange)="sortByPrice(selectedFilter)"
+            placeholder="Sort By Price"
+            [showClear]="true"
+          ></p-dropdown>
+        </div>
+      </div>
+
+      <div class="row mb-2 category-navs__container">
+          
+          <h1 *ngIf="!isShowItemClassListsOnSearch" class="category-navs__current">{{currentSelectedCategory}}</h1>
+        <!-- <div class="col-md-12 dropdown-setting">
+          <p-autoComplete
+            [(ngModel)]="filtersWithDescription"
+            placeholder="Selected Filters"
+            [multiple]="true"
+            [style]="{ width: '100%' }"
+            (onUnselect)="unselectFilterItem($event)"
+          >
+          </p-autoComplete>
+        </div> -->
+      </div>
+      
+      <div
+        class="search-results"
+        infiniteScroll
+        [infiniteScrollDistance]="2"
+        [infiniteScrollThrottle]="50"
+        (scrolled)="onScroll()"
+      >
+        <products
+          [items]="items"
+        ></products>
+      </div>
+      <!-- <p-virtualScroller [value]="items" scrollHeight="500px" [itemSize]="150" [rows]="3" [cache]="false" 
+      [lazy]="true" (onLazyLoad)="showFilterItems($event)" [totalRecords]="totalLazyItemsLength">
+      <ng-template let-item pTemplate="item">
+        <mdb-card class="col-md-3 col-lg-3 col-sm-6 p-1 m-1">
+          <div
+            class="view overlay waves-light image-height"
+            (click)="viewProductDetail(item)"
+            mdbWavesEffect
+          >
+            <mdb-badge pill="true" [ngClass]="[stPrimaryColor, 'p-2', 'mb-1']">
+              20% OFF
+            </mdb-badge>
+            <mdb-card-img
+              src="assets/images/default.jpg"
+              alt="Card image cap"
+            ></mdb-card-img>
+            <a>
+              <div class="mask rgba-white-slight"></div>
+            </a>
+          </div>
+          <mdb-card-body>
+            <mdb-card-title>
+              <span class="d-block"
+                ><b>Rs. {{ item.ItemCurSale }}</b></span
+              >
+            </mdb-card-title>
+            <mdb-card-text>
+              <span class="d-block"> {{ item.ItemLimitedNameShop }} </span>
+              <span class="d-block delivery-text-style">
+                <mdb-icon fas icon="motorcycle"></mdb-icon> Express: Same Day
+                Delivery
+              </span>
+              <span class="d-block delivery-text-style">
+                <mdb-icon fas icon="truck"></mdb-icon> Standard: Next Day Delivery
+              </span>
+            </mdb-card-text>
+            
+            <div
+              *ngIf="!isItemInCart(item)"
+              class="row"
+              align="center"
+              style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+            >
+              <div class="col-sm-10" style="margin: 0;padding: 0px;">
+                <button
+                  class="block"
+                  (click)="addToCart(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;;padding:5px"
+                >
+                  ADD
+                </button>
+              </div>
+              <div class="col-sm-2" style="margin: 0;padding: 0;">
+                <button
+                  class="block"
+                  (click)="addToCart(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;background-color: #2c9831;"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+    
+            <div
+              *ngIf="isItemInCart(item)"
+              class="row"
+              align="center"
+              style="margin: 0;padding: 0; flex-wrap: inherit!important;"
+            >
+              <div class="col-sm-2" style="margin: 0;padding: 0px;">
+                <button
+                  class="block"
+                  (click)="cartService.decrementLineItemDetailQty(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px"
+                >
+                  -
+                </button>
+              </div>
+              <div class="col-sm-8" style="margin: 0;padding: 0;">
+                <label>{{ cartService.getLineItemQty(item) }}</label>
+              </div>
+    
+              <div class="col-sm-2" style="margin: 0;padding: 0;">
+                <button
+                  class="block"
+                  (click)="cartService.incrementLineItemDetailQty(item)"
+                  style="font-size: 12px;font-family: Celias, Helvetica;padding:5px;"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </mdb-card-body>
+        </mdb-card>
+      </ng-template>
+      <ng-template let-item pTemplate="loadingItem">
+          Loading...
+      </ng-template>
+  </p-virtualScroller> -->
+
+      <!-- <div class="row mt-2">
+        <div class="col-md-12">
+          <span *ngIf="lazyLoadEvent && paginationData">
+            <paginator
+              [paginationData]="paginationData"
+              [lazyLoadEvent]="lazyLoadEvent"
+              (onPageChanged)="loadByPageNo($event)"
+            ></paginator>
+          </span>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</div>

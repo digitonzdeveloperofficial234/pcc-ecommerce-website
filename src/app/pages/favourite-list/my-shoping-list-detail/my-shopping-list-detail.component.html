@@ -1,0 +1,264 @@
+<div class="st-padding-rl p-1">
+  <div class="mobile-favourite-menu">
+    <ul class="nav nav-tabs" id="myTab2" role="tablist">
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          [ngClass]="{ active: isViewShopingDetailList }"
+          id="home-tab"
+          data-toggle="tab"
+          (click)="toggle('view')"
+          role="tab"
+          aria-controls="home"
+          aria-selected="true"
+        >
+          <span class="d-block">
+            <i
+              [ngStyle]="{
+                color: stPrimaryHexColor,
+                'font-size': '13px!important'
+              }"
+              class="fas fa-eye p-2"
+            >
+            </i>
+            View history</span
+          >
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          [ngClass]="{ active: isAddShopingDetailList }"
+          id="home-tab"
+          data-toggle="tab"
+          (click)="toggle('add')"
+          role="tab"
+          aria-controls="home"
+          aria-selected="true"
+        >
+          <span class="d-block">
+            <i
+              [ngStyle]="{
+                color: stPrimaryHexColor,
+                'font-size': '13px!important'
+              }"
+              class="fas fa-plus p-2"
+            >
+            </i>
+            Create new list</span
+          >
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="web-favourite-menu">
+    <ul class="nav nav-tabs" id="myTab2" role="tablist">
+     
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          [ngClass]="{ active: isViewShopingDetailList }"
+          id="home-tab"
+          data-toggle="tab"
+          (click)="toggle('view')"
+          role="tab"
+          aria-controls="home"
+          aria-selected="true"
+        >
+          <span class="d-block">
+            <i
+              [ngStyle]="{
+                color: stPrimaryHexColor,
+                'font-size': '13px!important'
+              }"
+              class="fas fa-eye p-2"
+            >
+            </i>
+            View History</span
+          >
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          [ngClass]="{ active: isAddShopingDetailList }"
+          id="home-tab"
+          data-toggle="tab"
+          (click)="toggle('add')"
+          role="tab"
+          aria-controls="home"
+          aria-selected="true"
+        >
+          <span class="d-block">
+            <i
+              [ngStyle]="{
+                color: stPrimaryHexColor,
+                'font-size': '13px!important'
+              }"
+              class="fas fa-plus p-2"
+            >
+            </i>
+            Create new list</span
+          >
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tab-content" id="myTabContent2">
+    <div
+      class="tab-pane fade"
+      *ngIf="isAddShopingDetailList"
+      [ngClass]="{
+        active: isAddShopingDetailList,
+        show: isAddShopingDetailList
+      }"
+      role="tabpanel"
+      aria-labelledby="home-tab"
+    >
+      <div class="container pt-2" style="min-height: 500px;">
+        <p class="mobile-list-info">
+          Type your list here, please add a comma or a new line between each
+          item.
+          <a
+            [ngStyle]="{ color: stPrimaryHexColor, float: 'right' }"
+            (click)="clearList()"
+          >
+            Clear List
+          </a>
+        </p>
+        <div class="row">
+          <div class="col-sm-12">
+            <div
+              class="md-form m-0"
+              *ngFor="
+                let customerShopingListDetail of customerShopingListDetails;
+                let i = index
+              "
+            >
+              <input
+                mdbInput
+                type="text"
+                [placeholder]="getPlaceHolder(i)"
+                autocomplete="off"
+                name="CustomerShopingListDetailItem{{i}}"
+                [(ngModel)]="
+                  customerShopingListDetail.CustomerShopingListDetailItem
+                "
+                class="form-control"
+                (focus)="incrementItemCount(i)"
+                id="input{{ i }}"
+                (keydown.enter)="setFocusToNextControl(i)"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3">
+            <button
+              mdbBtn
+              type="button"
+              [ngClass]="[stPrimaryColor]"
+              [ngStyle]="{ color: '#fff' }"
+              size="md"
+              mdbWavesEffect
+              (click)="filterItems()"
+              style="width: 100%;"
+            >
+              Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="tab-pane fade"
+      *ngIf="isViewShopingDetailList"
+      [ngClass]="{
+        active: isViewShopingDetailList,
+        show: isViewShopingDetailList
+      }"
+      role="tabpanel"
+      aria-labelledby="home-tab"
+    >
+      <ng-container>
+        <ng-content *ngTemplateOutlet="viewShopingListTemplate"></ng-content>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<ng-template #viewShopingListTemplate>
+  <div class="row p-0 m-0">
+    <div class="col-md-12 p-0 m-0">
+      <div class="container p-0 m-0">
+        <div class="table-responsive">
+          <table class="table">
+            <thead
+              [ngStyle]="{
+                color: '#fff',
+                'background-color': stPrimaryDarkHexColor1
+              }"
+            >
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">Shopping No</th>
+                <th scope="col">Shopping Date</th>
+                <th scope="col" class="text-center">Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let shopingItem of myShopingList; index as i"
+                style="background-color: #fff; cursor: pointer;"
+                class="cart-items"
+              >
+                <td (click)="viewShopItemDetail(shopingItem)" style="cursor: pointer;">
+                  <mdb-icon
+                    fas
+                    icon="clipboard-list"
+                    [ngClass]="['p-1', 'mr-2']"
+                    [ngStyle]="{
+                      color: stPrimaryHexColor
+                    }"
+                    
+                  ></mdb-icon>
+                </td>
+                <td (click)="viewShopItemDetail(shopingItem)">{{ shopingItem.CustomerShopingListNo || "None" }}</td>
+                <td (click)="viewShopItemDetail(shopingItem)">
+                  {{ shopingItem.CustomerShopingListDate | date: 'dd/MM/yyyy' }}
+                </td>
+                <td class="text-center">
+                  <mdb-icon
+                    fas
+                    icon="trash"
+                    (click)="removeItem(shopingItem)"
+                  ></mdb-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <!-- <div class="text-right">
+            <button
+              mdbBtn
+              type="button"
+              [ngClass]="[stPrimaryColor]"
+              [ngStyle]="{ color: '#fff' }"
+              size="sm"
+              mdbWavesEffect
+              (click)="goToStore()"
+            >
+              Browse the store
+            </button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+
+<shopping-item [displayShoppingItemForm]="displayShoppingItemForm" [customerShopingListDetails]="displayShoppingList" (onClose)="displayShoppingItemForm = false; displayShoppingList = [];">
+</shopping-item>

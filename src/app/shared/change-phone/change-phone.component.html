@@ -1,0 +1,63 @@
+<p-dialog
+  header="Change Phone"
+  showHeader="false"
+  [(visible)]="displayPhoneForm"
+  [modal]="true"
+  [responsive]="true"
+  [focusTrap]="true"
+  [maximizable]="false"
+  [blockScroll]="true"
+  [closable]="true"
+  baseZIndex="1000"
+  styleClass="modal-width"
+  (visibleChange)="closePopup()"
+>
+  <div class="container mt-3 mb-3 login-form">
+    <!-- Default form login -->
+    <form class="border border-light p-3" #form="ngForm">
+      <p class="h4 mobile-modal-heading text-center mb-4">Change Phone No</p>
+
+      <!-- Password -->
+      <div class="row">
+        <div class="col-sm-3">
+          <label class="phone-setting">Phone No</label>
+        </div>
+        <div class="col-sm-6">
+          <st-text-field
+            [(field)]="customer.CustomerPhone1"
+            (inputFieldValueChange)="customer.CustomerPhone1 = $event"
+          ></st-text-field>
+        </div>
+      </div>
+
+      <!-- <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-4">
+          <p-captcha
+            siteKey="6Lf2XQkTAAAAANcvOwYqPxWL4iZDksFqHpS39GDA"
+            (onResponse)="showResponse($event)"
+          ></p-captcha>
+        </div>
+      </div> -->
+      <div class="row">
+        <div class="col-sm-4 offset-sm-3">
+          <button
+            mdbBtn
+            type="button"
+            [ngClass]="[stPrimaryColor]"
+            [ngStyle]="{ color: '#fff' }"
+            size="sm"
+            mdbWavesEffect
+            (click)="changePhone()"
+            style="width: 100%;"
+          >
+            Verify
+          </button>
+        </div>
+      </div>
+    </form>
+    <!-- Default form login -->
+  </div>
+</p-dialog>
+
+<p-toast position="center" key="change-phone"></p-toast>

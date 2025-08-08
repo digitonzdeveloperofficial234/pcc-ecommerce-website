@@ -1,0 +1,31 @@
+// input {
+//   display: block;
+//   font-family: inherit;
+//   font-size: 14px;
+//   width: 100%;
+//   border: 1px solid rgba(0, 0, 0, 0.1);
+//   outline: none;
+//   padding: 10px 15px;
+//   color: rgba(0, 0, 0, 0.7);
+//   &:focus {
+//     border: 1px solid rgba(0, 0, 0, 0.4);
+//     box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+//   }
+// }
+
+
+// body .ui-autocomplete-panel .ui-autocomplete-items .ui-autocomplete-list-item.ui-state-highlight  :hover {
+//     background-color: #26a69a!important;
+// }
+
+body .ui-autocomplete-panel .ui-autocomplete-items .ui-autocomplete-list-item.ui-state-highlight {
+    color: #ffffff!important;
+    background-color:  #26a69a!important;
+}
+
+.list-style {
+    color: #757575; font-size: 12px; cursor: pointer; font-weight: normal; text-shadow: none;float:left;margin:0px 0px 0 0;
+}
+.list-style:hover {
+    color: #fff;
+}

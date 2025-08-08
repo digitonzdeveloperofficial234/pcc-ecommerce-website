@@ -1,0 +1,63 @@
+<p-dialog
+  header="Change Email"
+  showHeader="false"
+  [(visible)]="displayEmailForm"
+  [modal]="true"
+  [responsive]="true"
+  [focusTrap]="true"
+  [maximizable]="false"
+  [blockScroll]="true"
+  [closable]="true"
+  baseZIndex="1000"
+  styleClass="modal-width"
+  (visibleChange)="closePopup()"
+>
+  <div class="container mt-3 mb-3 login-form">
+    <!-- Default form login -->
+    <form class="text-center border border-light p-3" #form="ngForm">
+      <p class="h4 mobile-modal-heading text-center mb-4">Change Email</p>
+
+      <!-- Password -->
+      <div class="row">
+        <div class="col-sm-3">
+          <label class="email-setting">Email</label>
+        </div>
+        <div class="col-sm-6">
+          <st-text-field
+            [(field)]="customer.CustomerEmail1"
+            (inputFieldValueChange)="customer.CustomerEmail1 = $event"
+          ></st-text-field>
+        </div>
+      </div>
+
+      <!-- <div class="row">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-8">
+          <p-captcha
+            siteKey="6Lf2XQkTAAAAANcvOwYqPxWL4iZDksFqHpS39GDA"
+            (onResponse)="showResponse($event)"
+          ></p-captcha>
+        </div>
+      </div> -->
+      <div class="row">
+        <div class="col-sm-4 offset-sm-3">
+          <button
+            mdbBtn
+            type="button"
+            [ngClass]="[stPrimaryColor]"
+            [ngStyle]="{ color: '#fff' }"
+            size="sm"
+            mdbWavesEffect
+            (click)="changeEmail()"
+            style="width: 100%;"
+          >
+            Verify Email
+          </button>
+        </div>
+      </div>
+    </form>
+    <!-- Default form login -->
+  </div>
+</p-dialog>
+
+<p-toast position="center" key="change-email"></p-toast>

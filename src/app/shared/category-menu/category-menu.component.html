@@ -1,0 +1,22 @@
+<div id="outerWrap">
+  <div class="row m-0" id="layer1" style="width: -webkit-fill-available;" #_shopMenu>
+    <div class="navbar2 m-0" style="width: inherit;">
+      <div class="dropdown3 m-0">
+        <div
+          class="dropdown3-content m-0"
+          [ngStyle]="{ display: showMegaMenu ? 'block' : 'none' }"
+        >
+          <div class="row m-0">
+            <div class="col-sm-4" *ngFor="let itemClass of itemClasses">
+              <div class="ui-g">
+                <div class="ui-g-12" style="font-size: 13px;">
+                  <p-checkbox [(ngModel)]="itemClass.itemCheckbox" (onChange)="itemClassSelected(itemClass, 3)" label="{{ itemClass.label }} ({{itemClass && itemClass.children && itemClass.children.length}})" [binary]="true"></p-checkbox>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

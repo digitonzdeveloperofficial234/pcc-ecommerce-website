@@ -1,0 +1,25 @@
+<st-products-carousel-v1  title="New Arrivals" [items]="items" (onAddToCartClicked)="addToCart($event)"
+    (onViewProductDetailClicked)="viewProductDetail($event)">
+
+</st-products-carousel-v1>
+
+<p-dialog
+  header="Login"
+  showHeader="false"
+  *ngIf="displayLoginForm"
+  [(visible)]="displayLoginForm"
+  [modal]="true"
+  [responsive]="true"
+  [focusTrap]="true"
+  [maximizable]="false"
+  [blockScroll]="true"
+  [closable]="true"
+  baseZIndex="1000"
+  styleClass="mydialog"
+>
+  <login-core
+    isDialogLogin="true"
+    [cartDetailItem]="cartDetailItem"
+    (onLoginSuccess)="displayLoginForm = false"
+  ></login-core>
+</p-dialog>

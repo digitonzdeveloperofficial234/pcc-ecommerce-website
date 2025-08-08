@@ -1,0 +1,56 @@
+<!-- <div class="mt-3">
+<span class="cat-heading-style">
+{{itemClassName ? itemClassName : ''}}
+</span>
+<ul class="list-group list-group-flush itemClass-list" [ngStyle]="{'height': maxHeight}">
+  <li class="list-group-item" *ngFor="let itemClass of limitedCategories" (click)="itemClassSelected(itemClass)">
+    {{ itemClass.label }}
+  </li>
+</ul>
+<button mdbBtn type="button" class="tex-left" [color]="stPrimaryColor" size="sm" mdbWavesEffect
+  (click)="toggleViewButton()">
+  View {{toggleViewMoreButton ? 'More' : 'Less'}}
+</button>
+</div> -->
+
+<div class="mt-3" style="background-color: #fff;">
+  <div class="cat-heading-style p-3" (click)="itemClassNameClicked()">
+    {{ itemClassName ? itemClassName : "" }}
+  </div>
+  <ul class="list-group list-group-flush itemClass-list">
+    <li class="list-group-item" *ngFor="let itemClass of itemClasses">
+      <mdb-icon
+        fas
+        icon="{{ itemClass.toggleExpandIcon ? 'plus' : 'minus' }}"
+        [ngClass]="['p-1', 'mr-2']"
+        [ngStyle]="{
+          color: stPrimaryHexColor,
+          visibility:
+            itemClass.children && itemClass.children.length > 0
+              ? 'show'
+              : 'hidden'
+        }"
+        (click)="
+          expandLevel4List(itemClass);
+          itemClass.toggleExpandIcon = !itemClass.toggleExpandIcon
+        "
+      ></mdb-icon>
+      <span (click)="itemClassSelected(itemClass, 3)"
+        >{{ itemClass.label }}
+      </span>
+      <ul
+        class="list-group list-group-flush itemClass-list pl-4"
+        *ngIf="!itemClass.toggleExpandIcon"
+      >
+        <li
+          class="list-group-item list-group-item2"
+          *ngFor="let subItemClass of itemClass.children"
+        >
+          <span (click)="itemClassSelected(subItemClass, 4)"
+            >{{ subItemClass.label }}
+          </span>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,159 @@
+<div class="st-padding-rl vendor" *ngIf="record">
+  <div class="vendor-header text-center">
+    <h3 class="d-inline" [ngStyle]="{ color: stPrimaryHexColor }">
+      Become a Vendor
+    </h3>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-2"></div>
+
+      <div class="col-md-8">
+        <!-- FOR FIELDS -->
+        <div class="row">
+          <div class="col-sm-12"><label class="ml-2">Company Name</label></div>
+          <div class="col-sm-12">
+            <st-text-field
+              [(field)]="record.SupplierName"
+              (inputFieldValueChange)="record.SupplierName = $event"
+            ></st-text-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <label class="ml-2">Select a option</label>
+          </div>
+          <div class="col-sm-12">
+            <st-select-field
+              [(field)]="record.SupplierSupplierTypeId"
+              (inputFieldValueChange)="record.SupplierSupplierTypeId = $event"
+              [options]="options"
+            ></st-select-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12">
+            <label class="ml-2">Contact Person</label>
+          </div>
+          <div class="col-sm-12">
+            <st-text-field
+              [(field)]="record.SupplierContactPerson"
+              (inputFieldValueChange)="record.SupplierContactPerson = $event"
+            ></st-text-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12"><label class="ml-2">Designation</label></div>
+          <div class="col-sm-12">
+            <st-text-field
+              [(field)]="record.SupplierContactPersonDesignation"
+              (inputFieldValueChange)="
+                record.SupplierContactPersonDesignation = $event
+              "
+            ></st-text-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-6">
+            <label class="ml-2 d-block">NTN Number</label>
+            <st-text-field
+              [(field)]="record.SupplierTaxNo"
+              (inputFieldValueChange)="record.SupplierTaxNo = $event"
+            ></st-text-field>
+          </div>
+          <div class="col-sm-6">
+            <label class="ml-2 d-block">STRN Number</label>
+            <st-text-field
+              [(field)]="record.SupplierGSTNo"
+              (inputFieldValueChange)="record.SupplierGSTNo = $event"
+            ></st-text-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12"><label class="ml-2">Mobile Number</label></div>
+          <div class="col-sm-12">
+            <st-text-field
+              [(field)]="record.SupplierContactPersonMobile"
+              (inputFieldValueChange)="
+                record.SupplierContactPersonMobile = $event
+              "
+            ></st-text-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12"><label class="ml-2">Email</label></div>
+          <div class="col-sm-12">
+            <st-text-field
+              [(field)]="record.SupplierContactPersonEmail"
+              (inputFieldValueChange)="record.SupplierContactPersonEmail = $event"
+            ></st-text-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12"><label class="ml-2">Address</label></div>
+          <div class="col-sm-12">
+            <st-text-field
+              [(field)]="record.SupplierAddress1"
+              (inputFieldValueChange)="record.SupplierAddress1 = $event"
+            ></st-text-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12"><label class="ml-2">City</label></div>
+          <div class="col-sm-12">
+            <st-text-field
+              [(field)]="record.SupplierCity"
+              (inputFieldValueChange)="record.SupplierCity = $event"
+            ></st-text-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12"><label class="ml-2">Your Message</label></div>
+          <div class="col-sm-12">
+            <!-- <st-text-field
+              [(field)]="record.tempfield2"
+              (inputFieldValueChange)="record.tempfield2 = $event"
+            ></st-text-field> -->
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12">
+            <textarea
+              rows="3"
+              class="form-control pl-3 textarea-setting"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-2"></div>
+    </div>
+    <div class="row text-center">
+      <div class="col-sm-* offset-sm-5">
+        <button
+          mdbBtn
+          type="button"
+          [ngClass]="[stPrimaryColor]"
+          [ngStyle]="{ color: '#fff', 'border-radius': '15px' }"
+          size="sm"
+          mdbWavesEffect
+          (click)="addVendor()"
+          style="width: 100%;"
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-toast position="bottom-right" key="vendor"></p-toast>

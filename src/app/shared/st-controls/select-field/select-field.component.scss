@@ -1,0 +1,17 @@
+.select-field {
+  width: inherit;
+  input[type=select] {
+    border: 1px solid #ced4da;
+    border-radius: 15px;
+    font-size: .8rem!important;
+    width: -webkit-fill-available;
+  }
+  input[type=select]:focus  {
+    box-shadow: 0 0px 0 0 #4285f4;
+    border: 1px solid #4285f4;
+  }
+  .custom-select {
+    border-radius: 15px;
+    font-size: .8rem;
+  }
+}

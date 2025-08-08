@@ -1,0 +1,43 @@
+<div class="st-padding-rl contact-us">
+  <div class="container p-3 order-message">
+    <div class="row pt-3 mt-1 cu-section">
+      <ng-container>
+        <div class="col-sm-12">
+          <ng-content *ngTemplateOutlet="headingTemplate"></ng-content>
+        </div>
+        <div class="col-sm-12" *ngIf="order && order.OrderId">
+          <ng-content *ngTemplateOutlet="orderTemplate"></ng-content>
+        </div>
+        <div class="col-sm-12" *ngIf="order && order.CustomerShopingListId">
+          <ng-content *ngTemplateOutlet="shippingTemplate"></ng-content>
+        </div>
+        <div class="col-sm-12" *ngIf="order && order.ContactUsId">
+          <ng-content *ngTemplateOutlet="contactUsTemplate"></ng-content>
+        </div>
+      </ng-container>  
+    </div>
+  </div>
+</div>
+
+<ng-template #headingTemplate>
+    <h3 *ngIf="customer && order && !order.ContactUsId"> Hey, <span class="user-name">{{customer.CustomerName}} </span></h3>
+    <h3 *ngIf="order && order.ContactUsId"> Dear, <span class="user-name"  >{{order.ContactUsName}} </span></h3>
+</ng-template>
+
+<ng-template #orderTemplate>
+    <p [ngStyle]="{'font-size': 'medium'}"> <i class="fas fa-check success"></i> Your order  <span style="font-weight: 700;">#{{order.OrderNo}} </span>has been placed via on 
+      <span style="font-weight: 700;">{{getOrderDeliveryType(order.OrderTypeId)}} </span>and we will contact you on this number<span style="font-weight: 700;"> {{order.OrderDeliveryPhone1}} </span>after your items has been shipped.</p>
+    <p [ngStyle]="{'color': stPrimaryHexColor, 'font-size': 'small'}"> Thank you for shopping hope to see you soon. </p>
+</ng-template>
+
+<ng-template #shippingTemplate>
+    <p [ngStyle]="{'font-size': 'medium'}"> <i class="fas fa-check success"></i> Your order  <span style="font-weight: 700;">#{{order.CustomerShopingListNo}} </span>has been placed via on 
+      <span style="font-weight: 700;">{{getOrderDeliveryType(order.CustomerShopingListCarriageId)}} </span>and we will contact you on this number<span style="font-weight: 700;"> {{order.CustomerShopingListDeliveryPhone1}} </span>after your items has been shipped.</p>
+    <p [ngStyle]="{'color': stPrimaryHexColor, 'font-size': 'small'}"> Thank you for shopping hope to see you soon. </p>
+</ng-template>
+
+<ng-template #contactUsTemplate>
+  <p [ngStyle]="{ 'font-size': 'medium' }">
+    <i class="fas fa-check success"></i> Your request has been submitted. Thank you for contacting us.
+  </p>
+</ng-template>

@@ -1,0 +1,12 @@
+body .ui-button:enabled:focus {
+    box-shadow: 0 0 0 0.2em #d32f2f!important;
+}
+
+body .ui-carousel .ui-carousel-content .ui-carousel-prev:not(.ui-state-disabled):hover, body .ui-carousel .ui-carousel-content .ui-carousel-next:not(.ui-state-disabled):hover {
+    background-color: #ffffff;
+    color: #d32f2f;
+}
+
+.image-height img {
+    height: 300px;
+}
